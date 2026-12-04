@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Python deps
+        run: pip install -r api/requirements.txt
+      - name: Generate demo data
+        run: python data/generate.py demo_data
+      - name: API tests
+        run: cd api && LAB_DATA_DIR=$RUNNER_TEMP/lab-test python -m pytest -q tests
+      - name: Web build
+        run: cd web && npm ci --no-audit --no-fund && npm run build
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to the host
+        env:
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+        run: |
+          # The runner has the host's Docker socket: build and restart the stack in place.
+          test -n "$DEPLOY_DIR" || { echo "Set the DEPLOY_DIR repo variable"; exit 1; }
+          docker run --rm -v "$PWD":/src -v "$DEPLOY_DIR":/dst alpine sh -c 'cp -r /src/. /dst/ && rm -rf /dst/.git'
+          docker run --rm -v "$DEPLOY_DIR":/dst -v /var/run/docker.sock:/var/run/docker.sock -w /dst \
+            -e LABLINKER_ENV_FILE=/dst/.env docker:cli \
+            docker compose -f deploy/docker-compose.prod.yml up -d --build
+          sleep 8
+          docker run --rm --network lablinker_default curlimages/curl -fsS http://lablinker:8000/api/health

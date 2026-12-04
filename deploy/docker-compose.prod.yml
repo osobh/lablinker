@@ -1,0 +1,19 @@
+# Production on a shared Docker host: the app is not published on any host port.
+# The tunnel container reaches it over the private network; Cloudflare Access gates the hostname.
+name: lablinker
+services:
+  lablinker:
+    build: ..
+    env_file: [../.env]
+    volumes: [lablinker-data:/data]
+    restart: unless-stopped
+    networks: [default]
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on: [lablinker]
+    restart: unless-stopped
+volumes:
+  lablinker-data:
