@@ -1,5 +1,5 @@
-# Production on a shared Docker host: the app is not published on any host port.
-# The tunnel container reaches it over the private network; Cloudflare Access gates the hostname.
+# Production on a shared Docker host. The app publishes no port itself; the TLS front on :8443
+# is the only way in, and it accepts only Cloudflare. Cloudflare Access gates the hostname.
 name: lablinker
 services:
   lablinker:
@@ -7,13 +7,19 @@ services:
     env_file: [../.env]
     volumes: [lablinker-data:/data]
     restart: unless-stopped
-    networks: [default]
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+  front:
+    image: nginx:1.27-alpine
     depends_on: [lablinker]
+    ports: ["8443:8443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - certs:/certs
+    # Make a self-signed certificate on first start (Cloudflare "Full" mode accepts it).
+    entrypoint: >
+      sh -c "[ -f /certs/tls.crt ] || (apk add -q openssl >/dev/null &&
+      openssl req -x509 -nodes -newkey rsa:2048 -days 3650 -subj /CN=lablinker.redclaw.dev
+      -keyout /certs/tls.key -out /certs/tls.crt); exec nginx -g 'daemon off;'"
     restart: unless-stopped
 volumes:
   lablinker-data:
+  certs:

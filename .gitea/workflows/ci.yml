@@ -34,9 +34,10 @@ jobs:
         run: |
           # The runner has the host's Docker socket: build and restart the stack in place.
           test -n "$DEPLOY_DIR" || { echo "Set the DEPLOY_DIR repo variable"; exit 1; }
-          docker run --rm -v "$PWD":/src -v "$DEPLOY_DIR":/dst alpine sh -c 'cp -r /src/. /dst/ && rm -rf /dst/.git'
-          docker run --rm -v "$DEPLOY_DIR":/dst -v /var/run/docker.sock:/var/run/docker.sock -w /dst \
-            -e LABLINKER_ENV_FILE=/dst/.env docker:cli \
-            docker compose -f deploy/docker-compose.prod.yml up -d --build
+          # Job steps run in a container, so stream the source in rather than bind-mounting it.
+          tar --exclude=.git --exclude=node_modules --exclude=web/dist -c . \
+            | docker run -i --rm -v "$DEPLOY_DIR":/dst alpine tar -x -C /dst
+          docker run --rm -v "$DEPLOY_DIR":"$DEPLOY_DIR" -v /var/run/docker.sock:/var/run/docker.sock -w "$DEPLOY_DIR" \
+            docker:cli docker compose -f deploy/docker-compose.prod.yml up -d --build
           sleep 8
-          docker run --rm --network lablinker_default curlimages/curl -fsS http://lablinker:8000/api/health
+          docker run --rm --network lablinker_default curlimages/curl -fsS --retry 5 --retry-delay 3 http://lablinker:8000/api/health
