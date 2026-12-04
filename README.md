@@ -64,6 +64,14 @@ To run everything locally with a real OpenClaw gateway (a separate profile, neve
 one, a small local agent answers using the same tools, and every reply says which mode
 produced it.
 
+## Hosted copy and deployment
+
+A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time PIN to an allowed email address), on one Docker host.
+
+- **Path in:** Cloudflare (Access login, then proxy) to an HTTPS front on port 8443, which only accepts Cloudflare's published address ranges, then the app. The app has its own sign-in as well, so there are two locks.
+- **CI/CD:** `.gitea/workflows/ci.yml` runs the tests and the web build on every push. On `main` it then deploys over SSH with a key that can only run one script on the host (`deploy/deploy.sh`), which checks out that commit and restarts the stack. Secrets live in the repository settings and on the host, never in the repository.
+- **Dependencies are pinned** (`api/requirements.txt`). A clean install picked up a newer `opentelemetry-api` that broke the app; CI caught it.
+
 ## Architecture
 
 ```
