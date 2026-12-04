@@ -27,7 +27,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy over SSH (restricted key: it can only run the host's deploy script)
+      - name: "Deploy over SSH (restricted key, can only run the host deploy script)"
         env:
           KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           HOST: ${{ vars.DEPLOY_HOST }}
