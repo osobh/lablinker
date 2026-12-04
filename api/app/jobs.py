@@ -9,6 +9,7 @@ dataset waits for a person's review before it counts as published.
 from __future__ import annotations
 
 import json
+import os
 import resource
 import shutil
 import subprocess
@@ -85,8 +86,13 @@ def _run(job_id: str, params: dict, requested_by: str) -> None:
                    agent=AGENT, job_id=job_id, inputs=len(inputs))
 
     log_lines = []
+    # Minimal environment: no secrets, no database settings. LD_LIBRARY_PATH is the one pass-through,
+    # because Pythons built with a shared libpython (CI tool caches, some distros) cannot start without it.
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(job_dir)}
+    if os.environ.get("LD_LIBRARY_PATH"):
+        env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
     proc = subprocess.Popen([sys.executable, "-I", str(WORKER), str(job_dir)], cwd=job_dir,
-                            env={"PATH": "/usr/bin:/bin", "HOME": str(job_dir)},
+                            env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, preexec_fn=_limits)
     for line in proc.stdout:
         log_lines.append(line.strip())
