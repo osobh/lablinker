@@ -40,3 +40,9 @@
 @keyframes arrive { from { background-color: #E6EAFB; } to { background-color: transparent; } }
 .arrive { animation: arrive 1.6s ease-out; }
 @media (prefers-reduced-motion: reduce) { .cell-mark, .arrive { animation: none; } }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 320ms ease-out both; }
+body { transition: opacity 240ms ease-in; }
+body.fade-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } body { transition: none; } }

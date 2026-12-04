@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useLiveData } from '../lib/live'
 import { fileUrl } from '../lib/api'
 import Slide from '../components/Slide'
 import { STEPS } from '../components/Shell'
 
 export default function Overview() {
+  const navigate = useNavigate()
   const [files] = useLiveData('/files', [])
   const [experiments] = useLiveData('/experiments', [])
   const siteA = files.filter((f) => f.site === 'A')
@@ -22,7 +23,16 @@ export default function Overview() {
             answer questions about it. A person approves every change.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link to="/upload" className="btn-primary px-5 py-2.5 text-[0.95rem]">Start the demo</Link>
+            <Link
+              to="/upload"
+              className="btn-primary px-5 py-2.5 text-[0.95rem]"
+              onClick={(e) => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+                e.preventDefault()
+                document.body.classList.add('fade-out')
+                setTimeout(() => { navigate('/upload'); document.body.classList.remove('fade-out') }, 260)
+              }}
+            >Start the demo</Link>
             <span className="text-sm text-ink-muted">About 25 minutes, five steps</span>
           </div>
         </div>

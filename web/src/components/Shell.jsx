@@ -24,22 +24,13 @@ function Mark() {
   )
 }
 
-function StatusDot({ ok, label, title }) {
-  return (
-    <span className="flex items-center gap-1.5 text-xs text-ink-muted" title={title}>
-      <span className={`h-2 w-2 rounded-full ${ok ? 'bg-gfp' : 'bg-ink-faint'}`} aria-hidden="true" />
-      {label}
-    </span>
-  )
-}
-
 export default function Shell({ signOut }) {
-  const { status, connected, actor, setActor, loginRequired } = useLive()
+  const { actor, setActor, loginRequired } = useLive()
   const [resetting, setResetting] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const index = STEPS.findIndex((s) => s.path === location.pathname)
-  const oc = status?.openclaw
+  const onOverview = location.pathname === '/'
 
   async function reset() {
     if (!window.confirm('Start over? This clears Site B and every decision, and puts Site A back as it was.')) return
@@ -54,19 +45,6 @@ export default function Shell({ signOut }) {
           <NavLink to="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-[1.05rem]">
             <Mark /> Lab Linker
           </NavLink>
-          <div className="hidden md:flex items-center gap-4 ml-2">
-            <StatusDot ok={connected} label={connected ? 'Live' : 'Connecting'} title="Live event stream from the API" />
-            <StatusDot
-              ok={oc?.reachable}
-              label={oc?.reachable ? 'OpenClaw connected' : oc?.configured ? 'OpenClaw unreachable' : 'OpenClaw: built-in helper'}
-              title={oc?.reachable ? `Agents: ${oc.agent}` : 'Without OpenClaw, a built-in helper answers using the same tools'}
-            />
-            {status && (
-              <span className="text-xs text-ink-muted">
-                {status.experiments} {status.experiments === 1 ? 'experiment' : 'experiments'}, {status.nodes} items mapped, {status.open_flags} waiting for a person
-              </span>
-            )}
-          </div>
           <div className="ml-auto flex items-center gap-3">
             {loginRequired ? (
               <span className="flex items-center gap-2 text-xs text-ink-muted">
@@ -92,7 +70,7 @@ export default function Shell({ signOut }) {
       </header>
 
       <div className="flex flex-1 min-h-0">
-        <nav aria-label="Demo steps" className="hidden lg:flex w-60 shrink-0 flex-col border-r border-rule px-3 py-6 gap-1 sticky top-14 h-[calc(100vh-3.5rem-2.75rem)]">
+        {!onOverview && <nav aria-label="Demo steps" className="fade-in hidden lg:flex w-60 shrink-0 flex-col border-r border-rule px-3 py-6 gap-1 sticky top-14 h-[calc(100vh-3.5rem-2.75rem)]">
           <NavLink to="/" end className={({ isActive }) => `rounded-md px-3 py-2 text-sm ${isActive ? 'bg-slide text-ink font-medium shadow-[inset_2px_0_0_#2F4BD8]' : 'text-ink-muted hover:text-ink'}`}>
             Overview
           </NavLink>
@@ -121,9 +99,9 @@ export default function Shell({ signOut }) {
           <p className="mt-auto px-3 text-xs leading-relaxed text-ink-faint">
             Generated data only. No real patient or donor information.
           </p>
-        </nav>
+        </nav>}
 
-        <main className="flex-1 min-w-0 px-5 lg:px-10 py-8 pb-28">
+        <main key={onOverview ? 'home' : 'demo'} className={`fade-in flex-1 min-w-0 px-5 lg:px-10 py-8 pb-28 ${onOverview ? 'mx-auto max-w-6xl' : ''}`}>
           <Outlet />
           {index >= 0 && (
             <div className="mt-10 flex items-center justify-between border-t border-rule pt-5">

@@ -7,6 +7,15 @@ export const AGENT_NAMES = {
   research: 'Question helper', analysis: 'Re-run helper',
 }
 
+function Dot({ ok, label }) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <span className={`h-2 w-2 rounded-full ${ok ? 'bg-gfp' : 'bg-ink-faint'}`} aria-hidden="true" />
+      {label}
+    </span>
+  )
+}
+
 const HIDDEN = new Set(['audit', 'tool.call'])
 
 export function describe(evt) {
@@ -17,7 +26,8 @@ export function describe(evt) {
 const time = (ts) => new Date(ts * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 
 export default function ActivityTray() {
-  const { events } = useLive()
+  const { events, status, connected } = useLive()
+  const oc = status?.openclaw
   const [open, setOpen] = useState(false)
   const visible = events.filter((e) => !HIDDEN.has(e.type) && e.message)
   const last = visible[visible.length - 1]
@@ -39,7 +49,16 @@ export default function ActivityTray() {
             {describe(last).who}: {last.message}
           </span>
         )}
-        <span className="ml-auto text-ink-muted">{open ? <ChevronDown size={16} /> : <ChevronUp size={16} />}</span>
+        <span className="ml-auto hidden md:flex items-center gap-4 shrink-0 text-xs text-ink-muted">
+          <Dot ok={connected} label={connected ? 'Live' : 'Connecting'} />
+          <Dot ok={oc?.reachable} label={oc?.reachable ? 'OpenClaw connected' : oc?.configured ? 'OpenClaw unreachable' : 'OpenClaw: built-in helper'} />
+          {status && (
+            <span>
+              {status.experiments} {status.experiments === 1 ? 'experiment' : 'experiments'}, {status.nodes} items mapped, {status.open_flags} waiting for a person
+            </span>
+          )}
+        </span>
+        <span className="text-ink-muted">{open ? <ChevronDown size={16} /> : <ChevronUp size={16} />}</span>
       </button>
       {open && (
         <ol className="max-h-72 overflow-y-auto px-5 pb-4 flex flex-col gap-1">
