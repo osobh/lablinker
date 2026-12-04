@@ -90,6 +90,8 @@ def test_four_eyes_survives_lookalike_names(secured, impostor):
     end = time.time() + 30
     while time.time() < end and not [f for f in c.get("/api/flags?status=open", headers=h).json() if f["kind"] == "publish_dataset"]:
         time.sleep(0.3)
+    jobs = c.get("/api/jobs", headers=h).json()
+    assert jobs and jobs[0]["status"] == "done", (jobs[0]["status"], jobs[0].get("log")) if jobs else "no job"
     flag = next(f for f in c.get("/api/flags?status=open", headers=h).json() if f["kind"] == "publish_dataset")
     assert flag["proposal"]["requested_by"] == "Omar"  # taken from the login, not the body
     h2 = human(c, impostor)

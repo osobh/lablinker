@@ -18,6 +18,17 @@ ROOT = Path(__file__).resolve().parents[2]
 DEMO = ROOT / "demo_data"
 
 
+def wait_job(client, timeout=90):
+    """Wait for the newest job to finish and return it (its log says why, if it failed)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        j = client.get("/api/jobs").json()[0]
+        if j["status"] in ("done", "failed"):
+            return j
+        time.sleep(0.3)
+    return client.get("/api/jobs").json()[0]
+
+
 def wait_for(client, event_type, batch_id=None, timeout=60):
     end = time.time() + timeout
     while time.time() < end:
@@ -56,10 +67,8 @@ def test_full_flow():
             assert c.post(f"/api/flags/{f['id']}/decision", json={"decision": "approve", "actor": "test"}).status_code == 200
 
         job = c.post("/api/jobs/recount", json={"threshold_factor": 2.5}).json()
-        end = time.time() + 60
-        while time.time() < end and c.get("/api/jobs").json()[0]["status"] not in ("done", "failed"):
-            time.sleep(0.3)
-        assert c.get("/api/jobs").json()[0]["status"] == "done", job
+        j = wait_job(c)
+        assert j["status"] == "done", (j["status"], j.get("log"))
         ds = c.get("/api/datasets").json()[0]
         assert ds["status"] == "pending_review"
 
@@ -259,9 +268,9 @@ def test_unknown_experiment_is_not_silently_replaced_by_the_latest_one():
 def test_recount_only_uses_reviewed_images_and_says_what_it_left_out():
     with TestClient(app) as c:
         c.post("/api/demo/reset"); _upload_b(c)
-        c.post("/api/jobs/recount", json={"threshold_factor": 2.5}); time.sleep(3)
-        j = c.get("/api/jobs").json()[0]
-        assert j["status"] == "done"
+        c.post("/api/jobs/recount", json={"threshold_factor": 2.5})
+        j = wait_job(c)
+        assert j["status"] == "done", (j["status"], j.get("log"))
         ds = c.get("/api/datasets").json()[0]
         assert len(ds["parents"]) == 4, ds["parents"]  # only Site A's four images: Site B still has open items
         for f in c.get("/api/flags?status=open").json():
