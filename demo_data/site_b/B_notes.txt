@@ -1,0 +1,9 @@
+Site B run notes, 3 Dec 2026
+
+Ran TX-17 on HEK-293 cells today, 500 nM, 48hr incubation, same protocol as Site A's November run.
+Vehicle ctrl plated alongside - control images to follow.
+Treated replicates imaged x3 (B_tx_1.png, B_tx_2.png, B_tx_3.png).
+Line provenance: Donor ID DN-48213 per the cell bank sheet.
+
+Viability looked a little lower than last time. Counts exported to B_counts.csv (plot B_counts.png).
+Scientist: J. Okafor

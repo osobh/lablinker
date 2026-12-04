@@ -1,0 +1,159 @@
+# Lab Linker ontology
+# A shared vocabulary plus the rules that every agent and every write must pass.
+# Scientists can read and edit this file; the API's validators enforce it.
+
+version: 1
+
+vocabulary:
+  cell_lines:
+    HEK293:
+      aliases: ["HEK-293", "HEK 293", "hek293", "HEK293T-parental"]
+      description: Human embryonic kidney cell line
+    HeLa:
+      aliases: ["HELA", "hela", "HeLa-S3"]
+      description: Human cervical cancer cell line
+  treatments:
+    TX-17:
+      aliases: ["TX17", "tx-17", "tx17", "Compound TX-17"]
+      description: Investigational compound (fictional)
+  conditions:
+    control:
+      aliases: ["vehicle control", "vehicle ctrl", "vehicle", "ctrl", "control"]
+    treated:
+      aliases: ["TX-17 treated", "treated", "tx", "treatment"]
+  sample_types:
+    cell_image:
+      description: Fluorescence image of cultured cells
+    lab_note:
+      description: Free-text notebook entry
+    plot:
+      description: Chart exported from analysis software
+    table:
+      description: Tabular data behind a plot
+
+units:
+  dose:
+    canonical: "µM"
+    conversions:           # factor to multiply by to reach the canonical unit
+      "pM": 0.000001
+      "nM": 0.001
+      "uM": 1
+      "µM": 1
+      "mM": 1000
+  incubation:
+    canonical: "h"
+    conversions:
+      "h": 1
+      "hr": 1
+      "hrs": 1
+      "hours": 1
+      "min": 0.016667
+      "d": 24
+      "days": 24
+
+entities:
+  Experiment:
+    required: [site, date, cell_line, treatment, dose, conditions]
+  Image:
+    required: [site, condition, replicate]
+  Measurement:
+    required: [metric, value, unit, method, source_file]
+
+# Graph node type -> ontology class (what each node in the knowledge graph is).
+node_types:
+  experiment: Experiment
+  site: Site
+  cell_line: CellLine
+  treatment: Treatment
+  condition: Condition
+  cell_image: Image
+  note: Note
+  plot: Plot
+  table: Table
+  dataset: Dataset
+
+# Relationships. `from`/`to` are domain/range: an edge whose ends are the wrong class is rejected.
+# Flags (OWL-style): functional = at most one target per source; symmetric = A-B implies B-A;
+# transitive = follow chains (lineage); inverse = the name when read from the other end.
+relationships:
+  - name: ran_at
+    from: Experiment
+    to: Site
+    functional: true
+  - name: has_file
+    from: Experiment
+    to: [Image, Note, Plot, Table]
+  - name: uses_cell_line
+    from: Experiment
+    to: CellLine
+    functional: true
+  - name: uses_treatment
+    from: Experiment
+    to: Treatment
+    functional: true
+  - name: has_condition
+    from: Experiment
+    to: Condition
+  - name: has_image
+    from: Condition
+    to: Image
+    inverse: image_of
+  - name: plot_of
+    from: Plot
+    to: Table
+  - name: same_protocol_as
+    from: Experiment
+    to: Experiment
+    symmetric: true
+    requires_approval: true
+  - name: derived_from
+    from: Dataset
+    to: [Image, Dataset]
+    transitive: true
+
+rules:
+  every_condition_has_images:
+    description: Every condition named in an experiment's notes needs at least one picture.
+    severity: warning
+  reported_matches_measured:
+    description: A number in a table should be close to the count measured from its picture.
+    tolerance_pct: 20
+    severity: warning
+  units_are_canonical:
+    description: Doses are compared in one standard unit. A different unit is converted, and a person is asked to approve it.
+    severity: info
+  required_fields_present:
+    description: Every experiment record has the basics filled in (site, date, cell line, treatment, dose, conditions). Missing ones are asked for, never guessed.
+    severity: warning
+  relationships_are_valid:
+    description: A connection is made only between the right kinds of things (a chart belongs to a table, not to a cell line), and rules like one cell line per experiment are enforced. Anything else goes to a person.
+    severity: blocking
+  names_are_canonical:
+    description: Each cell line and treatment has one official name. Other spellings are flagged for a person to approve.
+    severity: info
+
+sensitivity:
+  # Text is normalised first (Unicode compatibility forms, invisible characters, odd hyphens), so
+  # fullwidth letters, zero-width spaces and non-breaking hyphens do not hide an identifier.
+  # Once a labelled identifier is found, every occurrence of the same value is redacted, labelled or not.
+  patterns:
+    - name: donor_id
+      regex: '(?i)\bdonor(?:[\s_-]*(?:i\.?d\.?|identifier|number|no\.?))?[\s_:=#-]*([A-Z]{2}[\s-]*\d{4,6})\b'
+      action: quarantine
+    - name: date_of_birth
+      regex: '(?i)\b(?:d\.?o\.?b\.?|date\s+of\s+birth|born(?:\s+on)?)\s*[:=]?\s*\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}'
+      action: quarantine
+    - name: medical_record_number
+      regex: '(?i)\bMRN\s*[:=#]?\s*\d{5,}'
+      action: quarantine
+    - name: email
+      regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+      action: redact
+
+approvals:
+  # Actions an agent may propose but never perform without a person saying yes.
+  - link_experiments
+  - apply_correction
+  - redact_sensitive
+  - publish_derived_dataset
+  - share_report

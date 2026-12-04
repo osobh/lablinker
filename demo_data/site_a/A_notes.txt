@@ -1,0 +1,17 @@
+Lab notebook export - Site A
+Experiment: EXP-A-1120
+Date: 2026-11-20
+Scientist: P. Raman
+Cell line: HEK293
+Treatment: TX-17
+Dose: 0.5 uM
+Incubation: 48 h
+Conditions: vehicle control; TX-17 treated
+Replicates: 2 per condition
+
+Observations:
+Treated wells show visibly lower confluence than vehicle control after 48 h.
+No contamination observed. Imaging on the widefield scope, 10x, GFP channel.
+
+Images: A_ctrl_1.png, A_ctrl_2.png, A_tx_1.png, A_tx_2.png
+Data: A_counts.csv (plot: A_counts.png)

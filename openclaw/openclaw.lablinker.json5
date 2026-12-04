@@ -1,0 +1,46 @@
+// Lab Linker additions to an OpenClaw profile (JSON5). Verified 2026-12-03 against
+// OpenClaw 2026.12.1 in a scratch profile: `openclaw --profile lablinker config patch --file <this>`.
+// Arrays REPLACE on patch, so the agent list must keep `main` or the patch is refused.
+// Paths: edit extraDirs to this repo's skills folder; set the token (or OPENCLAW_GATEWAY_TOKEN).
+{
+  gateway: {
+    mode: "local",          // a fresh profile refuses to start without this
+    port: 19002,
+    bind: "loopback",
+    auth: { mode: "token", token: "change-me-to-a-long-random-string" },
+    http: {
+      endpoints: {
+        // Off by default. The API's chat bridge uses it. The token is an OPERATOR credential
+        // (docs.openclaw.ai/gateway/openai-http-api): keep it server-side, loopback/tailnet only.
+        chatCompletions: { enabled: true },
+      },
+    },
+  },
+
+  // Hardening found by `openclaw security audit`: by default every agent could read every other
+  // agent's sessions and elevated tools were on.
+  tools: {
+    sessions: { visibility: "self" },
+    agentToAgent: { enabled: false },
+    elevated: { enabled: false },
+  },
+
+  skills: { load: { extraDirs: ["/opt/lab-linker/openclaw/skills"] } },
+
+  agents: {
+    list: [
+      { id: "main", default: true },
+      // Models pinned per the plan (docs/VETTING.md): judgement agents on Sonnet 5.5,
+      // narrow tool-sequencing on Haiku 5.5. Unverified until the model bake-off.
+      { id: "lab-research", workspace: "/opt/lab-linker/openclaw/workspaces/lab-research", model: "anthropic/claude-sonnet-5-5", skills: ["lab-research", "lab-graph", "lab-files", "lab-review"] },
+      { id: "lab-analysis", workspace: "/opt/lab-linker/openclaw/workspaces/lab-analysis", model: "anthropic/claude-sonnet-5-5", skills: ["lab-analysis", "lab-research"] },
+      { id: "lab-steward", workspace: "/opt/lab-linker/openclaw/workspaces/lab-steward", model: "anthropic/claude-haiku-5-5", skills: ["lab-intake", "lab-review", "lab-files", "lab-graph"] },
+      // The four pipeline agents: each runs ONE stage through the lab-pipeline skill. The server only accepts
+      // a stage call with a token minted for that batch and stage, so the skill allowlist is not what protects it.
+      { id: "lab-intake", workspace: "/opt/lab-linker/openclaw/workspaces/lab-intake", model: "anthropic/claude-haiku-5-5", thinkingDefault: "low", skills: ["lab-pipeline"] },
+      { id: "lab-extraction", workspace: "/opt/lab-linker/openclaw/workspaces/lab-extraction", model: "anthropic/claude-haiku-5-5", thinkingDefault: "low", skills: ["lab-pipeline"] },
+      { id: "lab-linking", workspace: "/opt/lab-linker/openclaw/workspaces/lab-linking", model: "anthropic/claude-haiku-5-5", thinkingDefault: "low", skills: ["lab-pipeline"] },
+      { id: "lab-quality", workspace: "/opt/lab-linker/openclaw/workspaces/lab-quality", model: "anthropic/claude-haiku-5-5", thinkingDefault: "low", skills: ["lab-pipeline"] },
+    ],
+  },
+}

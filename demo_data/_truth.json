@@ -1,0 +1,37 @@
+{
+  "A_ctrl_1.png": {
+    "total_cells": 118,
+    "bright_cells": 100,
+    "dim_cells": 18
+  },
+  "A_ctrl_2.png": {
+    "total_cells": 112,
+    "bright_cells": 95,
+    "dim_cells": 17
+  },
+  "A_tx_1.png": {
+    "total_cells": 72,
+    "bright_cells": 61,
+    "dim_cells": 11
+  },
+  "A_tx_2.png": {
+    "total_cells": 68,
+    "bright_cells": 58,
+    "dim_cells": 10
+  },
+  "B_tx_1.png": {
+    "total_cells": 66,
+    "bright_cells": 54,
+    "dim_cells": 12
+  },
+  "B_tx_2.png": {
+    "total_cells": 71,
+    "bright_cells": 58,
+    "dim_cells": 13
+  },
+  "B_tx_3.png": {
+    "total_cells": 63,
+    "bright_cells": 52,
+    "dim_cells": 11
+  }
+}
