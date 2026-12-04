@@ -161,3 +161,7 @@ produced it.
    agents can answer questions the prepared tools don't cover.
 5. Contribute the reusable parts back to OpenClaw: the schema-mapping and validation skills,
    the provenance logging, and the approval workflow.
+
+## License
+
+MIT, see [LICENSE](LICENSE). All data in this repository is generated; there is no real patient, donor or lab information.
