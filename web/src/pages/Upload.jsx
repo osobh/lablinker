@@ -12,11 +12,17 @@ const KIND = {
   unknown: { label: 'Unknown', icon: FileText, cls: 'text-ink-muted bg-glass' },
 }
 
+function size(bytes) {
+  if (bytes < 1024) return `${bytes} bytes`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} KB`
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
 function guess(name) {
   const ext = name.split('.').pop().toLowerCase()
   if (['csv', 'tsv'].includes(ext)) return 'Table'
   if (['txt', 'md'].includes(ext)) return 'Text'
-  if (['png', 'jpg', 'jpeg', 'tif', 'tiff'].includes(ext)) return 'Image (photo or chart?)'
+  if (['png', 'jpg', 'jpeg', 'tif', 'tiff'].includes(ext)) return 'Image'
   return 'Unknown'
 }
 
@@ -94,7 +100,7 @@ export default function Upload() {
                       {url ? <img src={url} alt="" className="aspect-[4/3] w-full rounded-slide object-cover bg-scope" />
                         : <div className="aspect-[4/3] w-full rounded-slide bg-glass flex items-center justify-center"><FileText className="text-ink-faint" /></div>}
                       <p className="mt-2 text-[13px] font-medium truncate">{file.name}</p>
-                      <p className="text-xs text-ink-faint">{guess(file.name)}, {(file.size / 1024).toFixed(0)} KB</p>
+                      <p className="text-xs text-ink-faint">{guess(file.name)}, {size(file.size)}</p>
                     </li>
                   ))}
                 </ul>
