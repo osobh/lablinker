@@ -1,12 +1,18 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-sse-starlette>=2.1
-python-multipart>=0.0.9
-duckdb>=1.1
-pyyaml>=6.0
-httpx>=0.27
-numpy>=1.26
-pillow>=10.0
-scikit-image>=0.24
-matplotlib>=3.8
-pytest>=8.0
+# Pinned to the versions the test suite and the demo were verified on. Unpinned floors let a fresh
+# install break the app: opentelemetry-api 1.46.0 changed get_logger(), which FastAPI's telemetry calls
+# (found by CI on 2026-12-04; 1.45.3 works).
+fastapi==0.165.1
+starlette==1.10.0
+pydantic==2.14.4
+opentelemetry-api==1.45.3
+uvicorn[standard]==0.55.0
+sse-starlette==3.7.1
+python-multipart==0.0.34
+duckdb==2.0.1
+pyyaml==6.0.4
+httpx==0.29.0
+numpy==2.5.5
+pillow==13.0.0
+scikit-image==0.26.0
+matplotlib==3.11.2
+pytest==9.2.0
