@@ -27,17 +27,14 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Deploy to the host
+      - name: Deploy over SSH (restricted key: it can only run the host's deploy script)
         env:
-          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          USER_: ${{ vars.DEPLOY_USER }}
+          HOSTKEY: ${{ vars.DEPLOY_HOST_KEY }}
         run: |
-          # The runner has the host's Docker socket: build and restart the stack in place.
-          test -n "$DEPLOY_DIR" || { echo "Set the DEPLOY_DIR repo variable"; exit 1; }
-          # Job steps run in a container, so stream the source in rather than bind-mounting it.
-          tar --exclude=.git --exclude=node_modules --exclude=web/dist -c . \
-            | docker run -i --rm -v "$DEPLOY_DIR":/dst alpine tar -x -C /dst
-          docker run --rm -v "$DEPLOY_DIR":"$DEPLOY_DIR" -v /var/run/docker.sock:/var/run/docker.sock -w "$DEPLOY_DIR" \
-            docker:cli docker compose -f deploy/docker-compose.prod.yml up -d --build
-          sleep 8
-          docker run --rm --network lablinker_default curlimages/curl -fsS --retry 5 --retry-delay 3 http://lablinker:8000/api/health
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          echo "$HOST $HOSTKEY" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$USER_@$HOST" "${{ github.sha }}"
