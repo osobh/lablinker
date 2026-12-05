@@ -1,0 +1,1780 @@
+{
+ "fetched_at": "2026-12-05T22:51:56Z",
+ "term": "tauopathy",
+ "per_gene": 5,
+ "symbols": [
+  "MAPT",
+  "MOBP",
+  "STX6",
+  "EIF2AK3",
+  "LRRK2",
+  "BIN1",
+  "APOE",
+  "TREM2",
+  "GRN",
+  "GBA1",
+  "CLU",
+  "PICALM",
+  "SNCA",
+  "VCP",
+  "TARDBP",
+  "SQSTM1",
+  "OPTN",
+  "TBK1",
+  "ACTB",
+  "GAPDH"
+ ],
+ "genes": {
+  "MAPT": {
+   "count": 1160,
+   "pmids": [
+    "30742061",
+    "34588692",
+    "40898879",
+    "38582079"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "MOBP": {
+   "count": 25,
+   "pmids": [
+    "40826098",
+    "39251599",
+    "39152475",
+    "40751749",
+    "40465013"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "STX6": {
+   "count": 20,
+   "pmids": [
+    "39251599",
+    "39152475",
+    "26413239",
+    "23116876",
+    "40465013"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "EIF2AK3": {
+   "count": 18,
+   "pmids": [
+    "26413239",
+    "38496636",
+    "40465013",
+    "34719765",
+    "36563857"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "LRRK2": {
+   "count": 124,
+   "pmids": [
+    "37021623",
+    "19142648",
+    "41128923",
+    "41257015"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "BIN1": {
+   "count": 275,
+   "pmids": [
+    "24951455",
+    "41315858",
+    "33589840",
+    "31727856",
+    "35526014"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BIN1%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "APOE": {
+   "count": 7993,
+   "pmids": [
+    "33340485",
+    "36348357",
+    "31367008",
+    "36634180"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "TREM2": {
+   "count": 968,
+   "pmids": [
+    "33516818",
+    "31932797",
+    "36306735",
+    "38769824"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TREM2%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "GRN": {
+   "count": 190,
+   "pmids": [
+    "31039256",
+    "41315858",
+    "35697501",
+    "38634500"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "GBA1": {
+   "count": 9,
+   "pmids": [
+    "38976650",
+    "40541208",
+    "42258190",
+    "37482676"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GBA1%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "CLU": {
+   "count": 309,
+   "pmids": [
+    "34239132",
+    "24951455",
+    "41315858",
+    "34880498",
+    "40311610"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CLU%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "PICALM": {
+   "count": 238,
+   "pmids": [
+    "41315858",
+    "24951455",
+    "40903578",
+    "40676597",
+    "36552756"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=PICALM%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "SNCA": {
+   "count": 93,
+   "pmids": [
+    "38687811",
+    "39620845",
+    "38009729",
+    "41129723"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "VCP": {
+   "count": 62,
+   "pmids": [
+    "36732333",
+    "39596399",
+    "39773263",
+    "40902597",
+    "41123674"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "TARDBP": {
+   "count": 51,
+   "pmids": [
+    "34930382",
+    "40633584",
+    "35344985"
+   ],
+   "set_aside": 2,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "SQSTM1": {
+   "count": 85,
+   "pmids": [
+    "39044253",
+    "33622188",
+    "39813987",
+    "33124469"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SQSTM1%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "OPTN": {
+   "count": 21,
+   "pmids": [
+    "39051473",
+    "40963907",
+    "40898372",
+    "36958424"
+   ],
+   "set_aside": 1,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=OPTN%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "TBK1": {
+   "count": 19,
+   "pmids": [
+    "39753133",
+    "40403897",
+    "33044112",
+    "42443967",
+    "35842134"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TBK1%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "ACTB": {
+   "count": 14,
+   "pmids": [
+    "30898012",
+    "38383858",
+    "42089894",
+    "30744518",
+    "29142239"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ACTB%5BTitle/Abstract%5D%20AND%20tauopathy"
+  },
+  "GAPDH": {
+   "count": 75,
+   "pmids": [
+    "21423189",
+    "33852912",
+    "30898012",
+    "39635882",
+    "25246025"
+   ],
+   "set_aside": 0,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GAPDH%5BTitle/Abstract%5D%20AND%20tauopathy"
+  }
+ },
+ "papers": {
+  "30742061": {
+   "pmid": "30742061",
+   "title": "MAPT mutations, tauopathy, and mechanisms of neurodegeneration.",
+   "year": "2019",
+   "journal": "Lab Invest",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30742061/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "MAPT mutations, tauopathy, and mechanisms of neurodegeneration.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "34588692": {
+   "pmid": "34588692",
+   "title": "Structure-based classification of tauopathies.",
+   "year": "2021",
+   "journal": "Nature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34588692/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Tau protofilament structures from inherited cases of mutations at positions +3 or +16 in intron 10 of MAPT (the microtubule-associated protein tau gene) are also identical to those from AGD, suggesting that relative overproduction of four-repeat tau can give rise to the AGD fold.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "37832941": {
+   "pmid": "37832941",
+   "title": "Neurodegenerative Disease Tauopathies.",
+   "year": "2024",
+   "journal": "Annu Rev Pathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37832941/",
+   "mentions": []
+  },
+  "40898879": {
+   "pmid": "40898879",
+   "title": "Progressive Supranuclear Palsy-A Global Review.",
+   "year": "2026",
+   "journal": "Mov Disord Clin Pract",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40898879/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Regional variations highlight differences in genetic predispositions, notably the MAPT H1 haplotype, environmental risk factors such as dietary neurotoxins and industrial pollutants, and accessibility to comprehensive healthcare services.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38582079": {
+   "pmid": "38582079",
+   "title": "Human iPSC 4R tauopathy model uncovers modifiers of tau propagation.",
+   "year": "2024",
+   "journal": "Cell",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38582079/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Here, we engineered human induced pluripotent stem cell (hiPSC)-derived neuronal lines to express 4R Tau and 4R Tau carrying the P301S MAPT mutation when differentiated into neurons.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40826098": {
+   "pmid": "40826098",
+   "title": "Single-nucleus transcriptomics reveals a distinct microglial state and increased MSR1-mediated phagocytosis as common features across dementia subtypes.",
+   "year": "2025",
+   "journal": "Genome Med",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40826098/",
+   "mentions": [
+    {
+     "gene": "MOBP",
+     "evidence": "Additionally, the expression of myelin-associated genes (MBP, MOBP, and PLP1) was significantly upregulated in PD microglia compared to NTg, supporting the presence of the distinct microglia.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39251599": {
+   "pmid": "39251599",
+   "title": "Genetic, transcriptomic, histological, and biochemical analysis of progressive supranuclear palsy implicates glial activation and novel risk genes.",
+   "year": "2024",
+   "journal": "Nat Commun",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39251599/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Here we conduct the largest genome-wide association study (GWAS) of PSP which includes 2779 cases (2595 neuropathologically-confirmed) and 5584 controls and identify six independent PSP susceptibility loci with genome-wide significant (P < 5 × 10-8) associations, including five known (MAPT, MOBP, ST",
+     "rule": "symbol"
+    },
+    {
+     "gene": "MOBP",
+     "evidence": "Here we conduct the largest genome-wide association study (GWAS) of PSP which includes 2779 cases (2595 neuropathologically-confirmed) and 5584 controls and identify six independent PSP susceptibility loci with genome-wide significant (P < 5 × 10-8) associations, including five known (MAPT, MOBP, ST",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "Here we conduct the largest genome-wide association study (GWAS) of PSP which includes 2779 cases (2595 neuropathologically-confirmed) and 5584 controls and identify six independent PSP susceptibility loci with genome-wide significant (P < 5 × 10-8) associations, including five known (MAPT, MOBP, ST",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39152475": {
+   "pmid": "39152475",
+   "title": "Whole-genome sequencing analysis reveals new susceptibility loci and structural variants associated with progressive supranuclear palsy.",
+   "year": "2024",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39152475/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Our analysis of common SNVs and indels confirmed known genetic loci at MAPT, MOBP, STX6, SLCO1A2, DUSP10, and SP1, and further uncovered novel signals in APOE, FCHO1/MAP1S, KIF13A, TRIM24, TNXB, and ELOVL1.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "MOBP",
+     "evidence": "Our analysis of common SNVs and indels confirmed known genetic loci at MAPT, MOBP, STX6, SLCO1A2, DUSP10, and SP1, and further uncovered novel signals in APOE, FCHO1/MAP1S, KIF13A, TRIM24, TNXB, and ELOVL1.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "Our analysis of common SNVs and indels confirmed known genetic loci at MAPT, MOBP, STX6, SLCO1A2, DUSP10, and SP1, and further uncovered novel signals in APOE, FCHO1/MAP1S, KIF13A, TRIM24, TNXB, and ELOVL1.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "Our analysis of common SNVs and indels confirmed known genetic loci at MAPT, MOBP, STX6, SLCO1A2, DUSP10, and SP1, and further uncovered novel signals in APOE, FCHO1/MAP1S, KIF13A, TRIM24, TNXB, and ELOVL1.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40751749": {
+   "pmid": "40751749",
+   "title": "Disruption of hnRNP A2-mediated RNA dynamics by amyloid-β drives MBP increase in Alzheimer's disease.",
+   "year": "2025",
+   "journal": "Cell Mol Life Sci",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40751749/",
+   "mentions": [
+    {
+     "gene": "MOBP",
+     "evidence": "Furthermore, Aβ, through hnRNP A2 disruption, increased the number, cargo and dynamics of Mbp- and Mobp-containing granules, enhanced MBP and MOBP synthesis, and decreased oligodendroglial voltage-gated Ca2+ influx in an MBP-dependent manner.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40465013": {
+   "pmid": "40465013",
+   "title": "Multifactorial etiology of progressive supranuclear palsy (PSP): the genetic component.",
+   "year": "2025",
+   "journal": "Acta Neuropathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40465013/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "MOBP",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "EIF2AK3",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "LRRK2",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "These genes include MAPT, KANSL1, PLEKHM1, STX6, MOBP, EIF2AK3, SLC01 A2, DUSP10, APOE, RUNX2, TRIM11, NFASC/CNTN2 and LRRK2.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "26413239": {
+   "pmid": "26413239",
+   "title": "Genetics of Progressive Supranuclear Palsy.",
+   "year": "2015",
+   "journal": "J Mov Disord",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26413239/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Several mutations in MAPT, the gene that causes a form of familial frontotemporal lobar degeneration with tauopathy, have been identified in both sporadic and familial PSP cases.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "A recent genome-wide association study on autopsyproven PSP revealed additional PSP risk alleles in STX6 and EIF2AK3.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "EIF2AK3",
+     "evidence": "A recent genome-wide association study on autopsyproven PSP revealed additional PSP risk alleles in STX6 and EIF2AK3.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "23116876": {
+   "pmid": "23116876",
+   "title": "An exploratory study on STX6, MOBP, MAPT, and EIF2AK3 and late-onset Alzheimer's disease.",
+   "year": "2013",
+   "journal": "Neurobiol Aging",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23116876/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "An exploratory study on STX6, MOBP, MAPT, and EIF2AK3 and late-onset Alzheimer's disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "MOBP",
+     "evidence": "An exploratory study on STX6, MOBP, MAPT, and EIF2AK3 and late-onset Alzheimer's disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "An exploratory study on STX6, MOBP, MAPT, and EIF2AK3 and late-onset Alzheimer's disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "EIF2AK3",
+     "evidence": "An exploratory study on STX6, MOBP, MAPT, and EIF2AK3 and late-onset Alzheimer's disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "Rs242557 at the MAPT locus was associated with late-onset AD (LOAD) (odds ratio [OR], 1.175; p = 0.026), which appeared to be stronger for LOAD patients with apolipoprotein E (APOE) ε4 allele (OR, 1.510), and this positive association was not changed after adjusting for age, sex, and the APOE ε4-car",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38496636": {
+   "pmid": "38496636",
+   "title": "Ethnic variation and structure-function analysis of tauopathy-associated PERK alleles.",
+   "year": "2024",
+   "journal": "medRxiv",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38496636/",
+   "mentions": [
+    {
+     "gene": "EIF2AK3",
+     "evidence": "EIF2AK3, also known as PERK, plays a pivotal role in cellular proteostasis, orchestrating the Unfolded Protein Response (UPR) and Integrated Stress Response (ISR) pathways.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "34719765": {
+   "pmid": "34719765",
+   "title": "Genome-wide association study and functional validation implicates JADE1 in tauopathy.",
+   "year": "2022",
+   "journal": "Acta Neuropathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34719765/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "We found some significant associations with candidate loci associated with AD (SLC24A4, MS4A6A, HS3ST1) and progressive supranuclear palsy (MAPT and EIF2AK3).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "EIF2AK3",
+     "evidence": "We found some significant associations with candidate loci associated with AD (SLC24A4, MS4A6A, HS3ST1) and progressive supranuclear palsy (MAPT and EIF2AK3).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36563857": {
+   "pmid": "36563857",
+   "title": "Neurodegeneration risk factor, EIF2AK3 (PERK), influences tau protein aggregation.",
+   "year": "2023",
+   "journal": "J Biol Chem",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36563857/",
+   "mentions": [
+    {
+     "gene": "EIF2AK3",
+     "evidence": "Neurodegeneration risk factor, EIF2AK3 (PERK), influences tau protein aggregation.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "37021623": {
+   "pmid": "37021623",
+   "title": "LRRK2 and Parkinson's disease: from genetics to targeted therapy.",
+   "year": "2023",
+   "journal": "Ann Clin Transl Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37021623/",
+   "mentions": [
+    {
+     "gene": "LRRK2",
+     "evidence": "LRRK2 and Parkinson's disease: from genetics to targeted therapy.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "19142648": {
+   "pmid": "19142648",
+   "title": "LRRK2 and neurodegeneration.",
+   "year": "2009",
+   "journal": "Acta Neuropathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19142648/",
+   "mentions": [
+    {
+     "gene": "LRRK2",
+     "evidence": "LRRK2 and neurodegeneration.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38917806": {
+   "pmid": "38917806",
+   "title": "Genome-wide CRISPR screen identifies neddylation as a regulator of neuronal aging and AD neurodegeneration.",
+   "year": "2024",
+   "journal": "Cell Stem Cell",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38917806/",
+   "mentions": []
+  },
+  "41128923": {
+   "pmid": "41128923",
+   "title": "LRRK2 kinase-mediated accumulation of lysosome-associated phospho-Rabs in tauopathies and synucleinopathies.",
+   "year": "2025",
+   "journal": "Acta Neuropathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41128923/",
+   "mentions": [
+    {
+     "gene": "LRRK2",
+     "evidence": "LRRK2 kinase-mediated accumulation of lysosome-associated phospho-Rabs in tauopathies and synucleinopathies.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "41257015": {
+   "pmid": "41257015",
+   "title": "LRRK2 Degraders for Parkinson's Disease and Inflammation: Tau and α‑Synuclein Degraders for Neurodegeneration.",
+   "year": "2025",
+   "journal": "ACS Med Chem Lett",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41257015/",
+   "mentions": [
+    {
+     "gene": "LRRK2",
+     "evidence": "LRRK2 Degraders for Parkinson's Disease and Inflammation: Tau and α‑Synuclein Degraders for Neurodegeneration.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "24951455": {
+   "pmid": "24951455",
+   "title": "Alzheimer's disease risk genes and mechanisms of disease pathogenesis.",
+   "year": "2015",
+   "journal": "Biol Psychiatry",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24951455/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "More recent advances in understanding of the human genome-technologic advances in methods to analyze millions of polymorphisms in thousands of subjects-have revealed new genes associated with AD risk, including ABCA7, BIN1, CASS4, CD33, CD2AP, CELF1, CLU, CR1, DSG2, EPHA1, FERMT2, HLA-DRB5-DBR1, INP",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TREM2",
+     "evidence": "Emerging technologies to analyze the entire genome in large data sets have also revealed coding variants that increase AD risk: PLD3 and TREM2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "CLU",
+     "evidence": "More recent advances in understanding of the human genome-technologic advances in methods to analyze millions of polymorphisms in thousands of subjects-have revealed new genes associated with AD risk, including ABCA7, BIN1, CASS4, CD33, CD2AP, CELF1, CLU, CR1, DSG2, EPHA1, FERMT2, HLA-DRB5-DBR1, INP",
+     "rule": "symbol"
+    },
+    {
+     "gene": "PICALM",
+     "evidence": "More recent advances in understanding of the human genome-technologic advances in methods to analyze millions of polymorphisms in thousands of subjects-have revealed new genes associated with AD risk, including ABCA7, BIN1, CASS4, CD33, CD2AP, CELF1, CLU, CR1, DSG2, EPHA1, FERMT2, HLA-DRB5-DBR1, INP",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "41315858": {
+   "pmid": "41315858",
+   "title": "Microglial phagocytosis in Alzheimer disease.",
+   "year": "2026",
+   "journal": "Nat Rev Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41315858/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TREM2",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol in a sentence about genes or variants"
+    },
+    {
+     "gene": "CLU",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "PICALM",
+     "evidence": "Most of the known genetic risk for AD can be linked to microglial phagocytosis, including ABCA1, ABI3, ACE, ADAM17, APOE, APP, BIN1, BLNK, CD2AP, CD33, CLU, CR1, CTSB, CTSH, EED, GRN, INPP5D, LILRB2, PICALM, PLCG2, PSEN1, PTK2B, SIGLEC11, SORL1, SPI1, TMEM106B and TREM2.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33589840": {
+   "pmid": "33589840",
+   "title": "Genome-wide meta-analysis, fine-mapping and integrative prioritization implicate new Alzheimer's disease risk genes.",
+   "year": "2021",
+   "journal": "Nat Genet",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33589840/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "Combining this information into a quantitative score, we found that evidence converged on likely causal genes, including the above four genes, and those at previously discovered AD loci, including BIN1, APH1B, PTK2B, PILRA and CASS4.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "31727856": {
+   "pmid": "31727856",
+   "title": "Brain cell type-specific enhancer-promoter interactome maps and disease-risk association.",
+   "year": "2019",
+   "journal": "Science",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31727856/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "Deletion of a microglia-specific enhancer harboring AD-risk variants ablated BIN1 expression in microglia, but not in neurons or astrocytes.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "35526014": {
+   "pmid": "35526014",
+   "title": "BIN1 is a key regulator of proinflammatory and neurodegeneration-related activation in microglia.",
+   "year": "2022",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35526014/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "BIN1 is a key regulator of proinflammatory and neurodegeneration-related activation in microglia.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33340485": {
+   "pmid": "33340485",
+   "title": "APOE and Alzheimer's disease: advances in genetics, pathophysiology, and therapeutic approaches.",
+   "year": "2021",
+   "journal": "Lancet Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33340485/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "APOE and Alzheimer's disease: advances in genetics, pathophysiology, and therapeutic approaches.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36348357": {
+   "pmid": "36348357",
+   "title": "ApoE in Alzheimer's disease: pathophysiology and therapeutic strategies.",
+   "year": "2022",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36348357/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Among the increasing number of genetic risk factors identified, the apolipoprotein E (APOE) gene remains the strongest and most prevalent, impacting more than half of all AD cases.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "31367008": {
+   "pmid": "31367008",
+   "title": "Apolipoprotein E and Alzheimer disease: pathobiology and targeting strategies.",
+   "year": "2019",
+   "journal": "Nat Rev Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31367008/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Polymorphism in the apolipoprotein E (APOE) gene is a major genetic risk determinant of late-onset Alzheimer disease (AD), with the APOE*ε4 allele conferring an increased risk and the APOE*ε2 allele conferring a decreased risk relative to the common APOE*ε3 allele.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36634180": {
+   "pmid": "36634180",
+   "title": "ApoE isoform- and microbiota-dependent progression of neurodegeneration in a mouse model of tauopathy.",
+   "year": "2023",
+   "journal": "Science",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36634180/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Apolipoprotein E (ApoE)-mediated neuroinflammation is involved in the progression of tau-mediated neurodegeneration, and emerging evidence suggests that the gut microbiota regulates neuroinflammation in an APOE genotype-dependent manner.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36564824": {
+   "pmid": "36564824",
+   "title": "TREM2 dependent and independent functions of microglia in Alzheimer's disease.",
+   "year": "2022",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36564824/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "TREM2 dependent and independent functions of microglia in Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "28602351": {
+   "pmid": "28602351",
+   "title": "A Unique Microglia Type Associated with Restricting Development of Alzheimer's Disease.",
+   "year": "2017",
+   "journal": "Cell",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28602351/",
+   "mentions": []
+  },
+  "33516818": {
+   "pmid": "33516818",
+   "title": "TREM2, microglia, and Alzheimer's disease.",
+   "year": "2021",
+   "journal": "Mech Ageing Dev",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33516818/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "We conclude that TREM2 can not only influence microglial functions in amyloid and tau pathologies but also participate in inflammatory responses and metabolism, acting alone or with other molecules, such as apolipoprotein E (APOE).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TREM2",
+     "evidence": "TREM2, microglia, and Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "31932797": {
+   "pmid": "31932797",
+   "title": "Human and mouse single-nucleus transcriptomics reveal TREM2-dependent and TREM2-independent cellular responses in Alzheimer's disease.",
+   "year": "2020",
+   "journal": "Nat Med",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31932797/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "Human and mouse single-nucleus transcriptomics reveal TREM2-dependent and TREM2-independent cellular responses in Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36306735": {
+   "pmid": "36306735",
+   "title": "TREM2 drives microglia response to amyloid-β via SYK-dependent and -independent pathways.",
+   "year": "2022",
+   "journal": "Cell",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36306735/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "TREM2 drives microglia response to amyloid-β via SYK-dependent and -independent pathways.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38769824": {
+   "pmid": "38769824",
+   "title": "Microglia, Trem2, and Neurodegeneration.",
+   "year": "2025",
+   "journal": "Neuroscientist",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38769824/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "Human TREM2 mutations are associated with an increased risk of developing Alzheimer disease (AD) and other neurodegenerative diseases.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "31039256": {
+   "pmid": "31039256",
+   "title": "Limbic-predominant age-related TDP-43 encephalopathy (LATE): consensus working group report.",
+   "year": "2019",
+   "journal": "Brain",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31039256/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Genetic studies have thus far indicated five genes with risk alleles for LATE-NC: GRN, TMEM106B, ABCC9, KCNMB2, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "Genetic studies have thus far indicated five genes with risk alleles for LATE-NC: GRN, TMEM106B, ABCC9, KCNMB2, and APOE.",
+     "rule": "symbol in a sentence about genes or variants"
+    }
+   ]
+  },
+  "36747024": {
+   "pmid": "36747024",
+   "title": "Perivascular cells induce microglial phagocytic states and synaptic engulfment via SPP1 in mouse models of Alzheimer's disease.",
+   "year": "2023",
+   "journal": "Nat Neurosci",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36747024/",
+   "mentions": []
+  },
+  "35697501": {
+   "pmid": "35697501",
+   "title": "Neuropathology and emerging biomarkers in corticobasal syndrome.",
+   "year": "2022",
+   "journal": "J Neurol Neurosurg Psychiatry",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35697501/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Genetic mutations associated with CBS, including GRN and MAPT, are also reviewed.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "Genetic mutations associated with CBS, including GRN and MAPT, are also reviewed.",
+     "rule": "symbol in a sentence about genes or variants"
+    }
+   ]
+  },
+  "38634500": {
+   "pmid": "38634500",
+   "title": "Cognitively healthy centenarians are genetically protected against Alzheimer's disease.",
+   "year": "2024",
+   "journal": "Alzheimers Dement",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38634500/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "The protective effect concentrated on the alleles in/near ANKH, GRN, TMEM106B, SORT1, PLCG2, RIN3, and APOE genes.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "The protective effect concentrated on the alleles in/near ANKH, GRN, TMEM106B, SORT1, PLCG2, RIN3, and APOE genes.",
+     "rule": "symbol in a sentence about genes or variants"
+    }
+   ]
+  },
+  "38976650": {
+   "pmid": "38976650",
+   "title": "Gba1 E326K renders motor and non-motor symptoms with pathological α-synuclein, tau and glial activation.",
+   "year": "2024",
+   "journal": "Brain",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38976650/",
+   "mentions": [
+    {
+     "gene": "GBA1",
+     "evidence": "Mutations in the GBA1 gene are common genetic risk factors for Parkinson's disease, disrupting enzymatic activity and causing lysosomal dysfunction, leading to elevated α-synuclein levels.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40541208": {
+   "pmid": "40541208",
+   "title": "Diagnostic and prognostic value of α-synuclein seed amplification assay kinetic measures in Parkinson's disease: a longitudinal cohort study.",
+   "year": "2025",
+   "journal": "Lancet Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40541208/",
+   "mentions": [
+    {
+     "gene": "GBA1",
+     "evidence": "TTT was faster in GBA1-associated Parkinson's disease compared with sporadic Parkinson's disease in both the PPMI (p=0·04) and Tübingen (p=0·01) cohorts.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "42258190": {
+   "pmid": "42258190",
+   "title": "Pathology and Genetics in a Global Cohort of Parkinsonian Disorders.",
+   "year": "2026",
+   "journal": "JAMA Neurol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42258190/",
+   "mentions": [
+    {
+     "gene": "LRRK2",
+     "evidence": "Carriers of the GBA1 variant exhibited greater Lewy body burden compared with noncarriers (OR, 1.94; 95% CI, 1.24-3.03; P = .01) or carriers of the LRRK2 variant (OR, 7.44; 95% CI, 2.16-25.64; P = .01).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GBA1",
+     "evidence": "Carriers of the GBA1 variant exhibited greater Lewy body burden compared with noncarriers (OR, 1.94; 95% CI, 1.24-3.03; P = .01) or carriers of the LRRK2 variant (OR, 7.44; 95% CI, 2.16-25.64; P = .01).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "37482676": {
+   "pmid": "37482676",
+   "title": "Should evidence of an autolysosomal de-acidification defect in Alzheimer and Parkinson diseases call for caution in prescribing chronic PPI and DMARD?",
+   "year": "2023",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37482676/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "This commentary aims to open the discussion on the possible mechanisms connecting the long-term prescribing of these drugs to the elderly and the incidence of neurodegenerative diseases.Abbreviations: AD: Alzheimer disease; APP-βCTF: amyloid beta precursor protein-C-terminal fragment; BACE1: beta-se",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GBA1",
+     "evidence": "This commentary aims to open the discussion on the possible mechanisms connecting the long-term prescribing of these drugs to the elderly and the incidence of neurodegenerative diseases.Abbreviations: AD: Alzheimer disease; APP-βCTF: amyloid beta precursor protein-C-terminal fragment; BACE1: beta-se",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "This commentary aims to open the discussion on the possible mechanisms connecting the long-term prescribing of these drugs to the elderly and the incidence of neurodegenerative diseases.Abbreviations: AD: Alzheimer disease; APP-βCTF: amyloid beta precursor protein-C-terminal fragment; BACE1: beta-se",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "42987827": {
+   "pmid": "42987827",
+   "title": "Lipid homeostasis and cellular metabolism in neurodegenerative diseases: A maturing framework to guide therapeutic development.",
+   "year": "2026",
+   "journal": "Cell Rep Med",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42987827/",
+   "mentions": []
+  },
+  "34239132": {
+   "pmid": "34239132",
+   "title": "Single-nucleus chromatin accessibility and transcriptomic characterization of Alzheimer's disease.",
+   "year": "2021",
+   "journal": "Nat Genet",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34239132/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "We identified cell-type-specific, disease-associated candidate cis-regulatory elements and their candidate target genes, including an oligodendrocyte-associated regulatory module containing links to APOE and CLU.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "CLU",
+     "evidence": "We identified cell-type-specific, disease-associated candidate cis-regulatory elements and their candidate target genes, including an oligodendrocyte-associated regulatory module containing links to APOE and CLU.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "34880498": {
+   "pmid": "34880498",
+   "title": "Exercise plasma boosts memory and dampens brain inflammation via clusterin.",
+   "year": "2021",
+   "journal": "Nature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34880498/",
+   "mentions": [
+    {
+     "gene": "CLU",
+     "evidence": "Plasma proteomic analysis revealed a concerted increase in complement cascade inhibitors including clusterin (CLU).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40311610": {
+   "pmid": "40311610",
+   "title": "CLU alleviates Alzheimer's disease-relevant processes by modulating astrocyte reactivity and microglia-dependent synaptic density.",
+   "year": "2025",
+   "journal": "Neuron",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40311610/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Reduction of astrocyte CLU induced microglia-dependent modulation of extracellular apolipoprotein E (APOE) and phosphorylated tau, as well as increased microglial phagocytosis and reduced synapse numbers.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "CLU",
+     "evidence": "CLU alleviates Alzheimer's disease-relevant processes by modulating astrocyte reactivity and microglia-dependent synaptic density.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40903578": {
+   "pmid": "40903578",
+   "title": "PICALM Alzheimer's risk allele causes aberrant lipid droplets in microglia.",
+   "year": "2025",
+   "journal": "Nature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40903578/",
+   "mentions": [
+    {
+     "gene": "PICALM",
+     "evidence": "PICALM Alzheimer's risk allele causes aberrant lipid droplets in microglia.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40676597": {
+   "pmid": "40676597",
+   "title": "Multi-ancestry genome-wide meta-analysis of 56,241 individuals identifies known and novel cross-population and ancestry-specific associations as novel risk loci for Alzheimer's disease.",
+   "year": "2025",
+   "journal": "Genome Biol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40676597/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "We identify 13 loci with cross-population associations including known loci at/near CR1, BIN1, TREM2, CD2AP, PTK2B, CLU, SHARPIN, MS4A6A, PICALM, ABCA7, APOE, and two novel loci not previously reported at 11p12 (LRRC4C) and 12q24.13 (LHX5-AS1).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "We identify 13 loci with cross-population associations including known loci at/near CR1, BIN1, TREM2, CD2AP, PTK2B, CLU, SHARPIN, MS4A6A, PICALM, ABCA7, APOE, and two novel loci not previously reported at 11p12 (LRRC4C) and 12q24.13 (LHX5-AS1).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TREM2",
+     "evidence": "We identify 13 loci with cross-population associations including known loci at/near CR1, BIN1, TREM2, CD2AP, PTK2B, CLU, SHARPIN, MS4A6A, PICALM, ABCA7, APOE, and two novel loci not previously reported at 11p12 (LRRC4C) and 12q24.13 (LHX5-AS1).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "CLU",
+     "evidence": "We identify 13 loci with cross-population associations including known loci at/near CR1, BIN1, TREM2, CD2AP, PTK2B, CLU, SHARPIN, MS4A6A, PICALM, ABCA7, APOE, and two novel loci not previously reported at 11p12 (LRRC4C) and 12q24.13 (LHX5-AS1).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "PICALM",
+     "evidence": "We identify 13 loci with cross-population associations including known loci at/near CR1, BIN1, TREM2, CD2AP, PTK2B, CLU, SHARPIN, MS4A6A, PICALM, ABCA7, APOE, and two novel loci not previously reported at 11p12 (LRRC4C) and 12q24.13 (LHX5-AS1).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36552756": {
+   "pmid": "36552756",
+   "title": "PICALM and Alzheimer's Disease: An Update and Perspectives.",
+   "year": "2022",
+   "journal": "Cells",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36552756/",
+   "mentions": [
+    {
+     "gene": "BIN1",
+     "evidence": "Genome-wide association studies (GWAS) have identified the PICALM (Phosphatidylinositol binding clathrin-assembly protein) gene as the most significant genetic susceptibility locus after APOE and BIN1.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "Genome-wide association studies (GWAS) have identified the PICALM (Phosphatidylinositol binding clathrin-assembly protein) gene as the most significant genetic susceptibility locus after APOE and BIN1.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "PICALM",
+     "evidence": "PICALM and Alzheimer's Disease: An Update and Perspectives.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38343132": {
+   "pmid": "38343132",
+   "title": "Gene replacement-Alzheimer's disease (GR-AD): Modeling the genetics of human dementias in mice.",
+   "year": "2024",
+   "journal": "Alzheimers Dement",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38343132/",
+   "mentions": []
+  },
+  "38687811": {
+   "pmid": "38687811",
+   "title": "Brain high-throughput multi-omics data reveal molecular heterogeneity in Alzheimer's disease.",
+   "year": "2024",
+   "journal": "PLoS Biol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38687811/",
+   "mentions": [
+    {
+     "gene": "SNCA",
+     "evidence": "AD cross-omics data integration with transcriptomic data from an SNCA mouse model revealed an overlapping signature.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39620845": {
+   "pmid": "39620845",
+   "title": "Genetics and Neuropathology of Neurodegenerative Dementias.",
+   "year": "2024",
+   "journal": "Continuum (Minneap Minn)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39620845/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Several genes have been linked to monogenic forms of dementia (eg, APP, PSEN1, PSEN2, SNCA, GRN, C9orf72, MAPT) and an even larger number of genetic variants are known to influence susceptibility for developing dementia.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "Several genes have been linked to monogenic forms of dementia (eg, APP, PSEN1, PSEN2, SNCA, GRN, C9orf72, MAPT) and an even larger number of genetic variants are known to influence susceptibility for developing dementia.",
+     "rule": "symbol in a sentence about genes or variants"
+    },
+    {
+     "gene": "SNCA",
+     "evidence": "Several genes have been linked to monogenic forms of dementia (eg, APP, PSEN1, PSEN2, SNCA, GRN, C9orf72, MAPT) and an even larger number of genetic variants are known to influence susceptibility for developing dementia.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38009729": {
+   "pmid": "38009729",
+   "title": "TRIM22 facilitates autophagosome-lysosome fusion by mediating the association of GABARAPs and PLEKHM1.",
+   "year": "2024",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38009729/",
+   "mentions": [
+    {
+     "gene": "SNCA",
+     "evidence": "These findings suggest TRIM22 as a critical autophagic regulator that orchestrates autophagosome-lysosome fusion by scaffolding autophagy-related proteins, thus representing a potential therapeutic target in neurodegenerative diseases.Abbreviations: AD: Alzheimer disease; ADAOO: AD age of onset; AIC",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "41129723": {
+   "pmid": "41129723",
+   "title": "Virtual screening of drugs against multiple targets of Alzheimer's disease.",
+   "year": "2025",
+   "journal": "J Alzheimers Dis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41129723/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "BackgroundDrug repurposing offers a rapid, cost-effective approach for discovering therapies against multiple targets.ObjectiveHere, we screen virtual ligand libraries consisting of 3468 approved drugs against 11 protein targets associated with Alzheimer's disease (AD).MethodsWe employ blind molecul",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SNCA",
+     "evidence": "BackgroundDrug repurposing offers a rapid, cost-effective approach for discovering therapies against multiple targets.ObjectiveHere, we screen virtual ligand libraries consisting of 3468 approved drugs against 11 protein targets associated with Alzheimer's disease (AD).MethodsWe employ blind molecul",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36732333": {
+   "pmid": "36732333",
+   "title": "The AAA+ chaperone VCP disaggregates Tau fibrils and generates aggregate seeds in a cellular system.",
+   "year": "2023",
+   "journal": "Nat Commun",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36732333/",
+   "mentions": [
+    {
+     "gene": "VCP",
+     "evidence": "The AAA+ chaperone VCP disaggregates Tau fibrils and generates aggregate seeds in a cellular system.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39596399": {
+   "pmid": "39596399",
+   "title": "The Mechanistic Link Between Tau-Driven Proteotoxic Stress and Cellular Senescence in Alzheimer's Disease.",
+   "year": "2024",
+   "journal": "Int J Mol Sci",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39596399/",
+   "mentions": [
+    {
+     "gene": "VCP",
+     "evidence": "Neurofibrillary tangles (NFTs) form upon the impairment of aggrephagy, and eventually, the ubiquitin chaperone valosin-containing protein (VCP) and heat shock 70 kDa protein (HSP70) are recruited to the sites of NFTs for the extraction of tau for the ubiquitin-proteasome system (UPS)-mediated degrad",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39773263": {
+   "pmid": "39773263",
+   "title": "VCP regulates early tau seed amplification via specific cofactors.",
+   "year": "2025",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39773263/",
+   "mentions": [
+    {
+     "gene": "VCP",
+     "evidence": "VCP regulates early tau seed amplification via specific cofactors.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40902597": {
+   "pmid": "40902597",
+   "title": "Polyserine-mediated targeting of FAF2/UBXD8 ameliorates tau aggregation.",
+   "year": "2025",
+   "journal": "Neuron",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40902597/",
+   "mentions": [
+    {
+     "gene": "VCP",
+     "evidence": "Polyserine targeting was most effective at mitigating tau aggregation when fused to the vasolin-containing protein (VCP) adaptor protein fas-associated factor family member 2/UBX domain-containing protein 8 (FAF2/UBXD8).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "41123674": {
+   "pmid": "41123674",
+   "title": "The connection between autophagy and Alzheimer's disease.",
+   "year": "2025",
+   "journal": "Inflamm Res",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41123674/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "It seems that Alzheimer-related proteins such as APOE4, TREM2, PSEN1/2, APP and Tau can regulate autophagy.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "VCP",
+     "evidence": "In turn, depending on the cellular system and animal model, autophagy regulating proteins such as Atg7, BECN1, GSK3B, MAP1LC3B, SQSTM1, TFEB and VCP can affect AD progression as discussed.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "In turn, depending on the cellular system and animal model, autophagy regulating proteins such as Atg7, BECN1, GSK3B, MAP1LC3B, SQSTM1, TFEB and VCP can affect AD progression as discussed.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "34930382": {
+   "pmid": "34930382",
+   "title": "TDP-43 Pathology in Alzheimer's Disease.",
+   "year": "2021",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34930382/",
+   "mentions": [
+    {
+     "gene": "TARDBP",
+     "evidence": "Transactive response DNA binding protein of 43 kDa (TDP-43) is an intranuclear protein encoded by the TARDBP gene that is involved in RNA splicing, trafficking, stabilization, and thus, the regulation of gene expression.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38175301": {
+   "pmid": "38175301",
+   "title": "Cryptic splicing of stathmin-2 and UNC13A mRNAs is a pathological hallmark of TDP-43-associated Alzheimer's disease.",
+   "year": "2024",
+   "journal": "Acta Neuropathol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38175301/",
+   "mentions": []
+  },
+  "40633584": {
+   "pmid": "40633584",
+   "title": "Circular RNAs from the MAPT and TARDBP genes: Novel players in neurodegeneration?",
+   "year": "2025",
+   "journal": "Neurochem Int",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40633584/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Circular RNAs from the MAPT and TARDBP genes: Novel players in neurodegeneration?",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TARDBP",
+     "evidence": "Circular RNAs from the MAPT and TARDBP genes: Novel players in neurodegeneration?",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "35344985": {
+   "pmid": "35344985",
+   "title": "Age-dependent formation of TMEM106B amyloid filaments in human brains.",
+   "year": "2022",
+   "journal": "Nature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35344985/",
+   "mentions": [
+    {
+     "gene": "TARDBP",
+     "evidence": "Filamentous inclusions of the proteins tau, amyloid-β, α-synuclein and transactive response DNA-binding protein (TARDBP; also known as TDP-43) are the most common1,2.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39044253": {
+   "pmid": "39044253",
+   "title": "Astrocytic autophagy plasticity modulates Aβ clearance and cognitive function in Alzheimer's disease.",
+   "year": "2024",
+   "journal": "Mol Neurodegener",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39044253/",
+   "mentions": [
+    {
+     "gene": "SQSTM1",
+     "evidence": "To verify the role of astrocytic autophagy in an AD mouse model, we developed AAVs expressing shRNAs for MAP1LC3B/LC3B (LC3B) and Sequestosome1 (SQSTM1) based on AAV-R-CREon vector, which is a Cre recombinase-dependent gene-silencing system.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33500732": {
+   "pmid": "33500732",
+   "title": "Inhibition of miR-331-3p and miR-9-5p ameliorates Alzheimer's disease by enhancing autophagy.",
+   "year": "2021",
+   "journal": "Theranostics",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33500732/",
+   "mentions": []
+  },
+  "33622188": {
+   "pmid": "33622188",
+   "title": "Electroacupuncture ameliorates beta-amyloid pathology and cognitive impairment in Alzheimer disease via a novel mechanism involving activation of TFEB (transcription factor EB).",
+   "year": "2021",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33622188/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Therefore, TNEA represents a promising acupuncture therapy for AD, via a novel mechanism involving TFEB activation.Abbreviations Aβ: β-amyloid; AD: Alzheimer disease; AIF1/IBA1: allograft inflammatory factor 1; AKT1: thymoma viral proto-oncogene 1; ALP: autophagy-lysosomal pathway; APP: amyloid beta",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "Therefore, TNEA represents a promising acupuncture therapy for AD, via a novel mechanism involving TFEB activation.Abbreviations Aβ: β-amyloid; AD: Alzheimer disease; AIF1/IBA1: allograft inflammatory factor 1; AKT1: thymoma viral proto-oncogene 1; ALP: autophagy-lysosomal pathway; APP: amyloid beta",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39813987": {
+   "pmid": "39813987",
+   "title": "The ER protein CANX (calnexin)-mediated autophagy protects against alzheimer disease.",
+   "year": "2025",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39813987/",
+   "mentions": [
+    {
+     "gene": "SQSTM1",
+     "evidence": "These findings reveal a novel role of CANX in autophagy activity and cognitive function by cooperating with ULK1.Abbreviation: AD: Alzheimer disease; APEX: ascorbate peroxidase; APP: amyloid beta precursor protein; APP-PSEN1 mice: amyloid beta precursor protein-presenilin 1 transgenic mice; ATG: aut",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33124469": {
+   "pmid": "33124469",
+   "title": "Antidepressant drug sertraline modulates AMPK-MTOR signaling-mediated autophagy via targeting mitochondrial VDAC1 protein.",
+   "year": "2021",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33124469/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "We further show that Sert suppresses tauopathy by promoting the autophagic degradation of MAPT (microtubule associated protein tau) protein via inducing autophagy.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "Our study demonstrates the potential of Sert as a novel small molecule autophagy-inducing agent and provides a new drug candidate to treat autophagy related diseases by targeting VDAC1.Abbreviations: AMP: adenosine monophosphate; AMPK: AMP-activated protein kinase; ATP: adenosine triphosphate; Baf: ",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39051473": {
+   "pmid": "39051473",
+   "title": "Spautin-1 promotes PINK1-PRKN-dependent mitophagy and improves associative learning capability in an alzheimer disease animal model.",
+   "year": "2024",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39051473/",
+   "mentions": [
+    {
+     "gene": "OPTN",
+     "evidence": "As deficiency of mitophagy is closely implicated in the pathogenesis of neurodegenerative disorders, the pro-mitophagy function of spautin-1 might suggest its therapeutic potential in neurodegenerative disorders such as AD.Abbreviations: AD, Alzheimer disease; ATG, autophagy related; BafA1, bafilomy",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40963907": {
+   "pmid": "40963907",
+   "title": "Targeted autophagic clearance of Tau protects against Alzheimer's disease through amelioration of Tau-mediated lysosomal stress.",
+   "year": "2025",
+   "journal": "Theranostics",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40963907/",
+   "mentions": [
+    {
+     "gene": "OPTN",
+     "evidence": "TA-3 treatment induced LC3, K63, OPTN or NDP52 puncta, which was partially colocalized with Tau oligomer.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40898372": {
+   "pmid": "40898372",
+   "title": "Optineurin deficiency disrupts phosphorylated tau proteostasis and clusterin expression in human neurons.",
+   "year": "2025",
+   "journal": "Acta Neuropathol Commun",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40898372/",
+   "mentions": [
+    {
+     "gene": "OPTN",
+     "evidence": "Optineurin (OPTN) is an autophagy adaptor protein involved in selective autophagy, including aggrephagy and mitophagy.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "36958424": {
+   "pmid": "36958424",
+   "title": "Targeting autophagy receptors OPTN and SQSTM1 as a novel therapeutic strategy for osteoporosis complicated with Alzheimer's disease.",
+   "year": "2023",
+   "journal": "Chem Biol Interact",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36958424/",
+   "mentions": [
+    {
+     "gene": "SQSTM1",
+     "evidence": "Targeting autophagy receptors OPTN and SQSTM1 as a novel therapeutic strategy for osteoporosis complicated with Alzheimer's disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "OPTN",
+     "evidence": "Targeting autophagy receptors OPTN and SQSTM1 as a novel therapeutic strategy for osteoporosis complicated with Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39753133": {
+   "pmid": "39753133",
+   "title": "Anti-herpetic tau preserves neurons via the cGAS-STING-TBK1 pathway in Alzheimer's disease.",
+   "year": "2025",
+   "journal": "Cell Rep",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39753133/",
+   "mentions": [
+    {
+     "gene": "TBK1",
+     "evidence": "Anti-herpetic tau preserves neurons via the cGAS-STING-TBK1 pathway in Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "40403897": {
+   "pmid": "40403897",
+   "title": "Icariin alleviates cognitive dysfunction by reducing neuroinflammation via the cGAS-STING pathway.",
+   "year": "2025",
+   "journal": "J Ethnopharmacol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40403897/",
+   "mentions": [
+    {
+     "gene": "TBK1",
+     "evidence": "It specifically inhibited the activation of the cGAS-STING pathway and down-regulated the expression of cGAS, STING, p-TBK1/TBK1, p-IRF3/IRF3 and p-NF-κB/NF-κB.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33044112": {
+   "pmid": "33044112",
+   "title": "SSH1 impedes SQSTM1/p62 flux and MAPT/Tau clearance independent of CFL (cofilin) activation.",
+   "year": "2021",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33044112/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "SSH1 impedes SQSTM1/p62 flux and MAPT/Tau clearance independent of CFL (cofilin) activation.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "SSH1 impedes SQSTM1/p62 flux and MAPT/Tau clearance independent of CFL (cofilin) activation.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TBK1",
+     "evidence": "Abbreviations: AAV: adeno-associated virus; Aβ42O: amyloid β1-42 oligomers; AD: Alzheimer disease; CA3: cornu Ammonis 3; CSNK2/CK2: casein kinase 2; FCCP: 2-[2-[4-(trifluoromethoxy)phenyl]hydrazinylidene]-propanedinitrile; FTLD: frontotemporal lobar degeneration; GFP: green fluorescent protein; MAP1",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "42443967": {
+   "pmid": "42443967",
+   "title": "Microglial mitophagy as an immunometabolic checkpoint in alzheimer's disease: linking mitochondrial quality control to neuroinflammation.",
+   "year": "2026",
+   "journal": "J Neuroinflammation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42443967/",
+   "mentions": [
+    {
+     "gene": "TREM2",
+     "evidence": "Recent studies have highlighted microglial mitophagy as an important interface linking mitochondrial quality control to innate immune responses.Intact mitophagy facilitates the timely clearance of damaged mitochondria, thereby limiting the release of mitochondrial DAMPs (e.g., mtDNA and mtROS) and h",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TBK1",
+     "evidence": "We further discuss potential mechanisms through which mitophagic dysfunction may contribute to the amplification of neuroinflammation, including the release of mitochondrial DAMPs, the reprogramming of TBK1 signaling, and intercellular interactions.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "35842134": {
+   "pmid": "35842134",
+   "title": "Genetics of progressive supranuclear palsy in a Chinese population.",
+   "year": "2022",
+   "journal": "Neurobiol Dis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35842134/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "MOBP",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "STX6",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "EIF2AK3",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "LRRK2",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "APOE",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GRN",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol in a sentence about genes or variants"
+    },
+    {
+     "gene": "GBA1",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TARDBP",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "TBK1",
+     "evidence": "A detailed literature search identified 19 PSP-associated genes: MAPT, LRRK2, LRP10, DCTN1, GRN, NPC1, PARK, TARDBP, TBK1, BSN, GBA, STX6, EIF2AK3, MOBP, DUSP10, SLCO1A2, RUNX2, CXCR4, and APOE.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "30898012": {
+   "pmid": "30898012",
+   "title": "Activation of PPARA-mediated autophagy reduces Alzheimer disease-like pathology and cognitive decline in a murine model.",
+   "year": "2020",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30898012/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "These results indicated that PPARA is an important factor regulating autophagy in the clearance of Aβ and suggested gemfibrozil be assessed as a possible treatment for AD.Abbreviation: Aβ: amyloid beta; ACTB: actin beta; ADAM10: ADAM metallopeptidase domain 10; AD: Alzheimer disease; AIF1/IBA1: allo",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "Food and Drug Administration; FKBP5: FK506 binding protein 5; GAPDH: glyceraldehyde-3-phosphate dehydrogenase; gemfibrozil: 5-(2,5-dimethylphenoxy)-2,2-dimethylpentanoic acid; GFAP: glial fibrillary acidic protein; GLI2/THP1: GLI family zinc finger 2; HM: human microglia; IL6: interleukin 6; LAMP1: ",
+     "rule": "symbol"
+    },
+    {
+     "gene": "ACTB",
+     "evidence": "These results indicated that PPARA is an important factor regulating autophagy in the clearance of Aβ and suggested gemfibrozil be assessed as a possible treatment for AD.Abbreviation: Aβ: amyloid beta; ACTB: actin beta; ADAM10: ADAM metallopeptidase domain 10; AD: Alzheimer disease; AIF1/IBA1: allo",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GAPDH",
+     "evidence": "Food and Drug Administration; FKBP5: FK506 binding protein 5; GAPDH: glyceraldehyde-3-phosphate dehydrogenase; gemfibrozil: 5-(2,5-dimethylphenoxy)-2,2-dimethylpentanoic acid; GFAP: glial fibrillary acidic protein; GLI2/THP1: GLI family zinc finger 2; HM: human microglia; IL6: interleukin 6; LAMP1: ",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "38383858": {
+   "pmid": "38383858",
+   "title": "Leveraging electronic health records and knowledge networks for Alzheimer's disease prediction and sex-specific biological insights.",
+   "year": "2024",
+   "journal": "Nat Aging",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38383858/",
+   "mentions": [
+    {
+     "gene": "APOE",
+     "evidence": "Knowledge networks highlight shared genes between multiple top predictors and AD (for example, APOE, ACTB, IL6 and INS).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "ACTB",
+     "evidence": "Knowledge networks highlight shared genes between multiple top predictors and AD (for example, APOE, ACTB, IL6 and INS).",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "42089894": {
+   "pmid": "42089894",
+   "title": "Exploring peripheral immune mechanisms and potential therapeutic drugs for Alzheimer's disease.",
+   "year": "2026",
+   "journal": "Naunyn Schmiedebergs Arch Pharmacol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42089894/",
+   "mentions": [
+    {
+     "gene": "ACTB",
+     "evidence": "Several immune-related genes, including ACTB, TP53, HIF1A, and BCL-2, were differentially expressed in AD.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "30744518": {
+   "pmid": "30744518",
+   "title": "BAG3 and SYNPO (synaptopodin) facilitate phospho-MAPT/Tau degradation via autophagy in neuronal processes.",
+   "year": "2019",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30744518/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "BAG3 and SYNPO (synaptopodin) facilitate phospho-MAPT/Tau degradation via autophagy in neuronal processes.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "A block of autophagy leads to accumulation of the autophagic receptor protein SQSTM1/p62 (sequestosome 1) as well as MAPT phosphorylated at Ser262 (p-Ser262).",
+     "rule": "symbol"
+    },
+    {
+     "gene": "ACTB",
+     "evidence": "This appears to be crucial for the maintenance of a healthy, functional synapse.Abbreviations: aa: amino acids; ACTB: actin beta; BafA1: bafilomycin A1; BAG3: BCL2 associated athanogene 3; CQ chloroquine; CTSL: cathepsin L; DIV: days in vitro; DLG4/PSD95: discs large MAGUK scaffold protein 4; HSPA/H",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "29142239": {
+   "pmid": "29142239",
+   "title": "Differential overexpression of SERPINA3 in human prion diseases.",
+   "year": "2017",
+   "journal": "Sci Rep",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29142239/",
+   "mentions": [
+    {
+     "gene": "ACTB",
+     "evidence": "Real Time-quantitative PCR was performed for SERPINA3 transcript, and ACTB, RPL19, GAPDH and B2M were used as reference genes.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GAPDH",
+     "evidence": "Real Time-quantitative PCR was performed for SERPINA3 transcript, and ACTB, RPL19, GAPDH and B2M were used as reference genes.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "21423189": {
+   "pmid": "21423189",
+   "title": "Delivery of siRNA to the mouse brain by systemic injection of targeted exosomes.",
+   "year": "2011",
+   "journal": "Nat Biotechnol",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21423189/",
+   "mentions": [
+    {
+     "gene": "GAPDH",
+     "evidence": "Intravenously injected RVG-targeted exosomes delivered GAPDH siRNA specifically to neurons, microglia, oligodendrocytes in the brain, resulting in a specific gene knockdown.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "33852912": {
+   "pmid": "33852912",
+   "title": "Reducing acetylated tau is neuroprotective in brain injury.",
+   "year": "2021",
+   "journal": "Cell",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33852912/",
+   "mentions": [
+    {
+     "gene": "GAPDH",
+     "evidence": "This is mediated by S-nitrosylated-GAPDH, which simultaneously inactivates Sirtuin1 deacetylase and activates p300/CBP acetyltransferase, increasing neuronal ac-tau.",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "39635882": {
+   "pmid": "39635882",
+   "title": "Upregulation of ISG15 induced by MAPT/tau accumulation represses autophagic flux by inhibiting HDAC6 activity: a vicious cycle in Alzheimer disease.",
+   "year": "2025",
+   "journal": "Autophagy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39635882/",
+   "mentions": [
+    {
+     "gene": "MAPT",
+     "evidence": "Upregulation of ISG15 induced by MAPT/tau accumulation represses autophagic flux by inhibiting HDAC6 activity: a vicious cycle in Alzheimer disease.",
+     "rule": "symbol"
+    },
+    {
+     "gene": "SQSTM1",
+     "evidence": "This study identifies ISG15 as a key regulator of autophagic flux in AD, suggesting that targeting ISG15-mediated autophagy could offer therapeutic potential for AD.Abbreviation: AAV: adeno-associated virus; AD: Alzheimer disease; ALP: autophagy-lysosomal pathway; ANOVA: analysis of variance; AP: au",
+     "rule": "symbol"
+    },
+    {
+     "gene": "GAPDH",
+     "evidence": "This study identifies ISG15 as a key regulator of autophagic flux in AD, suggesting that targeting ISG15-mediated autophagy could offer therapeutic potential for AD.Abbreviation: AAV: adeno-associated virus; AD: Alzheimer disease; ALP: autophagy-lysosomal pathway; ANOVA: analysis of variance; AP: au",
+     "rule": "symbol"
+    }
+   ]
+  },
+  "25246025": {
+   "pmid": "25246025",
+   "title": "Glyceraldehyde-3-phosphate dehydrogenase (GAPDH) and Alzheimer's disease.",
+   "year": "2014",
+   "journal": "Pathol Biol (Paris)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25246025/",
+   "mentions": [
+    {
+     "gene": "GAPDH",
+     "evidence": "Glyceraldehyde-3-phosphate dehydrogenase (GAPDH) and Alzheimer's disease.",
+     "rule": "symbol"
+    }
+   ]
+  }
+ }
+}

@@ -60,6 +60,12 @@ class TriageHits(_Args):
     top: int = Field(10, ge=1, le=25)
 
 
+class FindLiterature(_Args):
+    gene: str = Field("", max_length=15, pattern=r"^[A-Za-z0-9-]*$")
+    with_gene: str = Field("", max_length=15, pattern=r"^[A-Za-z0-9-]*$")
+    top: int = Field(5, ge=1, le=10)
+
+
 class NoArgs(_Args):
     pass
 
@@ -84,6 +90,7 @@ INPUT_MODELS: dict[str, type[_Args]] = {
     "find_protocol": FindProtocol,
     "build_cohort": BuildCohort,
     "triage_hits": TriageHits,
+    "find_literature": FindLiterature,
     "check_data": NoArgs,
     "draft_report": DraftReport,
     "graph_neighbors": GraphNeighbors,

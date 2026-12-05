@@ -16,7 +16,8 @@ Run from this skill's folder:
 - `python3 scripts/lablinker.py tool check_data`: every problem the quality checks found, and its status.
 - `python3 scripts/lablinker.py tool graph_neighbors node=<node id>`: everything linked to a node in the knowledge graph.
 - `python3 scripts/lablinker.py tool find_protocol [query="<code or site>"] [field="<heparin, shaking, seeding agent...>"]`: protocol details exactly as written in the notes, with the line each came from. Leave `query` empty to put the sites side by side.
-- `python3 scripts/lablinker.py tool build_cohort diagnosis=PSP basis=<any|neuropath|clinical> require="tau_pet, csf_proteomics" requested_by="<the person asking>"`: who matches, with the file and row behind every field, who was left out and why. It writes a manifest that needs a second person's approval before it is shared. `require` can list `tau_pet`, `mri`, `csf_proteomics`, `ipsc_line`.
+- `python3 scripts/lablinker.py tool build_cohort diagnosis=PSP basis=<any|neuropath|clinical> require="tau_pet, csf_proteomics" grant=<data-use code, if the person gave one>`: who matches, with the file and row behind every field, who was left out and why. It writes a manifest that needs a second person's approval before it is shared. `require` can list `tau_pet`, `mri`, `csf_proteomics`, `ipsc_line`.
+- `python3 scripts/lablinker.py tool find_literature gene=<SYMBOL> [with_gene=<SYMBOL>] [top=5]`: PubMed papers that name a gene with tauopathy (optionally two genes together), each with PMID, link and the sentence. They are co-mentions, never findings. Quote the PMIDs as given, say whether the answer is live or a saved copy, and repeat any "set aside" note.
 - `python3 scripts/lablinker.py tool triage_hits [query="<part of the file name>"] [top=10]`: rank an uploaded screen hit list using public databases. The answer says whether the annotations are live or a dated saved copy; repeat that.
 - `python3 scripts/lablinker.py tool draft_report`: draft the weekly lab update. It goes to the review queue; it is not shared until a person approves it.
 
@@ -25,6 +26,6 @@ Run from this skill's folder:
 - Every number you give must come from a command's output in this conversation. Never answer numbers from memory.
 - End answers that contain data with the sources the command listed.
 - If a condition has no data, or a value is disputed, say so plainly instead of filling the gap.
-- For a cohort, use the name of the person who is asking, exactly as they gave it. If a source is refused because that person has no data-use agreement, say so and stop: never try another name, and never describe data you did not read.
+- The server, not you, decides who a cohort is built for. A source behind a data-use agreement is read only if the person asking gives you a one-time data-use code (they get it from the Lab Linker page, and only someone with the agreement can). Pass it as `grant=<code>`, once, exactly as given. If you have no code, or the tool refuses, say so, tell them they can get a code from the page, and stop: never invent a code, never try another name or route, and never describe data you did not read.
 - Screen scores in a hit list may be made up (the file says so). Say which numbers come from the file and which from public databases, and never describe a gene as a validated target.
 - You cannot change data. If something looks wrong, explain it and point to the review queue.

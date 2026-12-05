@@ -23,7 +23,7 @@ import shutil
 import time
 from pathlib import Path
 
-from . import db, events
+from . import auth, db, events
 from .config import settings
 from .ontology import ontology
 
@@ -121,8 +121,13 @@ def read_portal(filename: str, rows: list[dict]) -> dict | None:
 # --- building a cohort -------------------------------------------------------------------
 
 def _groups(person: str) -> list[str]:
-    people = _cfg().get("people", {}) or {}
-    return people.get(person, people.get("default", []))
+    """Agreements on record for a person. Fail closed: a name not listed holds none (matched the way four-eyes
+    matches names, so case, titles and lookalike letters do not matter)."""
+    key = auth.identity_key(person)
+    for name, groups in (_cfg().get("people", {}) or {}).items():
+        if key and auth.identity_key(name) == key:
+            return list(groups or [])
+    return []
 
 
 def _sources() -> dict[str, dict]:

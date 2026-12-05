@@ -69,6 +69,7 @@ class Ontology:
         self.assay_quality: dict = self.raw.get("assay_quality", {})
         self.portals: dict = self.raw.get("portals", {})  # cohort sources, optional per profile
         self.hit_triage: dict = self.raw.get("hit_triage", {})
+        self.literature: dict = self.raw.get("literature", {})
         self.sensitivity = [
             {**p, "compiled": re.compile(p["regex"])} for p in self.raw.get("sensitivity", {}).get("patterns", [])
         ]

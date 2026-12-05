@@ -47,7 +47,7 @@ def chat(messages: list[dict], session: str, agent: str | None = None, actor: st
             reply = _gateway(messages, session, agent)
             used = tools.calls_since(started)  # what the agent actually called through the API
             events.publish("chat.message", reply[:280], agent=agent, role="assistant", session=session, mode="openclaw")
-            events.audit(agent, "answered", question[:120], mode="openclaw", asked_by=actor,
+            events.audit(agent, "answered", f"a question of {len(question)} characters", mode="openclaw", asked_by=actor,
                          tools=[c["name"] for c in used], sources=len({x for c in used for x in c["sources"]}))
             return {"mode": "openclaw", "agent": agent, "content": reply,
                     "tool_calls": [{"name": c["name"], "args": c["args"]} for c in used],
@@ -57,7 +57,7 @@ def chat(messages: list[dict], session: str, agent: str | None = None, actor: st
     out = local_agent(question, actor)
     events.publish("chat.message", out["content"][:280], agent=out["agent"], role="assistant", session=session,
                    mode="local")
-    events.audit(out["agent"], "answered", question[:120], mode="local", asked_by=actor,
+    events.audit(out["agent"], "answered", f"a question of {len(question)} characters", mode="local", asked_by=actor,
                  tools=[c["name"] for c in out["tool_calls"]], sources=len(out["sources"]))
     return out
 
@@ -97,6 +97,12 @@ def local_agent(question: str, actor: str = "scientist") -> dict:
         need = [k for k, pat in (("tau_pet", r"\bpet\b"), ("mri", r"\bmri\b"), ("csf_proteomics", r"csf|proteomic"),
                                  ("ipsc_line", r"ipsc")) if re.search(pat, q)]
         return _run_calls([("build_cohort", {"diagnosis": dx, "basis": basis, "require": ", ".join(need), "requested_by": actor})], agent, actor)
+    if ontology.literature and re.search(r"literature|papers?\b|pubmed|publications?", q):
+        genes = [g for g in re.findall(r"\b[A-Z][A-Z0-9]{2,7}\b", question) if g not in ("PSP", "PET", "CSF", "MRI", "DNA", "RNA", "AI", "PMID")]
+        args = {"gene": genes[0] if genes else ""}
+        if len(genes) > 1:
+            args["with_gene"] = genes[1]
+        return _run_calls([("find_literature", args)], agent, actor)
     if ontology.hit_triage and re.search(r"hit list|triage|screen hits|candidate genes|rank (the )?(hits|genes)", q):
         return _run_calls([("triage_hits", {})], agent, actor)
     if ontology.protocol_fields and re.search(r"heparin|shak|seeding agent|differentiation|protocol detail|what protocol", q):

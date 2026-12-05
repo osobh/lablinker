@@ -1,9 +1,10 @@
 """Outside knowledge about genes, from public databases, with every value carrying where it came from.
 
-Three sources, one question each:
+Four sources, one question each:
   UniProt        what the protein is and what it does
   Open Targets   how strongly the gene is associated with a disease, and whether it looks druggable
   PubMed         how many papers mention the gene together with the disease area
+  Human Protein Atlas   in which brain cell types the gene is read out (single-cell RNA, nCPM)
 
 Only a gene symbol and a disease identifier ever leave this server; no lab file, name or note does.
 
@@ -19,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
@@ -30,6 +32,10 @@ SNAPSHOT = ROOT / "data" / "refdata_snapshot.json"
 OT_URL = "https://api.platform.opentargets.org/api/v4/graphql"
 UNIPROT_URL = "https://rest.uniprot.org/uniprotkb/search"
 PUBMED_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+HPA_URL = "https://www.proteinatlas.org/{ensg}.json"
+# Cell types kept from the Atlas' single-cell list: the brain ones (its names include "Astrocytes", "Bergmann glia",
+# "Brain excitatory neurons", "Oligodendrocytes", "Microglial cells" ...). Kidney, liver and the rest are dropped.
+BRAIN_TERMS = ("astrocyte", "bergmann", "oligodendro", "microglia", "brain")
 DISEASE = {"id": "MONDO_0019037", "name": "progressive supranuclear palsy", "pubmed_term": "tauopathy"}
 MODALITY = {"SM": "small molecule", "AB": "antibody", "PR": "degrader (PROTAC)", "OC": "other modality"}
 _CACHE: dict[tuple, tuple[float, dict]] = {}
@@ -117,6 +123,33 @@ def _pubmed(client: httpx.Client, symbol: str) -> dict:
             "url": "https://pubmed.ncbi.nlm.nih.gov/?term=" + quote(term)}
 
 
+def _hpa_expression(client: httpx.Client, ensg: str, symbol: str) -> dict | None:
+    """Brain cell-type read-out for one gene from the Human Protein Atlas gene page (JSON). None if the Atlas has no page."""
+    r = client.get(HPA_URL.format(ensg=ensg))
+    if r.status_code == 404:
+        return None
+    r.raise_for_status()
+    d = r.json()
+    cells = {}
+    for name, v in (d.get("RNA single cell type specific nCPM") or {}).items():
+        if any(t in name.lower() for t in BRAIN_TERMS):
+            try:
+                cells[name] = float(v)
+            except (TypeError, ValueError):
+                pass
+    return {"ensembl": ensg, "cell_types": dict(sorted(cells.items(), key=lambda kv: -kv[1])),
+            "top": max(cells, key=cells.get) if cells else None,
+            "specificity": d.get("RNA single cell type specificity"),
+            "url": f"https://www.proteinatlas.org/{ensg}-{symbol}/single+cell"}
+
+
+def _hpa_many(client: httpx.Client, pairs: dict[str, str]) -> dict[str, dict | None]:
+    """symbol -> expression, a few at a time (the Atlas answers in about half a second each)."""
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {s: pool.submit(_hpa_expression, client, e, s) for s, e in pairs.items()}
+        return {s: f.result() for s, f in futures.items()}
+
+
 def _pubmed_many(client: httpx.Client, symbols: list[str]) -> dict[str, dict]:
     out = {}
     for s in symbols:
@@ -125,21 +158,24 @@ def _pubmed_many(client: httpx.Client, symbols: list[str]) -> dict[str, dict]:
     return out
 
 
-def fetch_live(symbols: list[str], pubmed: bool = True) -> dict:
+def fetch_live(symbols: list[str], pubmed: bool = True, expression: bool = True) -> dict:
     """Ask the public databases about each symbol. Raises RefDataError if they cannot be reached.
 
     PubMed is asked one symbol at a time (about three requests a second are allowed), so callers that only
-    need counts for a few genes pass pubmed=False and ask for those few with pubmed_for()."""
+    need counts for a few genes pass pubmed=False and ask for those few with pubmed_for().
+    Expression works the same way (expression=False, then expression_for())."""
     symbols = list(dict.fromkeys(s.strip().upper() for s in symbols if s.strip()))
     try:
         with httpx.Client(timeout=10, headers={"User-Agent": "lab-linker-demo"}) as client:
             ot = _opentargets(client, symbols)
             uni = _uniprot_batch(client, symbols)
             pub = _pubmed_many(client, symbols) if pubmed else {}
+            exp = _hpa_many(client, {s: ot[s]["ensembl"] for s in symbols if s in ot}) if expression else {}
     except (httpx.HTTPError, KeyError, ValueError) as exc:
         raise RefDataError(f"{type(exc).__name__}: {exc}") from exc
     return {"fetched_at": _now(), "disease": DISEASE,
-            "genes": {s: {"symbol": s, "protein": uni.get(s), "target": ot.get(s), "pubmed": pub.get(s)} for s in symbols}}
+            "genes": {s: {"symbol": s, "protein": uni.get(s), "target": ot.get(s), "pubmed": pub.get(s),
+                         "expression": exp.get(s)} for s in symbols}}
 
 
 # --- snapshot and the single entry point ------------------------------------------------
@@ -161,6 +197,21 @@ def pubmed_for(symbols: list[str], ref: dict) -> dict[str, dict | None]:
             pass  # fall through to the saved copy; the caller's answer already says live was used for the rest
     snap = _snapshot()["genes"]
     return {s: (snap.get(s) or {}).get("pubmed") for s in symbols}
+
+
+def expression_for(symbols: list[str], ref: dict) -> dict[str, dict | None]:
+    """Brain cell-type expression for just these symbols, from the same source `ref` came from (live, else the saved copy)."""
+    symbols = list(dict.fromkeys(symbols))
+    if ref["mode"] == "live":
+        pairs = {s: ((ref["genes"].get(s) or {}).get("target") or {}).get("ensembl") for s in symbols}
+        pairs = {s: e for s, e in pairs.items() if e}
+        try:
+            with httpx.Client(timeout=10, headers={"User-Agent": "lab-linker-demo"}) as client:
+                return {s: None for s in symbols} | _hpa_many(client, pairs)
+        except (httpx.HTTPError, KeyError, ValueError):
+            pass
+    snap = _snapshot()["genes"]
+    return {s: (snap.get(s) or {}).get("expression") for s in symbols}
 
 
 def lookup(symbols: list[str], pubmed: bool = True) -> dict:

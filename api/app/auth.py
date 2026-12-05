@@ -26,6 +26,9 @@ import time
 import unicodedata
 from dataclasses import dataclass
 
+import httpx
+import jwt
+
 from fastapi import HTTPException, Request
 
 _SECRET = (os.getenv("LAB_SECRET") or secrets.token_hex(32)).encode()
@@ -34,6 +37,8 @@ SESSION_HOURS = 12
 CODE_MINUTES = 10
 _ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 _codes: dict[str, dict] = {}
+AGENT_REQUESTER = "agent (OpenClaw)"  # who the server records when the agent key asks; no person may log in under it
+GRANT = "__grant__"  # the "flag id" a data-use grant code is bound to, so it can never be redeemed as an approval
 
 # Lookalike letters that would make "Οmar" (Greek capital omicron) pass for "Omar".
 _CONFUSABLE = str.maketrans({
@@ -69,6 +74,8 @@ def clean_name(raw: str) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     if len(s) > 60 or len(re.findall(r"[^\W_]", s)) < 2:
         raise ValueError("Enter your name (2 to 60 letters or digits)")
+    if identity_key(s).split(" ")[0] == "agent":
+        raise ValueError("Names starting with 'agent' are reserved for the helpers")
     return s
 
 
@@ -119,11 +126,57 @@ def principal(request: Request) -> Principal | None:
     if token:
         p = _session(token)
         if p:
-            return p
+            verified = _access_name(request)
+            return Principal(verified, "human") if verified else p
     key = request.headers.get("x-lab-key", "")
     if key and api_key() and hmac.compare_digest(key.encode(), api_key().encode()):
         return Principal("agent", "agent")
     return None
+
+
+# --- Cloudflare Access: a verified name on top of the shared password -------------------------------------
+# Set LAB_ACCESS_TEAM_DOMAIN (the part before .cloudflareaccess.com) and LAB_ACCESS_AUD (the application's
+# audience tag) and the name of a logged-in person comes from the signed Cf-Access-Jwt-Assertion, not from
+# what they typed. Unset: nothing changes. The bare Cf-Access-Authenticated-User-Email header is never trusted:
+# anything that reaches the origin can set it.
+_JWKS: dict = {"at": 0.0, "keys": []}
+
+
+def access_configured() -> bool:
+    return bool(os.getenv("LAB_ACCESS_TEAM_DOMAIN") and os.getenv("LAB_ACCESS_AUD"))
+
+
+def _jwks() -> list[dict]:
+    if time.time() - _JWKS["at"] > 3600 or not _JWKS["keys"]:
+        team = os.getenv("LAB_ACCESS_TEAM_DOMAIN", "")
+        r = httpx.get(f"https://{team}.cloudflareaccess.com/cdn-cgi/access/certs", timeout=5)
+        r.raise_for_status()
+        _JWKS.update(at=time.time(), keys=r.json().get("keys", []))
+    return _JWKS["keys"]
+
+
+def _access_name(request: Request) -> str | None:
+    """The verified person behind this request, or None (feature off, no JWT, or a JWT that does not check out)."""
+    token = request.headers.get("cf-access-jwt-assertion", "")
+    if not (access_configured() and token):
+        return None
+    team = os.getenv("LAB_ACCESS_TEAM_DOMAIN", "")
+    try:
+        kid = jwt.get_unverified_header(token).get("kid")
+        key = next(k for k in _jwks() if k.get("kid") == kid)
+        claims = jwt.decode(token, jwt.algorithms.RSAAlgorithm.from_jwk(json.dumps(key)), algorithms=["RS256"],
+                            audience=os.getenv("LAB_ACCESS_AUD"), issuer=f"https://{team}.cloudflareaccess.com",
+                            options={"require": ["exp", "aud", "iss"]})
+        email = str(claims.get("email") or "").strip().lower()
+    except (jwt.PyJWTError, StopIteration, httpx.HTTPError, ValueError, KeyError):
+        return None
+    if not email:
+        return None
+    try:
+        names = json.loads(os.getenv("LAB_ACCESS_NAMES", "{}"))  # email -> display name, kept in the host .env
+    except ValueError:
+        names = {}
+    return str(names.get(email) or email)
 
 
 def stage_token(batch_id: str, stage: str) -> str:
@@ -168,6 +221,18 @@ def mint_code(flag_id: str, decision: str, who: Principal) -> dict:
         del _codes[k]
     _codes[code] = {"flag": flag_id, "decision": decision, "name": who.name, "exp": now + CODE_MINUTES * 60}
     return {"code": code, "decision": decision, "flag_id": flag_id, "expires_in_minutes": CODE_MINUTES}
+
+
+def mint_grant(who: Principal) -> dict:
+    """A one-time code that lets the shared agent run ONE restricted request as this person.
+    Only someone who holds a data-use agreement can mint it (checked by the endpoint)."""
+    code = "".join(secrets.choice(_ALPHABET) for _ in range(6))
+    code = f"{code[:3]}-{code[3:]}"
+    now = time.time()
+    for k in [k for k, v in _codes.items() if v["exp"] < now]:
+        del _codes[k]
+    _codes[code] = {"flag": GRANT, "decision": "grant", "name": who.name, "exp": now + CODE_MINUTES * 60}
+    return {"code": code, "expires_in_minutes": CODE_MINUTES, "for": who.name}
 
 
 def redeem_code(code: str, flag_id: str) -> dict:

@@ -1,0 +1,20 @@
+{
+  "files": 16,
+  "flags": {
+    "bids_sidecar_complete": [
+      "sub-0413_ses-01_pet.json"
+    ],
+    "sensitive": [
+      "sub-0413_ses-01_pet.dcm"
+    ],
+    "nifti_header_sane": [
+      "sub-0414_ses-01_pet.nii.gz"
+    ],
+    "bids_filename": [
+      "sub-0414_session1_pet.json"
+    ],
+    "dicom_series_consistent": [
+      "sub-0414_serB_slice2.dcm"
+    ]
+  }
+}

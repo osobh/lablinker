@@ -162,6 +162,7 @@ def test_tool_input_is_validated_for_every_tool():
             "find_protocol": {"field": "heparin; drop table"},
             "build_cohort": {"require": "everything; drop"},
             "triage_hits": {"top": 500},
+            "find_literature": {"gene": "MAPT; drop"},
             "check_data": {"surprise": 1},
             "draft_report": {"requested_by": "y" * 200},
             "graph_neighbors": {"node": "exp:does-not-exist"},
@@ -309,3 +310,22 @@ def test_percent_difference_is_the_same_whichever_experiment_is_named_first():
         pct = lambda r: next(x["diff_pct"] for x in r["data"]["rows"] if x["condition"] == "treated")
         assert pct(ab) == pct(ba) == -4.8  # the newer Site B run against the older Site A run
         assert "EXP-B-1203 vs EXP-A-1120: -4.8%" in ab["answer"] and "EXP-B-1203 vs EXP-A-1120: -4.8%" in ba["answer"]
+
+
+def test_second_weekly_draft_is_not_made_while_one_is_waiting():
+    """The guard is in the tool, so a scheduled agent, a chat and a person all get the same behaviour."""
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        open_updates = lambda: [f for f in c.get("/api/flags?status=open").json() if f["kind"] == "share_report"]
+        before = len(open_updates())
+        first = c.post("/api/tools/draft_report", json={"args": {}}).json()
+        second = c.post("/api/tools/draft_report", json={"args": {}}).json()
+        assert len(open_updates()) == before + 1, "a second call must not raise a second approval item"
+        assert first["data"]["report_id"] == second["data"]["report_id"]
+        assert second["data"].get("existing") is True and "already waiting" in second["answer"]
+        # once a person decides it, a new draft is allowed again
+        flag = open_updates()[-1]
+        r = c.post(f"/api/flags/{flag['id']}/decision", json={"decision": "reject", "actor": "Dr. Rama"})
+        assert r.status_code == 200, r.text
+        third = c.post("/api/tools/draft_report", json={"args": {}}).json()
+        assert third["data"]["report_id"] != first["data"]["report_id"]

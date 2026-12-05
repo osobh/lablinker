@@ -43,7 +43,9 @@ def decide(flag_id: str, decision: str, actor: str, comment: str = "") -> dict:
     approved = decision == "approve"
     # Four-eyes rule: whoever asked for a derived dataset cannot publish it themselves.
     requester = str(p.get("requested_by", "")).strip()
-    if (kind_is_publish(flag) and approved and requester and not requester.lower().startswith("agent")
+    # Only the real helper account is exempt, by the exact name the server itself records for it. Names that start
+    # with "agent" cannot be logged in with, so a typed string cannot borrow the exemption.
+    if (kind_is_publish(flag) and approved and requester and requester != auth.AGENT_REQUESTER
             and auth.identity_key(actor) == auth.identity_key(requester)):
         raise DecisionError("A second person must review this dataset: the requester can't approve it")
     kind = flag["kind"]

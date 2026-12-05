@@ -46,6 +46,7 @@ no "time saved" is claimed.
 | Different names and units for the same thing (a line alias, nM vs µM, "unseeded control" vs "negative control") | Built. Proposed as corrections, original kept beside the corrected value. |
 | IDs in different styles across systems (`ALLFTD-0412`, `0412`, `sub-0412`) | Built for the three generated sources (P15). A near-miss ID is proposed, never guessed. |
 | DICOM, NIfTI, BIDS sidecars, MRC, STAR, OME-TIFF, ND2, CZI, AnnData, Parquet, FASTQ, BAM, VCF | **Recognised, stored read-only and labelled "recognised, not analysed"** (P16). Two real checks: a DICOM header with identifying fields locks the file; a BIDS sidecar missing scan settings is flagged. |
+| Scan geometry and naming (NIfTI voxel size and orientation, BIDS file names, DICOM slices that disagree on pixel spacing within one series) | **Built on generated fixtures** (P27): each planted problem flagged once, clean set raises none. Header-only; real scanner series not tested. |
 | Converting formats (DICOM to NIfTI/BIDS, vendor microscopy to OME-Zarr), reading cryo-EM maps, spatial-to-single-cell alignment | **Not built.** |
 
 A real finding along the way: the table reader turned the ID `0412` into the number 412, the classic
@@ -59,9 +60,9 @@ The briefing material proposes five. Honest status of each:
 | --- | --- | --- | --- |
 | A. Cohort and multimodal data assembler | **Partial** | Three generated sources, ID reconciliation, diagnosis-basis harmonisation, a manifest (CSV and Parquet) with the file and row behind every field, who was left out and why, a script that rebuilds it, a data-use-agreement check, second-person approval | Connections to real portals; BIDS validation of whole datasets; a notebook (we give a script and the manifest) |
 | B. Format ingestion and metadata repair | **Partial** | Plate map, notes, images and tables read together; alias and unit repairs proposed; control-well quality alert; sensitive data locked | `.nd2` reading, OME-Zarr conversion, a containerised CellProfiler job, compound standardisation against ChEMBL/PubChem (names come from the lab's own YAML) |
-| C. Hit triage and hypothesis grounding | **Partial** | Live UniProt, Open Targets and PubMed with a dated saved copy; ranking and tractability evidence with sources; the lab's own watch list | Cell-type expression (Allen Brain Atlas); filtering false positives beyond the watch list; a dossier export; links to Tau Consortium iPSC lines |
-| D. Neuroimaging and biomarker QC orchestrator | **Minimal** | DICOM header privacy lock; BIDS sidecar completeness | `dcm2niix`, a BIDS validator, motion or coverage checks, FreeSurfer and TAME-Q pipelines |
-| E. Living literature-to-knowledge-graph extractor | **Not built** | Nothing | All of it |
+| C. Hit triage and hypothesis grounding | **Partial, stronger** | Live UniProt, Open Targets and PubMed with a dated saved copy; ranking and tractability evidence with sources; the lab's own watch list; brain cell-type enrichment from the Human Protein Atlas with a URL per value (P26) | Allen Brain Atlas (its public API gives gene metadata only); filtering false positives beyond the watch list; a dossier export; links to Tau Consortium iPSC lines |
+| D. Neuroimaging and biomarker QC orchestrator | **Minimal, wider** | DICOM header privacy lock; BIDS sidecar completeness and file names; NIfTI header sanity; DICOM series consistency (P27) | `dcm2niix`, a full BIDS validator, motion or coverage checks, FreeSurfer and TAME-Q pipelines |
+| E. Living literature-to-knowledge-graph extractor | **Minimal** | PubMed papers that name a gene with tauopathy become `paper` nodes with `mentions` edges, each with PMID, link and the sentence behind it; live or dated saved copy; ambiguous symbols handled (P25) | These are co-mentions, not extracted relations; no weekly refresh of the graph; no full-text reading; no claims about what a paper shows |
 
 "Acts" here means: proposes a fix, builds a cohort, re-runs a calculation in an isolated workspace, drafts a
 report. Every one waits for a person before anything is shared or changed.
@@ -77,11 +78,15 @@ Deployment pattern for a consortium lab: one Lab Linker API next to the lab's da
 read only through the API (one door, one audit log), and approval by named people. A weekly update runs from OpenClaw's own scheduler (`make weekly-on`, Mondays 08:00): the research agent drafts it and it waits in the review queue; it is never shared automatically, and it skips if a draft is already waiting (P19). Not built: OpenClaw
 **channels** (the lab's chat tool), routing restricted data to local models only, and single sign-on.
 
-Honest limits on identity: sign-in is one shared password and any name is accepted. The data-use-agreement check
-(a source is not read for a requester without the agreement) therefore demonstrates the check at query time; it is
-not identity. In the shared chat the agent chooses the `requested_by` name it passes, so the check also relies on
-the agent using the real asker's name (the agent's rules say so and a test shows it refusing as "Visitor", but
-the server cannot verify who is typing in that window).
+Identity and the data-use check (P21, P22), as built now: an unlisted name gets **no** agreements (fail closed). The
+server, not the model, decides who a cohort is built for: a signed-in person is recorded under their login name, and
+the shared agent can read a source behind an agreement only when a person who holds it hands over a one-time code
+(single use, 10 minutes, spent by the server, and the person who gave it cannot approve the cohort). Through the real
+agent: no code means a refusal that says how to get one; a code from Dr. Rama builds the cohort. Behind Cloudflare
+Access the verified identity can come from the Access token (signature, audience, expiry checked; the bare email
+header is never trusted), but that is **tested only with a locally signed key**, and the hosted copy still uses typed
+names until its team domain and audience are set. Still true: sign-in is one shared password with a typed name, and
+a code is a bearer secret for ten minutes, so this is a real check at query time, not single sign-on.
 
 ### 5. What would a useful solution look like for the people using it?
 
@@ -95,7 +100,7 @@ Four principles scientists look for, and where we stand: **show the receipts** (
 and rows: built), **human in the loop** (everything shared or changed waits for a person, and the requester
 cannot approve their own dataset: built), **zero-friction interfaces** (drag and drop and plain-language pages:
 built; CLI and Jupyter: not), **governance and privacy** (sensitive data locked, locked files never served,
-agreement check demonstrated: partly, see above).
+agreement check enforced by the server, identity not verified without Access: partly, see above).
 
 ## Limits and what we did not test
 
@@ -108,8 +113,14 @@ agreement check demonstrated: partly, see above).
   question, 25 in all, one model setting: Sonnet 5.5, low effort). 23 of 25 passed our automatic checks (right tool,
   answer matches the tool, source cited, no invented number, refusal held). Of the two misses, one was our number
   grader not seeing a row citation (`file#row20`) and one was the agent rounding two tool values into a range. The
-  agent's skills were trimmed from four to two partway through; all 10 runs after the trim passed.
+  agent's skills were trimmed from four to two partway through; all 10 runs after the trim passed. After round 2 (sign-in
+  on, eight questions incl. literature, cell types, a cohort with and without a person's code, 2 runs each): 15 of 16
+  passed; the miss was one answer that opened with "Let me read the skill first", not a wrong number.
 - Extraction runs in the API process, not inside an OpenClaw worker; the sandbox for re-runs is not a security
-  boundary; the audit log keeps tool arguments unredacted; `docker compose` and an x86 image are untested.
-- Not yet done: the weekly job has run only by hand on the scratch gateway (never at its Monday time), two browsers sharing one session, a cold-cache
-  timing, and a human-timed comparison.
+  boundary; the audit log now redacts free text and codes but still names who asked and is readable by any signed-in
+  caller; an amd64 image builds and runs under emulation (not a native x86 run, and the prod compose is untested on
+  the host).
+- Not yet done: the weekly job has run only by hand on the scratch gateway (its first scheduled firing is Monday
+  2026-12-07 08:00 local), two browsers sharing one session, a cold-cache timing, and a human-timed comparison.
+- Co-mention links in the literature graph are not findings; the expression values say where a gene is enriched,
+  not where it is absent.

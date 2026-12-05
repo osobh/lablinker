@@ -48,7 +48,7 @@ propose one cross-site link (same protocol as Site A).
 | Profile | Scenario | What it adds |
 | --- | --- | --- |
 | `baseline` (default) | The five-step demo above: two sites, one cell experiment | The original tests (`make test`, first part) |
-| `tau` | A tau seeding assay in iPSC-derived neurons across two labs, plus a consortium cohort scene, an imaging export and a screen hit list | A plate-map reader, control-well quality check (Z-prime), protocol memory (`find_protocol`), a format registry with a DICOM privacy lock and a BIDS sidecar check, a cohort builder across sources with different ID styles (`build_cohort`), and hit triage with public databases (`triage_hits`) |
+| `tau` | A tau seeding assay in iPSC-derived neurons across two labs, plus a consortium cohort scene, an imaging export and a screen hit list | A plate-map reader, control-well quality check (Z-prime), protocol memory (`find_protocol`), a format registry with a DICOM privacy lock and a BIDS sidecar check, a cohort builder across sources with different ID styles (`build_cohort`), and hit triage with public databases (`triage_hits`, now with brain cell-type RNA from the Human Protein Atlas), plus literature links (`find_literature`: PubMed papers that name a gene, each with PMID and sentence, kept in the knowledge graph as co-mentions, not findings) |
 
 [docs/FIT.md](docs/FIT.md) answers the challenge's five questions for the Rainwater Charitable Foundation's
 tauopathy research and lists, workflow by workflow, what is built, partly built and not built.
@@ -183,11 +183,15 @@ A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time
 - **Recognised formats are not analysed.** DICOM, NIfTI, MRC, OME-TIFF, ND2, CZI, AnnData, Parquet, FASTQ, BAM and
   VCF are stored read-only and labelled as such. Only a DICOM header privacy lock and a BIDS sidecar completeness
   check are real. Real scanner files carry vendor tags the DICOM check does not read.
-- **Data-use agreements are a demonstration.** A source behind an agreement is not read for a requester without it,
-  but who the requester is comes from a name anyone can type at login (and, in the shared OpenClaw window, from
-  the agent). It shows the check at query time; it is not identity.
+- **Data-use agreements are enforced by the server, identity is not single sign-on.** An unlisted name gets no
+  agreement. The shared agent reads a restricted source only with a person's one-time code (single use, ten
+  minutes). Behind Cloudflare Access the person can come from the verified Access token
+  (`LAB_ACCESS_TEAM_DOMAIN`, `LAB_ACCESS_AUD`, `LAB_ACCESS_NAMES`); that path is tested with a locally signed key
+  only. Locally, and in the shared window without a code, a name is whatever was typed.
 - **Docker.** The image builds and passes a smoke run (login, upload, six flags, redaction, approval,
-  recount), tested on an Apple Silicon host (arm64). `docker compose up` and an x86 build are untested.
+  recount), tested on an Apple Silicon host (arm64). An amd64 image also builds and runs under emulation (not a
+  native x86 run). `docker compose up` and the production compose on the host are untested; the production compose now
+  publishes the API on `127.0.0.1:8000` only, for a host gateway (see `deploy/OPENCLAW_HOST.md`).
 
 ## What I'd do next
 

@@ -1,0 +1,14 @@
+{
+  "Modality": "PET",
+  "TracerName": "FAKE-TRACER-1",
+  "InjectedRadioactivity": 185,
+  "InjectedRadioactivityUnits": "MBq",
+  "FrameTimesStart": [
+    0,
+    300
+  ],
+  "FrameDuration": [
+    300,
+    300
+  ]
+}

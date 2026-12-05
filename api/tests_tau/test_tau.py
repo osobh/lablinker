@@ -124,7 +124,7 @@ def test_recognised_formats_and_the_two_real_checks():
         c.post("/api/demo/reset")
         upload_c(c)
         files = {f["filename"]: f for f in c.get("/api/files").json() if f["site"] == "C"}
-        assert len(files) == 8 and {f["kind"] for f in files.values()} == {"registered"}
+        assert len(files) == 16 and {f["kind"] for f in files.values()} == {"registered"}  # 8 + the round-2 imaging QC fixtures
         fam = {n: f["extracted"]["family"] for n, f in files.items()}
         assert fam["fibril_core.mrc"] == "mrc" and fam["snrna_subset.h5ad"] == "h5ad"
         assert fam["sub-0412_ses-01_pet.nii.gz"] == "nifti"
@@ -140,8 +140,9 @@ def test_recognised_formats_and_the_two_real_checks():
         # check 2: BIDS sidecar completeness. The gap is flagged, the complete ones are not.
         flags = c.get("/api/flags?status=open").json()
         kinds = sorted(f["kind"] for f in flags)
-        assert kinds == ["format_check", "sensitive"], [(f["kind"], f["title"]) for f in flags]
-        fc = next(f for f in flags if f["kind"] == "format_check")
+        # the BIDS gap and the DICOM lock, plus the three round-2 planted problems (see the next test)
+        assert kinds == ["format_check"] * 4 + ["sensitive"], [(f["kind"], f["title"]) for f in flags]
+        fc = next(f for f in flags if f["kind"] == "format_check" and "sub-0413_ses-01_pet.json" in f["title"])
         assert "sub-0413_ses-01_pet.json" in fc["title"] and "InjectedRadioactivity" in fc["detail"]
         # nothing identifying leaves the API: not in files, flags, events, or the graph
         everything = json.dumps([c.get("/api/files").json(), flags, c.get("/api/events/recent").json(), c.get("/api/graph").json()])
@@ -150,6 +151,46 @@ def test_recognised_formats_and_the_two_real_checks():
         # the batch is a collection of files, not a made-up experiment
         nodes = c.get("/api/graph").json()["nodes"]
         assert any(n["type"] == "collection" for n in nodes) and not any(n["type"] == "experiment" and n["props"].get("site") == "C" for n in nodes)
+
+
+def test_imaging_qc_each_planted_problem_once_and_clean_files_never(tmp_path):
+    truth = json.loads((DEMO / "_truth_imaging.json").read_text())["flags"]
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_c(c)
+        flags = [f for f in c.get("/api/flags?status=open").json() if f["kind"] == "format_check"]
+        by_rule = {}
+        for f in flags:
+            by_rule.setdefault(f["rule"], []).append(f)
+        # exactly one flag per planted problem, nothing else
+        assert {r: len(v) for r, v in by_rule.items()} == {"bids_sidecar_complete": 1, "nifti_header_sane": 1,
+                                                          "bids_filename": 1, "dicom_series_consistent": 1}, [f["title"] for f in flags]
+        text = lambda rule: by_rule[rule][0]["title"] + " " + by_rule[rule][0]["detail"]  # noqa: E731
+        assert truth["nifti_header_sane"][0] in text("nifti_header_sane")
+        assert "voxel size is zero" in text("nifti_header_sane") and "no orientation" in text("nifti_header_sane")
+        assert truth["bids_filename"][0] in text("bids_filename")
+        series = text("dicom_series_consistent")
+        assert truth["dicom_series_consistent"][0] in series and "pixel spacing" in series
+        assert "slice1" not in series and "serA" not in series  # the clean series and the good slices are not named
+        # none of the clean files is named in any flag
+        everything = " ".join(f["title"] + f["detail"] for f in flags)
+        for clean in ("sub-0412_ses-01_pet.nii.gz", "sub-0412_ses-01_T1w.json", "sub-0414_serA_slice2.dcm"):
+            assert clean not in everything, clean
+        # geometry is recorded for the series slices; no identifying value is
+        files = {f["filename"]: f for f in c.get("/api/files").json() if f["site"] == "C"}
+        odd = files["sub-0414_serB_slice2.dcm"]["extracted"]
+        assert odd["pixel_spacing"] == [4.0, 4.0] and files["sub-0414_serA_slice2.dcm"]["extracted"]["pixel_spacing"] == [2.0, 2.0]
+
+
+def test_imaging_qc_clean_set_raises_nothing():
+    clean = {"sub-0412_ses-01_pet.dcm", "sub-0412_ses-01_pet.json", "sub-0412_ses-01_pet.nii.gz", "sub-0412_ses-01_T1w.json",
+             "sub-0414_serA_slice1.dcm", "sub-0414_serA_slice2.dcm", "sub-0414_serA_slice3.dcm"}
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        files = [("files", (n, (DEMO / "site_c" / n).read_bytes())) for n in sorted(clean)]
+        batch = c.post("/api/uploads", files=files, data={"site": "C"}).json()["batch_id"]
+        assert wait_for(c, "batch.finished", batch)
+        assert c.get("/api/flags?status=open").json() == []
 
 
 # --- cohort builder across sources (P15) -----------------------------------------------------
@@ -304,7 +345,7 @@ def test_auto_mode_falls_back_to_the_saved_copy_and_says_so(monkeypatch):
 
 
 def ask(c, text):
-    return c.post("/api/chat", json={"messages": [{"role": "user", "content": text}]}).json()
+    return c.post("/api/chat", json={"messages": [{"role": "user", "content": text}], "actor": "Dr. Rama"}).json()
 
 
 def test_the_built_in_helper_reaches_the_new_tools():

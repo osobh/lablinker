@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05T02:36:17Z",
+ "fetched_at": "2026-12-05T22:51:47Z",
  "disease": {
   "id": "MONDO_0019037",
   "name": "progressive supranuclear palsy",
@@ -45,6 +45,21 @@
     "term": "MAPT[Title/Abstract] AND tauopathy",
     "count": 1160,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000186868",
+    "cell_types": {
+     "Oligodendrocytes": 387.2,
+     "Brain excitatory neurons": 327.6,
+     "Astrocytes": 302.5,
+     "Other brain neurons": 302.0,
+     "Brain inhibitory neurons": 256.5,
+     "Bergmann glia": 247.6,
+     "Oligodendrocyte progenitor cells": 242.1
+    },
+    "top": "Oligodendrocytes",
+    "specificity": "Group enriched",
+    "url": "https://www.proteinatlas.org/ENSG00000186868-MAPT/single+cell"
    }
   },
   "MOBP": {
@@ -67,6 +82,15 @@
     "term": "MOBP[Title/Abstract] AND tauopathy",
     "count": 25,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000168314",
+    "cell_types": {
+     "Oligodendrocytes": 1940.6
+    },
+    "top": "Oligodendrocytes",
+    "specificity": "Cell type enriched",
+    "url": "https://www.proteinatlas.org/ENSG00000168314-MOBP/single+cell"
    }
   },
   "STX6": {
@@ -98,6 +122,13 @@
     "term": "STX6[Title/Abstract] AND tauopathy",
     "count": 20,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000135823",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000135823-STX6/single+cell"
    }
   },
   "EIF2AK3": {
@@ -134,6 +165,13 @@
     "term": "EIF2AK3[Title/Abstract] AND tauopathy",
     "count": 18,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000172071",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000172071-EIF2AK3/single+cell"
    }
   },
   "LRRK2": {
@@ -173,6 +211,13 @@
     "term": "LRRK2[Title/Abstract] AND tauopathy",
     "count": 124,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000188906",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000188906-LRRK2/single+cell"
    }
   },
   "BIN1": {
@@ -207,6 +252,13 @@
     "term": "BIN1[Title/Abstract] AND tauopathy",
     "count": 275,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BIN1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000136717",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000136717-BIN1/single+cell"
    }
   },
   "APOE": {
@@ -242,6 +294,13 @@
     "term": "APOE[Title/Abstract] AND tauopathy",
     "count": 7993,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000130203",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000130203-APOE/single+cell"
    }
   },
   "TREM2": {
@@ -273,6 +332,13 @@
     "term": "TREM2[Title/Abstract] AND tauopathy",
     "count": 968,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TREM2%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000095970",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enriched",
+    "url": "https://www.proteinatlas.org/ENSG00000095970-TREM2/single+cell"
    }
   },
   "GRN": {
@@ -309,6 +375,13 @@
     "term": "GRN[Title/Abstract] AND tauopathy",
     "count": 190,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000030582",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000030582-GRN/single+cell"
    }
   },
   "GBA1": {
@@ -347,6 +420,13 @@
     "term": "GBA1[Title/Abstract] AND tauopathy",
     "count": 9,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GBA1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000177628",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000177628-GBA1/single+cell"
    }
   },
   "CLU": {
@@ -381,6 +461,13 @@
     "term": "CLU[Title/Abstract] AND tauopathy",
     "count": 309,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CLU%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000120885",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000120885-CLU/single+cell"
    }
   },
   "PICALM": {
@@ -413,6 +500,13 @@
     "term": "PICALM[Title/Abstract] AND tauopathy",
     "count": 238,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=PICALM%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000073921",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000073921-PICALM/single+cell"
    }
   },
   "SNCA": {
@@ -453,6 +547,13 @@
     "term": "SNCA[Title/Abstract] AND tauopathy",
     "count": 93,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000145335",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Group enriched",
+    "url": "https://www.proteinatlas.org/ENSG00000145335-SNCA/single+cell"
    }
   },
   "VCP": {
@@ -491,6 +592,13 @@
     "term": "VCP[Title/Abstract] AND tauopathy",
     "count": 62,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000165280",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000165280-VCP/single+cell"
    }
   },
   "TARDBP": {
@@ -520,6 +628,13 @@
     "term": "TARDBP[Title/Abstract] AND tauopathy",
     "count": 51,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000120948",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000120948-TARDBP/single+cell"
    }
   },
   "SQSTM1": {
@@ -553,6 +668,13 @@
     "term": "SQSTM1[Title/Abstract] AND tauopathy",
     "count": 85,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SQSTM1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000161011",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000161011-SQSTM1/single+cell"
    }
   },
   "OPTN": {
@@ -583,6 +705,13 @@
     "term": "OPTN[Title/Abstract] AND tauopathy",
     "count": 21,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=OPTN%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000123240",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000123240-OPTN/single+cell"
    }
   },
   "TBK1": {
@@ -618,6 +747,13 @@
     "term": "TBK1[Title/Abstract] AND tauopathy",
     "count": 19,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TBK1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000183735",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Cell type enhanced",
+    "url": "https://www.proteinatlas.org/ENSG00000183735-TBK1/single+cell"
    }
   },
   "ACTB": {
@@ -652,6 +788,13 @@
     "term": "ACTB[Title/Abstract] AND tauopathy",
     "count": 14,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ACTB%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000075624",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000075624-ACTB/single+cell"
    }
   },
   "GAPDH": {
@@ -691,6 +834,13 @@
     "term": "GAPDH[Title/Abstract] AND tauopathy",
     "count": 75,
     "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GAPDH%5BTitle/Abstract%5D%20AND%20tauopathy"
+   },
+   "expression": {
+    "ensembl": "ENSG00000111640",
+    "cell_types": {},
+    "top": null,
+    "specificity": "Low cell type specificity",
+    "url": "https://www.proteinatlas.org/ENSG00000111640-GAPDH/single+cell"
    }
   }
  }

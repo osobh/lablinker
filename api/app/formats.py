@@ -14,8 +14,10 @@ ontology says nothing, so the privacy check is never silently absent.
 
 from __future__ import annotations
 
+import gzip
 import io
 import json
+import math
 import re
 import struct
 from dataclasses import dataclass
@@ -35,6 +37,13 @@ BIDS_REQUIRED = {
 }
 _BIDS_KEYS = {"Modality", "RepetitionTime", "EchoTime", "TracerName", "InjectedRadioactivity", "SliceTiming",
               "MagneticFieldStrength", "FrameDuration", "TaskName"}
+
+
+# BIDS names: sub-<label>[_ses-<label>][_key-<label>...]_<suffix>.<ext>. A file that does not follow it is
+# usually found by the next analysis tool, not by the person who named it, so it is raised at the door.
+DEFAULT_BIDS_NAME = r"^sub-[A-Za-z0-9]+(?:_ses-[A-Za-z0-9]+)?(?:_[a-z]+-[A-Za-z0-9]+)*_[A-Za-z0-9]+\.(?:json|nii|nii\.gz)$"
+# Within one DICOM series every slice must agree on these (names as stored by describe()).
+DEFAULT_SERIES_MATCH = ["rows", "columns", "pixel_spacing", "orientation"]
 
 
 @dataclass(frozen=True)
@@ -130,6 +139,80 @@ def bids_check(data: bytes, filename: str = "") -> dict:
             "checked": True}
 
 
+# --- BIDS file names ---------------------------------------------------------------
+
+def bids_name_problem(filename: str) -> str | None:
+    """Why a sidecar or NIfTI file name does not follow BIDS, or None."""
+    if re.match(_cfg().get("bids_filename_regex", DEFAULT_BIDS_NAME), filename):
+        return None
+    return ("the name should look like sub-<id>_ses-<id>_<suffix> (for example sub-0412_ses-01_pet.json), "
+            "with no spaces or other separators")
+
+
+# --- NIfTI: header sanity -------------------------------------------------------------
+
+def nifti_header(data: bytes) -> dict:
+    """Dimensions, voxel sizes and orientation codes from the first 348 bytes, plus anything that is wrong.
+
+    Reads the header only; the image is never decompressed beyond it. A header we cannot read is a problem."""
+    try:
+        head = gzip.GzipFile(fileobj=io.BytesIO(data)).read(348) if data[:2] == b"\x1f\x8b" else data[:348]
+    except (OSError, EOFError):
+        return {"problems": ["the header could not be read"]}
+    if len(head) < 348:
+        return {"problems": ["the header is shorter than 348 bytes"]}
+    end = "<" if struct.unpack("<i", head[:4])[0] == 348 else ">" if struct.unpack(">i", head[:4])[0] == 348 else None
+    if end is None:
+        return {"problems": ["the header size field is not 348"]}
+    dim = struct.unpack(end + "8h", head[40:56])
+    pixdim = struct.unpack(end + "8f", head[76:108])
+    qform, sform = struct.unpack(end + "2h", head[252:256])
+    ndim = dim[0]
+    problems = []
+    if not 1 <= ndim <= 7 or any(d < 1 for d in dim[1:ndim + 1]):
+        problems.append(f"dimensions {list(dim[:ndim + 1])} are not valid")
+    else:
+        bad = [i + 1 for i in range(min(ndim, 3)) if not (math.isfinite(pixdim[i + 1]) and pixdim[i + 1] > 0)]
+        if bad:
+            problems.append("voxel size is zero or negative along axis " + ", ".join(str(i) for i in bad))
+    if qform == 0 and sform == 0:
+        problems.append("no orientation is stored (qform and sform codes are both 0), so left and right cannot be told apart")
+    return {"dim": list(dim[1:ndim + 1]) if 1 <= ndim <= 7 else [], "voxel_size": [round(float(x), 4) for x in pixdim[1:4]],
+            "qform_code": qform, "sform_code": sform, "problems": problems}
+
+
+# --- DICOM: series consistency ---------------------------------------------------------
+
+def series_problems(files: list[dict]) -> list[dict]:
+    """Slices that share a series but disagree on size, spacing or orientation. One entry per bad series.
+
+    `files` are file records with `filename`, `status` and `extracted` (as written by describe()). A series of one
+    file has nothing to be consistent with; locked files are left out so nothing from them is compared."""
+    keys = _cfg().get("series_must_match") or DEFAULT_SERIES_MATCH
+    groups: dict[tuple, list[dict]] = {}
+    for f in files:
+        ex = f.get("extracted") or {}
+        if ex.get("family") == "dicom" and ex.get("series_uid") and f.get("status") != "quarantined":
+            groups.setdefault((ex.get("study_uid"), ex["series_uid"]), []).append(f)
+    out = []
+    for (_, series), members in groups.items():
+        if len(members) < 2:
+            continue
+        differing = {}
+        for k in keys:
+            by_value: dict[str, list[str]] = {}
+            for m in members:
+                by_value.setdefault(json.dumps(m["extracted"].get(k)), []).append(m["filename"])
+            if len(by_value) > 1:
+                majority = max(by_value.values(), key=len)
+                differing[k] = {"values": {v: names for v, names in by_value.items()},
+                                "odd": sorted(n for names in by_value.values() if names is not majority for n in names)}
+        if differing:
+            out.append({"series": series, "count": len(members), "differing": differing,
+                        "odd": sorted({n for d in differing.values() for n in d["odd"]})})
+    return out
+
+
 def describe(fmt: Format, data: bytes, filename: str) -> dict:
     """What extraction records about a recognised file. Never includes identifying values."""
     out: dict = {"family": fmt.family, "label": fmt.label, "analysed": False, "size": len(data)}
@@ -137,10 +220,23 @@ def describe(fmt: Format, data: bytes, filename: str) -> dict:
         try:
             ds = _dicom(data)
             out["modality"] = str(getattr(ds, "Modality", "") or "") or None
+            # Technical geometry only (never a name or date): used to check that a series hangs together.
+            num = lambda v: [round(float(x), 4) for x in v] if v is not None else None  # noqa: E731
+            out.update({"study_uid": str(getattr(ds, "StudyInstanceUID", "") or "") or None,
+                        "series_uid": str(getattr(ds, "SeriesInstanceUID", "") or "") or None,
+                        "rows": getattr(ds, "Rows", None), "columns": getattr(ds, "Columns", None),
+                        "pixel_spacing": num(getattr(ds, "PixelSpacing", None)),
+                        "orientation": num(getattr(ds, "ImageOrientationPatient", None)),
+                        "instance": getattr(ds, "InstanceNumber", None)})
         except Exception:
             out["modality"] = None
         out["identifying_fields"] = dicom_identifiers(data)
     elif fmt.family == "bids_sidecar":
         out.update(bids_check(data, filename))
         out["analysed"] = out["checked"]
+        out["name_problem"] = bids_name_problem(filename)
+    elif fmt.family == "nifti":
+        out.update(nifti_header(data))
+        out["analysed"] = True
+        out["name_problem"] = bids_name_problem(filename)
     return out

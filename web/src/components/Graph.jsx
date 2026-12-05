@@ -18,6 +18,8 @@ const STYLE = {
   note: { label: 'Notes', cls: 'bg-slide text-ink-soft border-rule' },
   plot: { label: 'Plot', cls: 'bg-slide text-ink-soft border-rule' },
   table: { label: 'Table', cls: 'bg-slide text-ink-soft border-rule' },
+  paper: { label: 'Paper', cls: 'bg-slide text-ink-soft border-rule' },
+  gene: { label: 'Gene', cls: 'bg-dapi-tint text-dapi-dark border-dapi/40' },
   dataset: { label: 'New results', cls: 'bg-slide text-gfp-dark border-gfp border-2' },
 }
 

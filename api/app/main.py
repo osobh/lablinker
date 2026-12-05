@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 
-from . import auth, db, events, extract, guard, jobs, openclaw, pipeline, review, tools
+from . import auth, cohort, db, events, extract, guard, jobs, openclaw, pipeline, review, tools
 from .agents import AGENTS
 from .config import ROOT, settings
 from .ontology import ontology
@@ -358,6 +358,15 @@ class ToolCall(BaseModel):
     caller: str = "OpenClaw agent"
 
 
+@app.post("/api/grants/code")
+def grant_code(who: auth.Principal = Depends(auth.human)) -> dict:
+    """A person who holds a data-use agreement lets the shared agent run one restricted request as them."""
+    if not cohort._groups(who.name):
+        raise HTTPException(403, f"No data-use agreement is on record for {who.name}")
+    events.audit(who.name, "minted data-use code", "")
+    return auth.mint_grant(who)
+
+
 @app.get("/api/tools")
 def list_tools() -> list[dict]:
     return [{"name": n, "description": t["description"], "params": t["params"]} for n, t in tools.TOOLS.items()]
@@ -373,9 +382,14 @@ def recent_tool_calls(since: float = 0) -> list[dict]:
 def call_tool(name: str, body: ToolCall, request: Request) -> dict:
     who = auth.principal(request)
     args = dict(body.args)
-    if who is not None and who.kind in ("agent", "human") and name in ("run_recount", "draft_report"):
+    grant = str(args.pop("grant", "") or "")  # a data-use code is never a tool argument: it is spent here
+    if who is not None and who.kind in ("agent", "human") and name in ("run_recount", "draft_report", "build_cohort"):
         # who asked is decided by the server, so an agent cannot pose as someone else (four-eyes depends on it)
-        args["requested_by"] = "agent (OpenClaw)" if who.kind == "agent" else who.name
+        args["requested_by"] = auth.AGENT_REQUESTER if who.kind == "agent" else who.name
+        if who.kind == "agent" and name == "build_cohort" and grant:
+            # the agent may act as a person with a data-use agreement for this one request, if that person
+            # minted a code for it; the server then records the person, and four-eyes applies to them
+            args["requested_by"] = auth.redeem_code(grant, auth.GRANT)["name"]
     try:
         return tools.call(name, args, caller=body.caller)
     except KeyError as exc:

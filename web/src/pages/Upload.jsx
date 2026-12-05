@@ -203,8 +203,12 @@ export default function Upload() {
                             ? `Header fields that identify a person were found (${f.extracted.identifying_fields.join(', ')}). Locked; only the field names are shown.`
                             : 'Header has no identifying fields.')
                           : f.extracted?.family === 'bids_sidecar' && f.extracted.checked
-                            ? (f.extracted.missing.length ? `Missing scan settings: ${f.extracted.missing.join(', ')}` : `All required ${f.extracted.modality} scan settings are present.`)
-                            : 'Stored read-only. Recognised, but not analysed here.'}
+                            ? (f.extracted.missing.length ? `Missing scan settings: ${f.extracted.missing.join(', ')}` : `All required ${f.extracted.modality} scan settings are present.`) + (f.extracted.name_problem ? ' The file name does not follow BIDS.' : '')
+                            : f.extracted?.family === 'nifti' && f.extracted.dim
+                              ? (f.extracted.problems.length ? `Header problems: ${f.extracted.problems.join('; ')}` : `Header read: ${f.extracted.dim.join(' x ')} voxels, orientation stored.`)
+                              : f.extracted?.family === 'dicom' && f.extracted.series_uid
+                                ? `One slice of a scan series (${f.extracted.rows} x ${f.extracted.columns} pixels, spacing ${(f.extracted.pixel_spacing || []).join(' x ')}).`
+                                : 'Stored read-only. Recognised, but not analysed here.'}
                       </div>
                     ) : <div className="aspect-[4/3] w-full rounded-slide bg-glass p-3 overflow-hidden text-[11px] leading-snug text-ink-muted whitespace-pre-wrap">{f.extracted?.text?.slice(0, 460)}</div>}
                   <div className="mt-2 flex items-center gap-2">

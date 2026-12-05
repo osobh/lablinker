@@ -208,8 +208,10 @@ def write_plate_map(path: Path, title: str, layout: dict[str, dict[int, str]], c
     wb.save(path)
 
 
-def write_dicom(path: Path, name: str, patient_id: str, birth: str, modality: str = "PT") -> None:
-    """A tiny synthetic DICOM file (8x8 pixels). The 'patient' is made up; the point is the header."""
+def write_dicom(path: Path, name: str, patient_id: str, birth: str, modality: str = "PT", series: dict | None = None) -> None:
+    """A tiny synthetic DICOM file (8x8 pixels). The 'patient' is made up; the point is the header.
+
+    `series` (study_uid, series_uid, instance, spacing) makes the file one slice of a shared series."""
     from pydicom.dataset import FileDataset, FileMetaDataset
     from pydicom.uid import ExplicitVRLittleEndian, generate_uid
 
@@ -221,6 +223,11 @@ def write_dicom(path: Path, name: str, patient_id: str, birth: str, modality: st
     ds.SOPClassUID, ds.SOPInstanceUID = meta.MediaStorageSOPClassUID, meta.MediaStorageSOPInstanceUID
     ds.PatientName, ds.PatientID, ds.PatientBirthDate, ds.Modality = name, patient_id, birth, modality
     ds.Rows = ds.Columns = 8
+    if series:
+        ds.StudyInstanceUID, ds.SeriesInstanceUID, ds.InstanceNumber = series["study_uid"], series["series_uid"], series["instance"]
+        ds.PixelSpacing = series["spacing"]
+        ds.ImageOrientationPatient = [1, 0, 0, 0, 1, 0]
+        ds.ImagePositionPatient = [0, 0, 2.0 * series["instance"]]
     ds.SamplesPerPixel, ds.PhotometricInterpretation = 1, "MONOCHROME2"
     ds.BitsAllocated = ds.BitsStored = 16
     ds.HighBit, ds.PixelRepresentation = 15, 0
@@ -228,14 +235,18 @@ def write_dicom(path: Path, name: str, patient_id: str, birth: str, modality: st
     ds.save_as(path, enforce_file_format=True)
 
 
-def write_nifti_stub(path: Path) -> None:
-    """Not a real image: just a valid NIfTI-1 header (348 bytes, 'n+1' magic) plus zeros, gzipped."""
+def write_nifti_stub(path: Path, voxel: float = 2.0, oriented: bool = True) -> None:
+    """Not a real image: just a NIfTI-1 header (348 bytes, 'n+1' magic) plus zeros, gzipped.
+
+    `voxel` 0 and `oriented` False plant the two header problems the check looks for."""
     import gzip
     import struct
 
     header = bytearray(348)
     struct.pack_into("<i", header, 0, 348)
     struct.pack_into("<8h", header, 40, 3, 4, 4, 4, 1, 1, 1, 1)
+    struct.pack_into("<8f", header, 76, 1.0, voxel, voxel, voxel, 0, 0, 0, 0)
+    struct.pack_into("<2h", header, 252, 1 if oriented else 0, 1 if oriented else 0)
     header[344:348] = b"n+1\0"
     with gzip.open(path, "wb") as f:
         f.write(bytes(header) + bytes(4) + bytes(64))
@@ -260,6 +271,23 @@ def write_imaging(out: Path) -> None:
     (c / "sub-0412_ses-01_T1w.json").write_text(json.dumps(mr_ok, indent=2))
     (c / "fibril_core.mrc").write_bytes(bytes(208) + b"MAP " + bytes(44) + bytes(256))
     (c / "snrna_subset.h5ad").write_bytes(b"\x89HDF\r\n\x1a\n" + bytes(120))
+
+    # Imaging QC (round 2). A clean 3-slice series, a 3-slice series where one slice has a different pixel spacing,
+    # a NIfTI whose header has zero voxel size and no orientation, and a sidecar whose name breaks the BIDS pattern.
+    from pydicom.uid import generate_uid
+    study = generate_uid()
+    for tag, series_uid, odd in (("A", generate_uid(), None), ("B", generate_uid(), 2)):
+        for i in (1, 2, 3):
+            spacing = [4.0, 4.0] if i == odd else [2.0, 2.0]
+            write_dicom(c / f"sub-0414_ser{tag}_slice{i}.dcm", "", "sub-0414", "",
+                        series={"study_uid": study, "series_uid": series_uid, "instance": i, "spacing": spacing})
+    write_nifti_stub(c / "sub-0414_ses-01_pet.nii.gz", voxel=0.0, oriented=False)
+    (c / "sub-0414_session1_pet.json").write_text(json.dumps(pet_ok, indent=2))
+    (out / "_truth_imaging.json").write_text(json.dumps({
+        "files": 16,  # 8 original + 6 slices + 1 NIfTI + 1 sidecar
+        "flags": {"bids_sidecar_complete": ["sub-0413_ses-01_pet.json"], "sensitive": ["sub-0413_ses-01_pet.dcm"],
+                  "nifti_header_sane": ["sub-0414_ses-01_pet.nii.gz"], "bids_filename": ["sub-0414_session1_pet.json"],
+                  "dicom_series_consistent": ["sub-0414_serB_slice2.dcm"]}}, indent=2))
 
 
 def write_portals(out: Path) -> None:

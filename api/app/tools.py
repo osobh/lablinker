@@ -266,6 +266,13 @@ def triage_hits(query: str = "", top: int = 10) -> dict:
         x["papers"] = pm.get("count")
         if pm.get("url"):
             x["urls"].append(pm["url"])
+    expr = refdata.expression_for([x["gene"] for x in shown], ref)
+    for x in shown:
+        e = expr.get(x["gene"]) or {}
+        x["expression"] = {"top": e.get("top"), "cell_types": dict(list((e.get("cell_types") or {}).items())[:3]),
+                           "specificity": e.get("specificity")} if e else None
+        if e.get("url"):
+            x["urls"].append(e["url"])
     dname = ref["disease"]["name"]
     where = (f"live public databases, fetched {ref['fetched_at']}" if ref["mode"] == "live"
              else f"a saved copy of public databases dated {ref['fetched_at']}" + (f" ({ref['note']})" if ref.get("note") else ""))
@@ -280,6 +287,10 @@ def triage_hits(query: str = "", top: int = 10) -> dict:
             bits.append(f"{x['papers']:,} PubMed papers with tauopathy")
         if x["location"]:
             bits.append(f"located in {x['location']}")
+        if x.get("expression"):
+            cells = ", ".join(f"{k} {v:g}" for k, v in x["expression"]["cell_types"].items())
+            bits.append(f"brain cell types the Human Protein Atlas lists as enriched, RNA nCPM: {cells}" if cells
+                        else "no brain cell type listed as enriched by the Human Protein Atlas")
         warn = f" **Watch list:** {x['watch']}." if x["watch"] else ""
         lines.append(f"{n}. **{x['gene']}** (screen log2FC {x['log2fc']}, FDR {x['fdr']}, {f['filename']}#row{x['row']}): "
                      + "; ".join(bits) + "." + warn)
@@ -287,6 +298,14 @@ def triage_hits(query: str = "", top: int = 10) -> dict:
     return {"answer": "\n".join(lines),
             "data": {"mode": ref["mode"], "fetched_at": ref["fetched_at"], "disease": ref["disease"], "genes": shown},
             "sources": sources}
+
+
+def find_literature(gene: str = "", with_gene: str = "", top: int = 5) -> dict:
+    """Papers that mention a gene (and optionally a second one) with the disease area, each link kept in the knowledge graph
+    with its PubMed ID, URL and the sentence behind it. The work is in literature.py."""
+    from . import literature
+
+    return literature.find(gene, with_gene, top)
 
 
 def check_data() -> dict:
@@ -309,6 +328,17 @@ def draft_report(requested_by: str = "Research assistant") -> dict:
     exps = _experiments()
     if not exps:
         return {"answer": "Nothing to report yet.", "data": {}, "sources": []}
+    # One draft at a time: while a weekly update is still waiting for a person, hand back that one. This is
+    # enforced here, not left to whoever calls the tool (a scheduled agent, a chat, a person).
+    waiting = db.query("SELECT target FROM flags WHERE kind = 'share_report' AND status = 'open' ORDER BY created_at LIMIT 1")
+    if waiting:
+        rid = waiting[0]["target"].removeprefix("report:")
+        earlier = db.query("SELECT * FROM datasets WHERE id = ? AND kind = 'report'", [rid])
+        if earlier:
+            summary = earlier[0].get("summary")
+            text = summary.get("markdown", "") if isinstance(summary, dict) else ""
+            return {"answer": f"A weekly update is already waiting for approval ({rid}), so no second draft was made.\n\n{text}",
+                    "data": {"report_id": rid, "existing": True}, "sources": [e["code"] for e in exps]}
     parts = ["# Weekly lab update (draft)", "", f"Generated {time.strftime('%A %d %B %Y')}, for approval before sharing.", ""]
     parts.append("## What ran")
     for e in exps:
@@ -382,6 +412,9 @@ TOOLS: dict[str, dict] = {
     "triage_hits": {"fn": triage_hits,
                     "description": "Rank an uploaded screen hit list using public knowledge (UniProt, Open Targets, PubMed). Every annotation carries its source and says whether it is live or a dated saved copy.",
                     "params": {"query": "Optional part of the hit list's file name", "top": "How many genes to show (default 10)"}},
+    "find_literature": {"fn": find_literature,
+                        "description": "Papers in PubMed that mention a gene (optionally together with a second gene) and the disease area, with PubMed ID, link and the sentence behind each; the links are kept in the knowledge graph. Says whether the answer is live or a dated saved copy. A co-mention is not a finding.",
+                        "params": {"gene": "Gene symbol, for example MAPT", "with_gene": "Optional second gene symbol", "top": "How many papers to show (default 5)"}},
     "check_data": {"fn": check_data, "description": "List problems found by the quality checks and their status.", "params": {}},
     "draft_report": {"fn": draft_report, "description": "Draft the weekly lab update. It needs approval before sharing.", "params": {}},
     "graph_neighbors": {"fn": graph_neighbors, "description": "Show everything linked to a node in the knowledge graph.",
@@ -408,9 +441,10 @@ def call(name: str, args: dict | None = None, caller: str = "agent") -> dict:
     result, notes = guard.validate_output(name, fn(**clean))  # meaning: check before an agent sees it
     if notes:
         events.audit(caller, f"guard on {name}", "; ".join(notes))
-    RECENT.append({"ts": time.time(), "name": name, "args": clean, "sources": list(result.get("sources", [])),
+    shown = events.redact(clean)  # what the stream, the recent-calls list and the audit may show
+    RECENT.append({"ts": time.time(), "name": name, "args": shown, "sources": list(result.get("sources", [])),
                    "answer": result.get("answer", ""), "data": json.dumps(result.get("data", {}), default=str)})
     del RECENT[:-200]
-    events.publish("tool.call", f"{caller} used {name}", agent=None, tool=name, caller=caller, args=clean)
-    events.audit(caller, f"used tool {name}", "", args=clean)
+    events.publish("tool.call", f"{caller} used {name}", agent=None, tool=name, caller=caller, args=shown)
+    events.audit(caller, f"used tool {name}", "", args=shown)
     return result

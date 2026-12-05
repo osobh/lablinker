@@ -1,10 +1,15 @@
-# Production on a shared Docker host. The app publishes no port itself; the TLS front on :8443
-# is the only way in, and it accepts only Cloudflare. Cloudflare Access gates the hostname.
+# Production on a shared Docker host. The only way in from outside is the TLS front on :8443, which
+# accepts only Cloudflare; Cloudflare Access gates the hostname. The API is also published on the
+# host's loopback (127.0.0.1:8000, never a public address) so an OpenClaw gateway running on the same
+# host can reach it. See deploy/OPENCLAW_HOST.md.
 name: lablinker
 services:
   lablinker:
     build: ..
     env_file: [../.env]
+    ports: ["127.0.0.1:8000:8000"]   # loopback only
+    # Lets the API container reach a gateway bound to the host's loopback or docker-bridge address.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     volumes: [lablinker-data:/data]
     restart: unless-stopped
   front:

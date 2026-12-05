@@ -28,6 +28,7 @@ from .config import settings
 from .extract import (classify, count_cells, decode_text, parse_note, plate_map_text, plot_table_name,
                       read_plate_map, read_table, well_of)
 from . import cohort
+from . import formats
 from .formats import describe, dicom_identifiers, recognise
 from .ontology import SensitiveHit, ontology
 
@@ -677,6 +678,37 @@ def _file_flags(agent: str, files: list[dict]) -> int:
                        proposal={"action": "apply_correction", "field": "scan_settings",
                                  "summary": "Ask the imaging site for the missing scan settings"})
             _pace(0.5)
+        if ex.get("family") == "nifti" and ex.get("problems"):
+            found += 1
+            raise_flag(kind="format_check", rule="nifti_header_sane", severity="warning", agent=agent,
+                       title=f"{f['filename']}: the image header looks wrong",
+                       detail="Header problems: " + "; ".join(ex["problems"]) + ". Measurements taken from this image (volumes, "
+                              "uptake ratios) would be wrong or flipped; nothing was changed.",
+                       target=f"file:{f['id']}",
+                       proposal={"action": "apply_correction", "field": "image_header",
+                                 "summary": "Ask the imaging site to re-export the image with a correct header"})
+            _pace(0.5)
+        if ex.get("name_problem"):
+            found += 1
+            raise_flag(kind="format_check", rule="bids_filename", severity="info", agent=agent,
+                       title=f"{f['filename']} is not named the way BIDS expects",
+                       detail=f"For {ex.get('label', 'this file')}: {ex['name_problem']}. Tools that read BIDS folders will skip "
+                              "or mis-file it; nothing was renamed.",
+                       target=f"file:{f['id']}",
+                       proposal={"action": "none", "summary": "Ask the imaging site to rename the file"})
+            _pace(0.3)
+    for bad in formats.series_problems(files):  # a whole batch at once: slices of one series must agree
+        found += 1
+        what = {"rows": "image height", "columns": "image width", "pixel_spacing": "pixel spacing", "orientation": "orientation"}
+        kinds = ", ".join(what.get(k, k) for k in bad["differing"])
+        raise_flag(kind="format_check", rule="dicom_series_consistent", severity="warning", agent=agent,
+                   title=f"A scan series does not hang together ({kinds} differ)",
+                   detail=f"{bad['count']} slices share one series but disagree on {kinds}. Different from the rest: "
+                          + ", ".join(bad["odd"]) + ". Stacking them into a volume would distort it; nothing was changed.",
+                   target=f"file:{next(f['id'] for f in files if f['filename'] == bad['odd'][0])}",
+                   proposal={"action": "apply_correction", "field": "series",
+                             "summary": "Ask the imaging site to re-send the series"})
+        _pace(0.5)
     return found
 
 
