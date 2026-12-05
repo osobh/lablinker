@@ -208,6 +208,60 @@ def write_plate_map(path: Path, title: str, layout: dict[str, dict[int, str]], c
     wb.save(path)
 
 
+def write_dicom(path: Path, name: str, patient_id: str, birth: str, modality: str = "PT") -> None:
+    """A tiny synthetic DICOM file (8x8 pixels). The 'patient' is made up; the point is the header."""
+    from pydicom.dataset import FileDataset, FileMetaDataset
+    from pydicom.uid import ExplicitVRLittleEndian, generate_uid
+
+    meta = FileMetaDataset()
+    meta.MediaStorageSOPClassUID = "1.2.840.10008.5.1.4.1.1.128"
+    meta.MediaStorageSOPInstanceUID = generate_uid()
+    meta.TransferSyntaxUID = ExplicitVRLittleEndian
+    ds = FileDataset(str(path), {}, file_meta=meta, preamble=b"\0" * 128)
+    ds.SOPClassUID, ds.SOPInstanceUID = meta.MediaStorageSOPClassUID, meta.MediaStorageSOPInstanceUID
+    ds.PatientName, ds.PatientID, ds.PatientBirthDate, ds.Modality = name, patient_id, birth, modality
+    ds.Rows = ds.Columns = 8
+    ds.SamplesPerPixel, ds.PhotometricInterpretation = 1, "MONOCHROME2"
+    ds.BitsAllocated = ds.BitsStored = 16
+    ds.HighBit, ds.PixelRepresentation = 15, 0
+    ds.PixelData = bytes(8 * 8 * 2)
+    ds.save_as(path, enforce_file_format=True)
+
+
+def write_nifti_stub(path: Path) -> None:
+    """Not a real image: just a valid NIfTI-1 header (348 bytes, 'n+1' magic) plus zeros, gzipped."""
+    import gzip
+    import struct
+
+    header = bytearray(348)
+    struct.pack_into("<i", header, 0, 348)
+    struct.pack_into("<8h", header, 40, 3, 4, 4, 4, 1, 1, 1, 1)
+    header[344:348] = b"n+1\0"
+    with gzip.open(path, "wb") as f:
+        f.write(bytes(header) + bytes(4) + bytes(64))
+
+
+def write_imaging(out: Path) -> None:
+    """Site C: an imaging archive's export. Synthetic and tiny; every identifier is made up.
+
+    One DICOM with identifying header fields (locked), one without; a PET sidecar missing scan settings and
+    a complete one; recognised-but-not-analysed files (a cryo-EM map stub, a single-cell file stub)."""
+    c = out / "site_c"
+    c.mkdir(parents=True, exist_ok=True)
+    write_dicom(c / "sub-0412_ses-01_pet.dcm", "", "sub-0412", "")                       # clean: pseudonymous ID only
+    write_dicom(c / "sub-0413_ses-01_pet.dcm", "TEST^PATIENT", "MRN-558213", "19520301")  # identifying header
+    write_nifti_stub(c / "sub-0412_ses-01_pet.nii.gz")
+    pet_ok = {"Modality": "PET", "TracerName": "FAKE-TRACER-1", "InjectedRadioactivity": 185,
+              "InjectedRadioactivityUnits": "MBq", "FrameTimesStart": [0, 300], "FrameDuration": [300, 300]}
+    (c / "sub-0412_ses-01_pet.json").write_text(json.dumps(pet_ok, indent=2))
+    pet_gap = {k: v for k, v in pet_ok.items() if k not in ("InjectedRadioactivity", "FrameDuration")}
+    (c / "sub-0413_ses-01_pet.json").write_text(json.dumps(pet_gap, indent=2))
+    mr_ok = {"Modality": "MR", "RepetitionTime": 2.3, "EchoTime": 0.003, "MagneticFieldStrength": 3}
+    (c / "sub-0412_ses-01_T1w.json").write_text(json.dumps(mr_ok, indent=2))
+    (c / "fibril_core.mrc").write_bytes(bytes(208) + b"MAP " + bytes(44) + bytes(256))
+    (c / "snrna_subset.h5ad").write_bytes(b"\x89HDF\r\n\x1a\n" + bytes(120))
+
+
 def main_tau(out_dir: str = "demo_data_tau") -> None:
     """The tau seeding assay profile: same two-site idea, different science, plus a plate map and a failed control."""
     out = Path(out_dir)
@@ -253,6 +307,7 @@ def main_tau(out_dir: str = "demo_data_tau") -> None:
                      "D": {2: "tx 500nM", 3: "tx 500nM", 4: "tx 500nM", 5: "tx 500nM", 6: "tx 500nM"},
                      "E": {2: "blank (media only)"}})
 
+    write_imaging(out)
     (out / "_truth.json").write_text(json.dumps(truth, indent=2))
     print(f"Wrote tau demo data to {out.resolve()}")
 

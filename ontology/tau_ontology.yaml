@@ -82,6 +82,8 @@ node_types:
   table: Table
   plate_map: PlateMap
   dataset: Dataset
+  collection: Collection
+  registered: RegisteredFile
 
 # Relationships. `from`/`to` are domain/range: an edge whose ends are the wrong class is rejected.
 # Flags (OWL-style): functional = at most one target per source; symmetric = A-B implies B-A;
@@ -93,7 +95,7 @@ relationships:
     functional: true
   - name: has_file
     from: Experiment
-    to: [Image, Note, Plot, Table, PlateMap]
+    to: [Image, Note, Plot, Table, PlateMap, RegisteredFile]
   - name: uses_cell_line
     from: Experiment
     to: CellLine
@@ -112,6 +114,13 @@ relationships:
   - name: plot_of
     from: Plot
     to: Table
+  - name: collected_at
+    from: Collection
+    to: Site
+    functional: true
+  - name: contains_file
+    from: Collection
+    to: [Image, Note, Plot, Table, PlateMap, RegisteredFile]
   - name: same_protocol_as
     from: Experiment
     to: Experiment

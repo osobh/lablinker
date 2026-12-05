@@ -110,3 +110,42 @@ def test_local_pipeline_is_reproducible():
             return snapshot.take()
     first, second = run(), run()
     assert snapshot.diff(first, second) == {}, snapshot.diff(first, second)
+
+
+def upload_c(c):
+    files = [("files", (p.name, p.read_bytes())) for p in sorted((DEMO / "site_c").iterdir())]
+    batch = c.post("/api/uploads", files=files, data={"site": "C"}).json()["batch_id"]
+    assert wait_for(c, "batch.finished", batch)
+
+
+def test_recognised_formats_and_the_two_real_checks():
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_c(c)
+        files = {f["filename"]: f for f in c.get("/api/files").json() if f["site"] == "C"}
+        assert len(files) == 8 and {f["kind"] for f in files.values()} == {"registered"}
+        fam = {n: f["extracted"]["family"] for n, f in files.items()}
+        assert fam["fibril_core.mrc"] == "mrc" and fam["snrna_subset.h5ad"] == "h5ad"
+        assert fam["sub-0412_ses-01_pet.nii.gz"] == "nifti"
+        # recognised, not analysed: said plainly in the record
+        assert files["fibril_core.mrc"]["extracted"]["analysed"] is False
+        # check 1: DICOM header privacy. The dirty scan is locked, the clean one is not.
+        dirty, clean = files["sub-0413_ses-01_pet.dcm"], files["sub-0412_ses-01_pet.dcm"]
+        assert dirty["status"] == "quarantined" and dirty["sensitivity"] == "restricted"
+        assert clean["status"] == "extracted" and clean["sensitivity"] == "internal"
+        assert set(dirty["extracted"]["identifying_fields"]) == {"PatientName", "PatientBirthDate", "PatientID"}
+        assert c.get(f"/api/files/{dirty['id']}/content").status_code == 403
+        assert c.get(f"/api/files/{clean['id']}/content").status_code == 200
+        # check 2: BIDS sidecar completeness. The gap is flagged, the complete ones are not.
+        flags = c.get("/api/flags?status=open").json()
+        kinds = sorted(f["kind"] for f in flags)
+        assert kinds == ["format_check", "sensitive"], [(f["kind"], f["title"]) for f in flags]
+        fc = next(f for f in flags if f["kind"] == "format_check")
+        assert "sub-0413_ses-01_pet.json" in fc["title"] and "InjectedRadioactivity" in fc["detail"]
+        # nothing identifying leaves the API: not in files, flags, events, or the graph
+        everything = json.dumps([c.get("/api/files").json(), flags, c.get("/api/events/recent").json(), c.get("/api/graph").json()])
+        for secret in ("TEST^PATIENT", "TEST PATIENT", "19520301", "558213"):
+            assert secret not in everything, secret
+        # the batch is a collection of files, not a made-up experiment
+        nodes = c.get("/api/graph").json()["nodes"]
+        assert any(n["type"] == "collection" for n in nodes) and not any(n["type"] == "experiment" and n["props"].get("site") == "C" for n in nodes)

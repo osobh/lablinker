@@ -157,6 +157,8 @@ def file_content(file_id: str):
         if f["sensitivity"] != "internal":
             text = ontology.redact(text)  # the original stays locked; everyone reads the redacted copy
         return PlainTextResponse(text)
+    if f["status"] == "quarantined" or f["sensitivity"] == "restricted":
+        raise HTTPException(403, "This file is locked until a person has reviewed it")
     media = mimetypes.guess_type(f["filename"])[0] or "application/octet-stream"
     return FileResponse(f["path"], media_type=media)
 

@@ -43,6 +43,9 @@ def classify(filename: str, data: bytes) -> str:
         return "note"
     if ext in PLATE_EXT:
         return "plate_map" if data[:2] == b"PK" else "unknown"  # an .xlsx file is a zip
+    from .formats import recognise  # a recognised research format: stored and labelled, not analysed
+    if recognise(filename, data):
+        return "registered"
     if ext in IMAGE_EXT:
         try:
             img = Image.open(io.BytesIO(data)).convert("RGB")

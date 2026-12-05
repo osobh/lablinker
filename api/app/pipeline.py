@@ -27,7 +27,8 @@ from . import auth, db, events
 from .config import settings
 from .extract import (classify, count_cells, decode_text, parse_note, plate_map_text, plot_table_name,
                       read_plate_map, read_table, well_of)
-from .ontology import ontology
+from .formats import describe, dicom_identifiers, recognise
+from .ontology import SensitiveHit, ontology
 
 AGENTS = {
     "intake": "Intake helper",
@@ -210,6 +211,9 @@ def intake(batch_id: str, site: str, files: list[tuple[str, bytes]], actor: str)
         text = decode_text(data) if kind in ("note", "table", "unknown") else (
             plate_map_text(data) if kind == "plate_map" else None)
         hits = name_hits + (ontology.scan(text) if text else [])
+        fmt = recognise(filename, data) if kind == "registered" else None
+        if fmt and fmt.family == "dicom":  # identifying header fields lock a scan, like a donor ID in notes
+            hits += [SensitiveHit(pattern="dicom_header", match=kw, action="quarantine") for kw in dicom_identifiers(data)]
         unreadable = (kind == "unknown" or kind == "plate_map") and text is None
         if name_hits:
             filename = ontology.redact(Path(filename).name)  # the identifier never reaches the graph or the UI
@@ -271,6 +275,18 @@ def extraction(file_ids: list[str]) -> None:
             rows = read_table(raw)
             extracted = {"rows": rows, "columns": list(rows[0].keys()) if rows else []}
             msg = f"{f['filename']}: {len(rows)} rows"
+        elif f["kind"] == "registered":
+            raw = path.read_bytes()
+            fmt = recognise(f["filename"], raw)
+            extracted = describe(fmt, raw, f["filename"]) if fmt else {"family": "unknown", "analysed": False}
+            if extracted.get("family") == "dicom":
+                msg = (f"{f['filename']}: DICOM scan; header fields that identify a person were found, so it is locked"
+                       if extracted["identifying_fields"] else f"{f['filename']}: DICOM scan, header has no identifying fields")
+            elif extracted.get("family") == "bids_sidecar" and extracted.get("checked"):
+                gap = extracted["missing"]
+                msg = f"{f['filename']}: {extracted['modality']} scan settings, " + (f"{len(gap)} missing" if gap else "all present")
+            else:
+                msg = f"{f['filename']}: {extracted.get('label', 'recognised file')}, recognised but not analysed"
         elif f["kind"] == "plate_map":
             plate = read_plate_map(path.read_bytes(), ontology.vocabulary)
             if f["sensitivity"] != "internal":
@@ -310,10 +326,31 @@ def _condition_for_image(filename: str, table_rows: list[dict],
     return cond, int(rep.group(1)) if rep else None, None
 
 
+def _link_collection(batch_id: str, site: str, files: list[dict]) -> str:
+    """Files that carry no experiment (portal exports, scans, sidecars) are kept together as a collection
+    from one site, so they are findable and traceable without pretending an experiment exists."""
+    agent = "linking"
+    code = f"COL-{site}-{batch_id[-6:]}"
+    _say(agent, f"No notes or cell pictures in this upload, so the {len(files)} files are kept as collection {code}")
+    _pace()
+    cid = f"collection:{code}"
+    db.upsert_node(cid, "collection", f"Files from Site {site} ({code})",
+                   {"code": code, "site": site, "batch_id": batch_id, "files": len(files)})
+    db.upsert_node(f"site:{site}", "site", f"Site {site}", {"site": site})
+    _link(cid, f"site:{site}", "collected_at", created_by=AGENTS[agent])
+    for f in files:
+        _link(cid, f"file:{f['id']}", "contains_file", created_by=AGENTS[agent])
+    events.publish("graph.update", f"Collection {code} is in the knowledge graph", agent=agent, collection=code)
+    events.audit(AGENTS[agent], "linked collection", code, files=len(files))
+    return code
+
+
 def linking(batch_id: str, site: str, file_ids: list[str]) -> str:
     agent = "linking"
     files = [_file(f) for f in file_ids]
     note = next((f for f in files if f["kind"] == "note"), None)
+    if note is None and not any(f["kind"] == "cell_image" for f in files):
+        return _link_collection(batch_id, site, files)
     facts = (note or {}).get("extracted") or {}
     date = facts.get("date") or time.strftime("%Y-%m-%d")
     code = facts.get("experiment_code") or f"EXP-{site}-{date[5:7]}{date[8:10]}"
@@ -435,8 +472,16 @@ def quality(code: str, file_ids: list[str]) -> None:
 
     agent = "quality"
     exp_id = f"exp:{code}"
-    exp = db.one("SELECT * FROM nodes WHERE id = ?", [exp_id])["props"]
     files = [_file(f) for f in file_ids]
+    row = db.one("SELECT * FROM nodes WHERE id = ?", [exp_id])
+    if row is None:  # a collection of files: only the file-level checks apply
+        _say(agent, f"Checking the files in {code}")
+        _pace()
+        found = _file_flags(agent, files)
+        _say(agent, f"Done: {found} item{'s' if found != 1 else ''} need a person's review" if found
+             else f"Done: {code} passed every check")
+        return
+    exp = row["props"]
     _say(agent, f"Checking {code} against the ontology's rules")
     _pace()
     found = 0
@@ -551,21 +596,47 @@ def quality(code: str, file_ids: list[str]) -> None:
                                                     "summary": f"Mark this plate's results as unreliable and ask Site {exp['site']} to repeat the controls"})
                 _pace(0.5)
 
+    found += _file_flags(agent, files)
+
+    _say(agent, f"Done: {found} item{'s' if found != 1 else ''} need a person's review" if found
+         else f"Done: {code} passed every check")
+
+
+def _file_flags(agent: str, files: list[dict]) -> int:
+    """Checks that belong to a single file: locked files, and scan settings missing from a BIDS sidecar."""
+    from .review import raise_flag
+
+    found = 0
     for f in files:
+        ex = f["extracted"] or {}
         if f["status"] == "quarantined":
             found += 1
-            hits = ontology.scan(f["filename"] + "\n" + (decode_text(Path(f["path"]).read_bytes()) or ""))
-            names = sorted({h.pattern.replace("_", " ") for h in hits}) or ["content that could not be scanned"]
+            if ex.get("identifying_fields"):  # a DICOM header: names of the fields only, never their values
+                names = ["DICOM header fields: " + ", ".join(ex["identifying_fields"])]
+                tail = "The original is locked and is not served; only its field names are shown."
+            else:
+                hits = ontology.scan(f["filename"] + "\n" + (decode_text(Path(f["path"]).read_bytes()) or ""))
+                names = sorted({h.pattern.replace("_", " ") for h in hits}) or ["content that could not be scanned"]
+                tail = "The original is locked; agents only see a redacted copy."
             raise_flag(kind="sensitive", rule="sensitivity", severity="critical", agent=agent,
                        title=f"Possible personal information in {f['filename']}",
-                       detail=f"Found: {', '.join(names)}. The original is locked; agents only see a redacted copy.",
+                       detail=f"Found: {', '.join(names)}. {tail}",
                        target=f"file:{f['id']}",
                        proposal={"action": "redact_sensitive", "file_id": f["id"],
                                  "summary": "Keep the original locked and use the redacted copy"})
             _pace(0.5)
-
-    _say(agent, f"Done: {found} item{'s' if found != 1 else ''} need a person's review" if found
-         else f"Done: {code} passed every check")
+        if ex.get("family") == "bids_sidecar" and ex.get("missing"):
+            found += 1
+            raise_flag(kind="format_check", rule="bids_sidecar_complete", severity="warning", agent=agent,
+                       title=f"{f['filename']}: {len(ex['missing'])} scan setting{'s' if len(ex['missing']) != 1 else ''} missing",
+                       detail=f"A {ex['modality']} scan's sidecar should state {', '.join(ex['required'])}. "
+                              f"Missing: {', '.join(ex['missing'])}. Later analysis (for example uptake ratios) depends on them; "
+                              "nothing was filled in.",
+                       target=f"file:{f['id']}",
+                       proposal={"action": "apply_correction", "field": "scan_settings",
+                                 "summary": "Ask the imaging site for the missing scan settings"})
+            _pace(0.5)
+    return found
 
 
 def ingest_folder(site: str, folder: Path, actor: str = "system", wait: bool = True, local: bool = False) -> str:
