@@ -14,6 +14,7 @@ from statistics import mean
 from typing import Any, Callable
 
 from . import db, events, guard
+from .ontology import ontology
 from .review import raise_flag
 
 
@@ -198,6 +199,96 @@ def build_cohort(diagnosis: str = "PSP", basis: str = "any", require: str = "", 
     return cohort.build_cohort(diagnosis=diagnosis, basis=basis, require=require, requested_by=requested_by)
 
 
+# Strongest evidence first, per way of targeting a gene. Open Targets lists many weak signals for almost every
+# gene, so the dossier shows only the best label for each, in its own words, never a verdict.
+_BEST = {
+    "small molecule": ["Approved Drug", "Advanced Clinical", "Phase 1 Clinical", "Structure with Ligand", "High-Quality Ligand",
+                       "High-Quality Pocket", "Med-Quality Pocket", "Druggable Family"],
+    "antibody": ["Approved Drug", "Advanced Clinical", "Phase 1 Clinical", "UniProt loc high conf", "GO CC high conf",
+                 "UniProt loc med conf", "GO CC med conf", "Human Protein Atlas loc"],
+    "degrader (PROTAC)": ["Approved Drug", "Advanced Clinical", "Phase 1 Clinical", "Small Molecule Binder", "Literature"],
+}
+
+
+def _best_tractability(trac: dict) -> dict[str, str]:
+    out = {}
+    for modality, ranked in _BEST.items():
+        have = set(trac.get(modality, []))
+        label = next((x for x in ranked if x in have), None)
+        if label:
+            out[modality] = label.lower()
+    return out
+
+
+def triage_hits(query: str = "", top: int = 10) -> dict:
+    """Rank a screen's hit list using public knowledge about each gene, with a source for every annotation.
+
+    The screen scores come from the uploaded file (file and row cited). The annotations come from public
+    databases (live, or a dated saved copy: the answer says which). Ranking is by association with the disease,
+    then by the screen's own FDR; nothing is hidden, and genes on the lab's watch list carry a warning.
+    """
+    from . import refdata
+
+    cands = []
+    for f in db.query("SELECT * FROM files WHERE kind = 'table' AND status <> 'quarantined' ORDER BY uploaded_at DESC"):
+        cols = {c.lower(): c for c in (f["extracted"] or {}).get("columns", [])}
+        if "gene" in cols and "fdr" in cols and (not query or query.lower() in f["filename"].lower()):
+            cands.append((f, cols))
+    if not cands:
+        return {"answer": "No hit list is in the system" + (f" matching '{query}'" if query else "")
+                          + ". A hit list is a table with Gene and FDR columns.", "data": {}, "sources": []}
+    f, cols = cands[0]
+    rows = []
+    for i, r in enumerate(f["extracted"]["rows"], start=1):
+        g = str(r.get(cols["gene"], "")).strip().upper()
+        if g:
+            rows.append({"gene": g, "row": i, "log2fc": r.get(cols.get("log2fc", "")), "fdr": r.get(cols["fdr"])})
+    try:
+        ref = refdata.lookup([r["gene"] for r in rows], pubmed=False)  # PubMed only for the genes shown, below
+    except refdata.RefDataError as exc:
+        return {"answer": f"I can't look up outside knowledge right now ({exc}). The hit list itself is in {f['filename']}.",
+                "data": {}, "sources": []}
+    watch = ontology.hit_triage.get("watch_list", {})
+    items = []
+    for r in rows:
+        g = ref["genes"].get(r["gene"]) or {}
+        t, p, pm = g.get("target") or {}, g.get("protein") or {}, g.get("pubmed") or {}
+        items.append({**r, "name": p.get("name") or t.get("approved_name"), "function": p.get("function"),
+                      "location": p.get("location"), "association": t.get("association"),
+                      "tractability": _best_tractability(t.get("tractability", {})), "papers": pm.get("count"),
+                      "watch": watch.get(r["gene"]), "missing": g.get("missing"),
+                      "urls": [u for u in (p.get("url"), t.get("url"), pm.get("url")) if u]})
+    items.sort(key=lambda x: (-(x["association"] if x["association"] is not None else -1), float(x["fdr"] or 1)))
+    shown = items[:max(1, min(int(top), 25))]
+    counts = refdata.pubmed_for([x["gene"] for x in shown], ref)
+    for x in shown:
+        pm = counts.get(x["gene"]) or {}
+        x["papers"] = pm.get("count")
+        if pm.get("url"):
+            x["urls"].append(pm["url"])
+    dname = ref["disease"]["name"]
+    where = (f"live public databases, fetched {ref['fetched_at']}" if ref["mode"] == "live"
+             else f"a saved copy of public databases dated {ref['fetched_at']}" + (f" ({ref['note']})" if ref.get("note") else ""))
+    lines = [f"Hit triage for **{f['filename']}** ({len(rows)} genes), ranked by association with {dname}, then the screen's FDR.",
+             f"Screen scores are from the file (and are made up in this demo). Annotations come from {where}."]
+    for n, x in enumerate(shown, start=1):
+        bits = [f"{x['name'] or 'no UniProt entry'}"]
+        bits.append(f"association with {dname}: " + (f"{x['association']:g}" if x["association"] is not None else "none recorded"))
+        if x["tractability"]:
+            bits.append("; ".join(f"{m}: {lab}" for m, lab in x["tractability"].items()))
+        if x["papers"] is not None:
+            bits.append(f"{x['papers']:,} PubMed papers with tauopathy")
+        if x["location"]:
+            bits.append(f"located in {x['location']}")
+        warn = f" **Watch list:** {x['watch']}." if x["watch"] else ""
+        lines.append(f"{n}. **{x['gene']}** (screen log2FC {x['log2fc']}, FDR {x['fdr']}, {f['filename']}#row{x['row']}): "
+                     + "; ".join(bits) + "." + warn)
+    sources = [f["filename"], *sorted({u for x in shown for u in x["urls"]})]
+    return {"answer": "\n".join(lines),
+            "data": {"mode": ref["mode"], "fetched_at": ref["fetched_at"], "disease": ref["disease"], "genes": shown},
+            "sources": sources}
+
+
 def check_data() -> dict:
     flags = db.query("SELECT * FROM flags ORDER BY created_at")
     open_flags = [f for f in flags if f["status"] == "open"]
@@ -288,6 +379,9 @@ TOOLS: dict[str, dict] = {
                      "params": {"diagnosis": "For example PSP", "basis": "any, neuropath (confirmed at autopsy) or clinical",
                                 "require": "Comma-separated: tau_pet, mri, csf_proteomics, ipsc_line",
                                 "requested_by": "The person asking"}},
+    "triage_hits": {"fn": triage_hits,
+                    "description": "Rank an uploaded screen hit list using public knowledge (UniProt, Open Targets, PubMed). Every annotation carries its source and says whether it is live or a dated saved copy.",
+                    "params": {"query": "Optional part of the hit list's file name", "top": "How many genes to show (default 10)"}},
     "check_data": {"fn": check_data, "description": "List problems found by the quality checks and their status.", "params": {}},
     "draft_report": {"fn": draft_report, "description": "Draft the weekly lab update. It needs approval before sharing.", "params": {}},
     "graph_neighbors": {"fn": graph_neighbors, "description": "Show everything linked to a node in the knowledge graph.",

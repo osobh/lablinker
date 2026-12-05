@@ -161,6 +161,7 @@ def test_tool_input_is_validated_for_every_tool():
             "compare_experiments": {"a": "not-a-code"},
             "find_protocol": {"field": "heparin; drop table"},
             "build_cohort": {"require": "everything; drop"},
+            "triage_hits": {"top": 500},
             "check_data": {"surprise": 1},
             "draft_report": {"requested_by": "y" * 200},
             "graph_neighbors": {"node": "exp:does-not-exist"},

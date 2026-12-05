@@ -55,6 +55,11 @@ class BuildCohort(_Args):
     requested_by: str = Field("scientist", max_length=80)
 
 
+class TriageHits(_Args):
+    query: str = Field("", max_length=120, pattern=r"^[\w .-]*$")
+    top: int = Field(10, ge=1, le=25)
+
+
 class NoArgs(_Args):
     pass
 
@@ -78,6 +83,7 @@ INPUT_MODELS: dict[str, type[_Args]] = {
     "compare_experiments": CompareExperiments,
     "find_protocol": FindProtocol,
     "build_cohort": BuildCohort,
+    "triage_hits": TriageHits,
     "check_data": NoArgs,
     "draft_report": DraftReport,
     "graph_neighbors": GraphNeighbors,

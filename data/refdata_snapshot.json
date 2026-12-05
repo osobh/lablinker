@@ -1,0 +1,697 @@
+{
+ "fetched_at": "2026-12-05T02:36:17Z",
+ "disease": {
+  "id": "MONDO_0019037",
+  "name": "progressive supranuclear palsy",
+  "pubmed_term": "tauopathy"
+ },
+ "genes": {
+  "MAPT": {
+   "symbol": "MAPT",
+   "protein": {
+    "accession": "P10636",
+    "name": "Microtubule-associated protein tau",
+    "function": "Promotes microtubule assembly and stability, and might be involved in the establishment and maintenance of neuronal polarity (PubMed:21985311).",
+    "location": "Cell membrane, Cell projection, axon, Cell projection, dendrite",
+    "url": "https://rest.uniprot.org/uniprotkb/P10636"
+   },
+   "target": {
+    "ensembl": "ENSG00000186868",
+    "approved_name": "microtubule associated protein tau",
+    "association": 0.827,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "Advanced Clinical",
+      "UniProt loc high conf",
+      "GO CC high conf",
+      "Human Protein Atlas loc"
+     ],
+     "degrader (PROTAC)": [
+      "Literature",
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000186868/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "MAPT[Title/Abstract] AND tauopathy",
+    "count": 1160,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "MOBP": {
+   "symbol": "MOBP",
+   "protein": {
+    "accession": "Q13875",
+    "name": "Myelin-associated oligodendrocyte basic protein",
+    "function": "May play a role in compacting or stabilizing the myelin sheath, possibly by binding the negatively charged acidic phospholipids of the cytoplasmic membrane.",
+    "location": "Cytoplasm, perinuclear region",
+    "url": "https://rest.uniprot.org/uniprotkb/Q13875"
+   },
+   "target": {
+    "ensembl": "ENSG00000168314",
+    "approved_name": "myelin associated oligodendrocyte basic protein",
+    "association": 0.452,
+    "tractability": {},
+    "url": "https://platform.opentargets.org/evidence/ENSG00000168314/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "MOBP[Title/Abstract] AND tauopathy",
+    "count": 25,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "STX6": {
+   "symbol": "STX6",
+   "protein": {
+    "accession": "O43752",
+    "name": "Syntaxin-6",
+    "function": "SNARE promoting movement of transport vesicles to target membranes.",
+    "location": "Golgi apparatus membrane, Golgi apparatus, trans-Golgi network membrane, Recycling endosome membrane",
+    "url": "https://rest.uniprot.org/uniprotkb/O43752"
+   },
+   "target": {
+    "ensembl": "ENSG00000135823",
+    "approved_name": "syntaxin 6",
+    "association": 0.379,
+    "tractability": {
+     "antibody": [
+      "GO CC high conf",
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000135823/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "STX6[Title/Abstract] AND tauopathy",
+    "count": 20,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "EIF2AK3": {
+   "symbol": "EIF2AK3",
+   "protein": {
+    "accession": "Q9NZJ5",
+    "name": "Eukaryotic translation initiation factor 2-alpha kinase 3",
+    "function": "Metabolic-stress sensing protein kinase that phosphorylates the alpha subunit of eukaryotic translation initiation factor 2 (EIF2S1/eIF-2-alpha) in response to various stress, such as unfolded protein response (UPR) (PubMed:10026192, PubMed:10677345, PubMed:11907036, PubMed:12086964, PubMed:25925385, PubMed:31023583).",
+    "location": "Endoplasmic reticulum membrane",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9NZJ5"
+   },
+   "target": {
+    "ensembl": "ENSG00000172071",
+    "approved_name": "eukaryotic translation initiation factor 2 alpha kinase 3",
+    "association": 0.276,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000172071/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "EIF2AK3[Title/Abstract] AND tauopathy",
+    "count": 18,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "LRRK2": {
+   "symbol": "LRRK2",
+   "protein": {
+    "accession": "Q5S007",
+    "name": "Leucine-rich repeat serine/threonine-protein kinase 2",
+    "function": "Serine/threonine-protein kinase which phosphorylates a broad range of proteins involved in multiple processes such as neuronal plasticity, innate immunity, autophagy, and vesicle trafficking (PubMed:17114044, PubMed:20949042, PubMed:21850687, PubMed:22012985, PubMed:23395371, PubMed:24687852, PubMed:25201882, PubMed:26014385, PubMed:26824392, PubMed:27830463, PubMed:28720718, PubMed:29125462, PubMed:29127255, PubMed:29212815, PubMed:30398148, PubMed:30635421).",
+    "location": "Cell projection, axon, Cell projection, dendrite, Cytoplasm, cytoskeleton",
+    "url": "https://rest.uniprot.org/uniprotkb/Q5S007"
+   },
+   "target": {
+    "ensembl": "ENSG00000188906",
+    "approved_name": "leucine rich repeat kinase 2",
+    "association": 0.067,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf"
+     ],
+     "degrader (PROTAC)": [
+      "Literature",
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000188906/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "LRRK2[Title/Abstract] AND tauopathy",
+    "count": 124,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "BIN1": {
+   "symbol": "BIN1",
+   "protein": {
+    "accession": "O00499",
+    "name": "Myc box-dependent-interacting protein 1",
+    "function": "Is a key player in the control of plasma membrane curvature, membrane shaping and membrane remodeling.",
+    "location": "Cell membrane, sarcolemma, T-tubule, Cytoplasm, Endosome",
+    "url": "https://rest.uniprot.org/uniprotkb/O00499"
+   },
+   "target": {
+    "ensembl": "ENSG00000136717",
+    "approved_name": "bridging integrator 1",
+    "association": 0.002,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand"
+     ],
+     "antibody": [
+      "UniProt loc med conf",
+      "GO CC med conf"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000136717/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "BIN1[Title/Abstract] AND tauopathy",
+    "count": 275,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BIN1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "APOE": {
+   "symbol": "APOE",
+   "protein": {
+    "accession": "P02649",
+    "name": "Apolipoprotein E",
+    "function": "APOE is an apolipoprotein, a protein associating with lipid particles, that mainly functions in lipoprotein-mediated lipid transport between organs via the plasma and interstitial fluids (PubMed:14754908, PubMed:1911868, PubMed:6860692).",
+    "location": "Endosome, multivesicular body, Extracellular vesicle, Secreted",
+    "url": "https://rest.uniprot.org/uniprotkb/P02649"
+   },
+   "target": {
+    "ensembl": "ENSG00000130203",
+    "approved_name": "apolipoprotein E",
+    "association": 0.34,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand"
+     ],
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf",
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000130203/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "APOE[Title/Abstract] AND tauopathy",
+    "count": 7993,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "TREM2": {
+   "symbol": "TREM2",
+   "protein": {
+    "accession": "Q9NZC2",
+    "name": "Triggering receptor expressed on myeloid cells 2",
+    "function": "Forms a receptor signaling complex with TYROBP which mediates signaling and cell activation following ligand binding (PubMed:10799849).",
+    "location": "Cell membrane",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9NZC2"
+   },
+   "target": {
+    "ensembl": "ENSG00000095970",
+    "approved_name": "triggering receptor expressed on myeloid cells 2",
+    "association": 0.006,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand"
+     ],
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf",
+      "UniProt SigP or TMHMM"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000095970/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "TREM2[Title/Abstract] AND tauopathy",
+    "count": 968,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TREM2%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "GRN": {
+   "symbol": "GRN",
+   "protein": {
+    "accession": "P28799",
+    "name": "Progranulin",
+    "function": "Secreted protein that acts as a key regulator of lysosomal function and as a growth factor involved in inflammation, wound healing and cell proliferation (PubMed:12526812, PubMed:18378771, PubMed:28073925, PubMed:28453791, PubMed:28541286).",
+    "location": "Lysosome, Secreted",
+    "url": "https://rest.uniprot.org/uniprotkb/P28799"
+   },
+   "target": {
+    "ensembl": "ENSG00000030582",
+    "approved_name": "granulin precursor",
+    "association": 0.067,
+    "tractability": {
+     "small molecule": [
+      "High-Quality Ligand"
+     ],
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf",
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000030582/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "GRN[Title/Abstract] AND tauopathy",
+    "count": 190,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "GBA1": {
+   "symbol": "GBA1",
+   "protein": {
+    "accession": "P04062",
+    "name": "Lysosomal acid glucosylceramidase",
+    "function": "Glucosylceramidase that catalyzes, within the lysosomal compartment, the hydrolysis of glucosylceramides/GlcCers (such as beta-D-glucosyl-(1<->1')-N-acylsphing-4-enine) into free ceramides (such as N-acylsphing-4-enine) and glucose (PubMed:15916907, PubMed:24211208, PubMed:32144204, PubMed:39395789, PubMed:9201993).",
+    "location": "Lysosome membrane",
+    "url": "https://rest.uniprot.org/uniprotkb/P04062"
+   },
+   "target": {
+    "ensembl": "ENSG00000177628",
+    "approved_name": "glucosylceramidase beta 1",
+    "association": 0.016,
+    "tractability": {
+     "small molecule": [
+      "Advanced Clinical",
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "High-Quality Pocket",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "UniProt loc high conf",
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000177628/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "GBA1[Title/Abstract] AND tauopathy",
+    "count": 9,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GBA1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "CLU": {
+   "symbol": "CLU",
+   "protein": {
+    "accession": "P10909",
+    "name": "Clusterin",
+    "function": "Functions as extracellular chaperone that prevents aggregation of non native proteins (PubMed:11123922, PubMed:19535339).",
+    "location": "Secreted",
+    "url": "https://rest.uniprot.org/uniprotkb/P10909"
+   },
+   "target": {
+    "ensembl": "ENSG00000120885",
+    "approved_name": "clusterin",
+    "association": 0.042,
+    "tractability": {
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf",
+      "UniProt loc med conf",
+      "UniProt SigP or TMHMM"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000120885/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "CLU[Title/Abstract] AND tauopathy",
+    "count": 309,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CLU%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "PICALM": {
+   "symbol": "PICALM",
+   "protein": {
+    "accession": "Q13492",
+    "name": "Phosphatidylinositol-binding clathrin assembly protein",
+    "function": "Cytoplasmic adapter protein that plays a critical role in clathrin-mediated endocytosis which is important in processes such as internalization of cell receptors, synaptic transmission or removal of apoptotic cells.",
+    "location": "Cell membrane, Cytoplasmic vesicle, clathrin-coated vesicle, Golgi apparatus",
+    "url": "https://rest.uniprot.org/uniprotkb/Q13492"
+   },
+   "target": {
+    "ensembl": "ENSG00000073921",
+    "approved_name": "phosphatidylinositol binding clathrin assembly protein",
+    "association": 0.016,
+    "tractability": {
+     "antibody": [
+      "UniProt loc high conf",
+      "GO CC high conf"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000073921/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "PICALM[Title/Abstract] AND tauopathy",
+    "count": 238,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=PICALM%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "SNCA": {
+   "symbol": "SNCA",
+   "protein": {
+    "accession": "P37840",
+    "name": "Alpha-synuclein",
+    "function": "Neuronal protein that plays several roles in synaptic activity such as regulation of synaptic vesicle trafficking and subsequent neurotransmitter release (PubMed:20798282, PubMed:26442590, PubMed:28288128, PubMed:30404828).",
+    "location": "Cell projection, axon, Cytoplasm, Membrane",
+    "url": "https://rest.uniprot.org/uniprotkb/P37840"
+   },
+   "target": {
+    "ensembl": "ENSG00000145335",
+    "approved_name": "synuclein alpha",
+    "association": 0.094,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "Advanced Clinical",
+      "UniProt loc high conf",
+      "GO CC high conf"
+     ],
+     "degrader (PROTAC)": [
+      "Literature",
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000145335/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "SNCA[Title/Abstract] AND tauopathy",
+    "count": 93,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "VCP": {
+   "symbol": "VCP",
+   "protein": {
+    "accession": "P55072",
+    "name": "Transitional endoplasmic reticulum ATPase",
+    "function": "Necessary for the fragmentation of Golgi stacks during mitosis and for their reassembly after mitosis.",
+    "location": "Cytoplasm, Stress granule, Cytoplasm, cytosol, Endoplasmic reticulum",
+    "url": "https://rest.uniprot.org/uniprotkb/P55072"
+   },
+   "target": {
+    "ensembl": "ENSG00000165280",
+    "approved_name": "valosin containing protein",
+    "association": 0.052,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "High-Quality Pocket",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "GO CC high conf"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000165280/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "VCP[Title/Abstract] AND tauopathy",
+    "count": 62,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "TARDBP": {
+   "symbol": "TARDBP",
+   "protein": {
+    "accession": "Q13148",
+    "name": "TAR DNA-binding protein 43",
+    "function": "RNA-binding protein that is involved in various steps of RNA biogenesis and processing (PubMed:23519609).",
+    "location": "Cytoplasm, Cytoplasm, Stress granule, Mitochondrion",
+    "url": "https://rest.uniprot.org/uniprotkb/Q13148"
+   },
+   "target": {
+    "ensembl": "ENSG00000120948",
+    "approved_name": "TAR DNA binding protein",
+    "association": 0.119,
+    "tractability": {
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000120948/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "TARDBP[Title/Abstract] AND tauopathy",
+    "count": 51,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "SQSTM1": {
+   "symbol": "SQSTM1",
+   "protein": {
+    "accession": "Q13501",
+    "name": "Sequestosome-1",
+    "function": "Molecular adapter required for selective macroautophagy (aggrephagy) by acting as a bridge between polyubiquitinated proteins and autophagosomes (PubMed:15340068, PubMed:15953362, PubMed:16286508, PubMed:17580304, PubMed:20168092, PubMed:22017874, PubMed:22622177, PubMed:24128730, PubMed:28404643, PubMed:29343546, PubMed:29507397, PubMed:31857589, PubMed:33509017, PubMed:34471133, PubMed:34893540, PubMed:35831301, PubMed:37306101, PubMed:37802024, PubMed:40542578).",
+    "location": "Cytoplasm, cytosol, Cytoplasm, myofibril, sarcomere, Cytoplasmic vesicle, autophagosome",
+    "url": "https://rest.uniprot.org/uniprotkb/Q13501"
+   },
+   "target": {
+    "ensembl": "ENSG00000161011",
+    "approved_name": "sequestosome 1",
+    "association": 0.041,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000161011/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "SQSTM1[Title/Abstract] AND tauopathy",
+    "count": 85,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=SQSTM1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "OPTN": {
+   "symbol": "OPTN",
+   "protein": {
+    "accession": "Q96CV9",
+    "name": "Optineurin",
+    "function": "Plays an important role in the maintenance of the Golgi complex, in membrane trafficking, in exocytosis, through its interaction with myosin VI and Rab8 (PubMed:27534431).",
+    "location": "Cytoplasm, perinuclear region, Cytoplasmic vesicle, Cytoplasmic vesicle, autophagosome",
+    "url": "https://rest.uniprot.org/uniprotkb/Q96CV9"
+   },
+   "target": {
+    "ensembl": "ENSG00000123240",
+    "approved_name": "optineurin",
+    "association": 0.008,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand"
+     ],
+     "degrader (PROTAC)": [
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000123240/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "OPTN[Title/Abstract] AND tauopathy",
+    "count": 21,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=OPTN%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "TBK1": {
+   "symbol": "TBK1",
+   "protein": {
+    "accession": "Q9UHD2",
+    "name": "Serine/threonine-protein kinase TBK1",
+    "function": "Serine/threonine kinase that plays an essential role in regulating inflammatory responses to foreign agents (PubMed:10581243, PubMed:11839743, PubMed:12692549, PubMed:12702806, PubMed:14703513, PubMed:15367631, PubMed:15485837, PubMed:18583960, PubMed:21138416, PubMed:23453971, PubMed:23453972, PubMed:23746807, PubMed:25636800, PubMed:26611359, PubMed:32404352, PubMed:34363755, PubMed:32298923).",
+    "location": "Cytoplasm",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9UHD2"
+   },
+   "target": {
+    "ensembl": "ENSG00000183735",
+    "approved_name": "TANK binding kinase 1",
+    "association": 0.018,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "Druggable Family"
+     ],
+     "degrader (PROTAC)": [
+      "Literature",
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000183735/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "TBK1[Title/Abstract] AND tauopathy",
+    "count": 19,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TBK1%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "ACTB": {
+   "symbol": "ACTB",
+   "protein": {
+    "accession": "P60709",
+    "name": "Actin, cytoplasmic 1",
+    "function": "Actin is a highly conserved protein that polymerizes to produce filaments that form cross-linked networks in the cytoplasm of cells (PubMed:25255767, PubMed:29581253).",
+    "location": "Cytoplasm, cytoskeleton, Nucleus",
+    "url": "https://rest.uniprot.org/uniprotkb/P60709"
+   },
+   "target": {
+    "ensembl": "ENSG00000075624",
+    "approved_name": "actin beta",
+    "association": 0.007,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand"
+     ],
+     "antibody": [
+      "GO CC high conf"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000075624/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "ACTB[Title/Abstract] AND tauopathy",
+    "count": 14,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ACTB%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  },
+  "GAPDH": {
+   "symbol": "GAPDH",
+   "protein": {
+    "accession": "P04406",
+    "name": "Glyceraldehyde-3-phosphate dehydrogenase",
+    "function": "Catalyzes the conversion of D-glyceraldehyde 3-phosphate (G3P) into 3-phospho-D-glyceroyl phosphate in glycolysis and the reverse reaction in gluconeogenesis (PubMed:11724794, PubMed:3170585).",
+    "location": "Cytoplasm, cytoskeleton, Cytoplasm, cytosol, Cytoplasm, perinuclear region",
+    "url": "https://rest.uniprot.org/uniprotkb/P04406"
+   },
+   "target": {
+    "ensembl": "ENSG00000111640",
+    "approved_name": "glyceraldehyde-3-phosphate dehydrogenase",
+    "association": 0.001,
+    "tractability": {
+     "small molecule": [
+      "Structure with Ligand",
+      "High-Quality Ligand",
+      "High-Quality Pocket",
+      "Druggable Family"
+     ],
+     "antibody": [
+      "GO CC high conf",
+      "Human Protein Atlas loc"
+     ],
+     "degrader (PROTAC)": [
+      "UniProt Ubiquitination",
+      "Database Ubiquitination",
+      "Half-life Data",
+      "Small Molecule Binder"
+     ]
+    },
+    "url": "https://platform.opentargets.org/evidence/ENSG00000111640/MONDO_0019037"
+   },
+   "pubmed": {
+    "term": "GAPDH[Title/Abstract] AND tauopathy",
+    "count": 75,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=GAPDH%5BTitle/Abstract%5D%20AND%20tauopathy"
+   }
+  }
+ }
+}

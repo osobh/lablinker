@@ -260,3 +260,10 @@ rules_portals:
   ids_match_a_subject:
     description: Every ID in a source must fit its system's style. One that does not is proposed to a person, never guessed.
     severity: warning
+
+# Hit triage: genes the lab itself treats as frequent hitters, so they are shown with a warning.
+# This list is maintained by people; nothing infers it. The disease is the one gene associations are read for.
+hit_triage:
+  watch_list:
+    ACTB: housekeeping gene, a frequent hitter in screens (lab's own watch list)
+    GAPDH: housekeeping gene, a frequent hitter in screens (lab's own watch list)

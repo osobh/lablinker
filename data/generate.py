@@ -328,6 +328,26 @@ def write_portals(out: Path) -> None:
     }, indent=2))
 
 
+HIT_GENES = ["MAPT", "MOBP", "STX6", "EIF2AK3", "LRRK2", "BIN1", "APOE", "TREM2", "GRN", "GBA1", "CLU", "PICALM",
+             "SNCA", "VCP", "TARDBP", "SQSTM1", "OPTN", "TBK1", "ACTB", "GAPDH"]
+
+
+def write_hits(out: Path) -> None:
+    """A hit list in the shape a screen produces. The gene symbols are real public names; the scores are made up
+    (and the file says so), so nothing here is a result about any gene."""
+    rng = np.random.default_rng(20261205)
+    h = out / "hits"
+    h.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for g in HIT_GENES:
+        rows.append({"Gene": g, "log2FC": round(float(rng.uniform(-2.4, -0.6)), 2),
+                     "FDR": f"{float(10 ** rng.uniform(-6, -2)):.1e}", "Screen": "synthetic CRISPRi tau-seeding screen (made-up scores)"})
+    with (h / "synthetic_screen_hits.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main_tau(out_dir: str = "demo_data_tau") -> None:
     """The tau seeding assay profile: same two-site idea, different science, plus a plate map and a failed control."""
     out = Path(out_dir)
@@ -375,6 +395,7 @@ def main_tau(out_dir: str = "demo_data_tau") -> None:
 
     write_imaging(out)
     write_portals(out)
+    write_hits(out)
     (out / "_truth.json").write_text(json.dumps(truth, indent=2))
     print(f"Wrote tau demo data to {out.resolve()}")
 

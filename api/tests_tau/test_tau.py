@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 os.environ["LAB_PROFILE"] = "tau"
+os.environ["LAB_REFDATA"] = "snapshot"  # never the network in tests
 os.environ["LAB_DEMO_PACE"] = "0"
 os.environ["LAB_AUTH"] = "off"
 os.environ.setdefault("LAB_DATA_DIR", str(Path(__file__).resolve().parents[2] / "var-test-tau"))
@@ -234,3 +235,69 @@ def test_cohort_respects_data_use_agreements_and_bad_requests():
         assert "DUA-ALLFTD" in denied["answer"] and "was not read" in denied["answer"], denied["answer"]
         assert c.post("/api/tools/build_cohort", json={"args": {"require": "everything; drop"}}).status_code == 422
         assert "not a diagnosis" in cohort(c, diagnosis="made-up")["answer"]
+
+
+# --- hit triage with public knowledge (P17) ---------------------------------------------------
+
+HITS = DEMO / "hits" / "synthetic_screen_hits.csv"
+
+
+def upload_hits(c):
+    batch = c.post("/api/uploads", files=[("files", (HITS.name, HITS.read_bytes()))], data={"site": "H"}).json()["batch_id"]
+    assert wait_for(c, "batch.finished", batch)
+
+
+def test_hit_triage_ranks_with_sources_from_the_saved_copy():
+    assert os.environ.get("LAB_REFDATA") == "snapshot"  # tests and CI never use the network
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        assert "No hit list" in c.post("/api/tools/triage_hits", json={"args": {}}).json()["answer"]
+        upload_hits(c)
+        r = c.post("/api/tools/triage_hits", json={"args": {"top": 5}}).json()
+        d = r["data"]
+        assert d["mode"] == "snapshot" and d["fetched_at"] and "saved copy" in r["answer"]
+        assert [g["gene"] for g in d["genes"]][0] == "MAPT"  # strongest recorded association with the disease
+        assert len(d["genes"]) == 5 and HITS.name in r["sources"]
+        # every gene carries a row in the file and at least one source URL; none without
+        for g in d["genes"]:
+            assert g["row"] and g["urls"] and all(u.startswith("https://") for u in g["urls"]), g
+        assert "synthetic" in r["answer"].lower() or "made up" in r["answer"].lower()
+        full = c.post("/api/tools/triage_hits", json={"args": {"top": 25}}).json()
+        watch = [g["gene"] for g in full["data"]["genes"] if g["watch"]]
+        assert sorted(watch) == ["ACTB", "GAPDH"] and "Watch list" in full["answer"]
+        assert c.post("/api/tools/triage_hits", json={"args": {"top": 500}}).status_code == 422
+
+
+def test_snapshot_and_live_schema_are_the_same():
+    """The saved copy is made by the live code, so its shape is the live shape. Compare against live too when asked."""
+    from app import refdata
+
+    snap = json.loads(refdata.SNAPSHOT.read_text())
+    assert snap["fetched_at"] and snap["disease"]["id"] == "MONDO_0019037" and len(snap["genes"]) == 20
+    for sym, g in snap["genes"].items():
+        assert set(g) >= {"symbol", "protein", "target", "pubmed"}, sym
+        for part in ("protein", "target", "pubmed"):
+            assert g[part] is None or g[part]["url"].startswith("https://"), (sym, part)
+    if os.environ.get("LAB_TEST_LIVE") == "1":  # run by hand: LAB_TEST_LIVE=1 ... pytest -k schema
+        live = refdata.fetch_live(["MAPT", "GAPDH"])
+        for sym in ("MAPT", "GAPDH"):
+            assert set(live["genes"][sym]) == set(snap["genes"][sym])
+            for part in ("protein", "target", "pubmed"):
+                assert set(live["genes"][sym][part]) == set(snap["genes"][sym][part]), (sym, part)
+
+
+def test_auto_mode_falls_back_to_the_saved_copy_and_says_so(monkeypatch):
+    from app import refdata
+
+    def down(symbols, pubmed=True):
+        raise refdata.RefDataError("ConnectError: no network")
+    monkeypatch.setattr(refdata, "fetch_live", down)
+    monkeypatch.setattr(refdata, "mode", lambda: "auto")
+    refdata._CACHE.clear()
+    out = refdata.lookup(["MAPT"])
+    assert out["mode"] == "snapshot" and "live lookup failed" in out["note"]
+    monkeypatch.setattr(refdata, "mode", lambda: "live")
+    refdata._CACHE.clear()
+    import pytest
+    with pytest.raises(refdata.RefDataError):
+        refdata.lookup(["MAPT"])
