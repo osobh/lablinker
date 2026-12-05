@@ -9,7 +9,7 @@ const TAU = {
   headline: 'Tau research data, checked and joined up. Every answer shows its source.',
   lede: 'In a research network, protocols sit in lab notebooks, scans in one system and patient lists in another, each with its own IDs and file types. '
     + "Lab Linker's AI helpers read them, line them up and flag what looks wrong, such as a plate whose controls failed. "
-    + 'They answer questions like who belongs in a study group, and show the file and row behind every fact. A person approves every change and every share. All the data here is made up.',
+    + 'They answer questions like who belongs in a study group, and show the file and row behind every fact. A person approves every change and every share. All the data here is made up. Site A and Site B are two labs in the same research network.',
   cards: [
     ['What it does', 'Reads pictures, typed notes, plate maps and number tables from each lab, and the patient and sample lists from shared sources. Matches the same person across sources that name them differently. Flags a bad control, a wrong unit, a missing picture. Locks away scans that carry a patient\'s name.'],
     ['How you use it', 'Drop in files. Watch the helpers sort and check them. Ask in plain English what a lab used, who is in a study group, or which genes from a screen are worth following up. Download the list and a script that rebuilds it.'],
