@@ -1,0 +1,217 @@
+{
+  "criteria": {
+    "diagnosis": "PSP",
+    "basis": "neuropath",
+    "require": [
+      "tau_pet",
+      "csf_proteomics"
+    ]
+  },
+  "subjects": {
+    "0401": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": false,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0402": {
+      "diagnosis": "PSP",
+      "basis": "clinical",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0403": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0404": {
+      "diagnosis": "bvFTD",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": true
+    },
+    "0405": {
+      "diagnosis": "none",
+      "basis": "none",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": true
+    },
+    "0406": {
+      "diagnosis": "CBS",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0407": {
+      "diagnosis": "bvFTD",
+      "basis": "clinical",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0408": {
+      "diagnosis": "PSP",
+      "basis": "none",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": true
+    },
+    "0409": {
+      "diagnosis": "bvFTD",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0410": {
+      "diagnosis": "bvFTD",
+      "basis": "clinical",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": true
+    },
+    "0411": {
+      "diagnosis": "none",
+      "basis": "none",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0412": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0413": {
+      "diagnosis": "PSP",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0414": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": false,
+      "csf_proteomics": false,
+      "ipsc_line": false
+    },
+    "0415": {
+      "diagnosis": "PSP",
+      "basis": "none",
+      "tau_pet": true,
+      "mri": false,
+      "csf_proteomics": false,
+      "ipsc_line": false
+    },
+    "0416": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0417": {
+      "diagnosis": "PSP",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": false,
+      "ipsc_line": false
+    },
+    "0418": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": false,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0419": {
+      "diagnosis": "PSP",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0420": {
+      "diagnosis": "PSP",
+      "basis": "neuropath",
+      "tau_pet": true,
+      "mri": false,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0421": {
+      "diagnosis": "CBS",
+      "basis": "clinical",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0422": {
+      "diagnosis": "CBS",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": false,
+      "ipsc_line": true
+    },
+    "0423": {
+      "diagnosis": "CBS",
+      "basis": "clinical",
+      "tau_pet": true,
+      "mri": true,
+      "csf_proteomics": true,
+      "ipsc_line": false
+    },
+    "0424": {
+      "diagnosis": "none",
+      "basis": "none",
+      "tau_pet": false,
+      "mri": true,
+      "csf_proteomics": false,
+      "ipsc_line": false
+    }
+  },
+  "cohort_after_approval": [
+    "0401",
+    "0403",
+    "0412",
+    "0418",
+    "0420"
+  ],
+  "cohort_before_approval": [
+    "0401",
+    "0403",
+    "0418",
+    "0420"
+  ]
+}

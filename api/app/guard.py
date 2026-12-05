@@ -48,6 +48,13 @@ class FindProtocol(_Args):
     field: str = Field("", max_length=60, pattern=r"^[A-Za-z _-]*$")
 
 
+class BuildCohort(_Args):
+    diagnosis: str = Field("PSP", max_length=40, pattern=r"^[A-Za-z0-9 ()-]*$")
+    basis: str = Field("any", max_length=20, pattern=r"^[a-z]*$")
+    require: str = Field("", max_length=80, pattern=r"^[a-z_, ]*$")
+    requested_by: str = Field("scientist", max_length=80)
+
+
 class NoArgs(_Args):
     pass
 
@@ -70,6 +77,7 @@ INPUT_MODELS: dict[str, type[_Args]] = {
     "find_experiment": FindExperiment,
     "compare_experiments": CompareExperiments,
     "find_protocol": FindProtocol,
+    "build_cohort": BuildCohort,
     "check_data": NoArgs,
     "draft_report": DraftReport,
     "graph_neighbors": GraphNeighbors,

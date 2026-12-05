@@ -83,6 +83,7 @@ node_types:
   plate_map: PlateMap
   dataset: Dataset
   collection: Collection
+  subject: Subject
   registered: RegisteredFile
 
 # Relationships. `from`/`to` are domain/range: an edge whose ends are the wrong class is rejected.
@@ -126,9 +127,12 @@ relationships:
     to: Experiment
     symmetric: true
     requires_approval: true
+  - name: appears_in
+    from: Subject
+    to: [Table]
   - name: derived_from
     from: Dataset
-    to: [Image, Dataset]
+    to: [Image, Dataset, Table]
     transitive: true
 
 rules:
@@ -206,3 +210,53 @@ assay_quality:
   zprime_min: 0.5
   positive_condition: control
   negative_condition: unseeded
+
+# Sources the cohort builder can read. These stand in for three kinds of system a consortium uses (a
+# clinical and biomarker portal, a biospecimen list, an imaging archive); the data is generated.
+# `id_pattern` gets each system's subject ID style down to one canonical 4-digit subject number; an ID
+# that does not fit is proposed to a person, never guessed. `access_group` is the data-use agreement
+# needed to read a source (null = open to everyone signed in).
+portals:
+  sources:
+    clinical_portal:
+      label: Clinical and biomarker export
+      file_pattern: '^clinical_portal.*\.csv$'
+      id_column: SubjectID
+      id_pattern: '^ALLFTD-(\d{4})$'
+      access_group: DUA-ALLFTD
+      fields: {diagnosis: Dx_Label, basis: Dx_Basis, age: Age, sex: Sex, ptau217: ptau217_plasma_pgml, nfl: NfL_plasma_pgml, psprs: PSPRS, pmi_h: PMI_h}
+    biospecimen_list:
+      label: Biospecimen list
+      file_pattern: '^biospecimen.*\.csv$'
+      id_column: SampleID
+      id_pattern: '^(?:NCRAD-)?(\d{4})$'
+      access_group: null
+      fields: {csf_proteomics: CSF_proteomics, ipsc_line: iPSC_line}
+    imaging_archive:
+      label: Imaging archive
+      file_pattern: '^imaging.*\.csv$'
+      id_column: Subject
+      id_pattern: '^sub-(\d{4})$'
+      access_group: null
+      fields: {tau_pet: Tau_PET, mri: T1_MRI}
+  diagnoses:
+    PSP: {aliases: ["PSP-RS", "PSP (Richardson)", "probable PSP", "PSP", "progressive supranuclear palsy"]}
+    CBS: {aliases: ["CBS", "corticobasal syndrome"]}
+    bvFTD: {aliases: ["bvFTD", "behavioral variant FTD"]}
+    none: {aliases: ["control", "healthy control"]}
+  diagnosis_basis:
+    neuropath: {aliases: ["neuropath confirmed", "neuropathology confirmed", "autopsy confirmed", "pathology confirmed", "definite"]}
+    clinical: {aliases: ["clinical", "clinical diagnosis", "probable", "possible"]}
+  # Who holds which data-use agreement. Honest limit: sign-in is one shared password and any name is
+  # accepted, so this demonstrates the check at query time; it is not identity.
+  people:
+    default: [DUA-ALLFTD]
+    Visitor: []
+
+rules_portals:
+  diagnosis_basis_declared:
+    description: A diagnosis should say whether it was clinical or confirmed at autopsy. Rows that do not are left out of "confirmed" groups and shown to a person.
+    severity: info
+  ids_match_a_subject:
+    description: Every ID in a source must fit its system's style. One that does not is proposed to a person, never guessed.
+    severity: warning

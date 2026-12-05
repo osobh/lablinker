@@ -72,6 +72,7 @@ node_types:
   table: Table
   dataset: Dataset
   collection: Collection
+  subject: Subject
   registered: RegisteredFile
 
 # Relationships. `from`/`to` are domain/range: an edge whose ends are the wrong class is rejected.
@@ -115,9 +116,12 @@ relationships:
     to: Experiment
     symmetric: true
     requires_approval: true
+  - name: appears_in
+    from: Subject
+    to: [Table]
   - name: derived_from
     from: Dataset
-    to: [Image, Dataset]
+    to: [Image, Dataset, Table]
     transitive: true
 
 rules:

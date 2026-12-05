@@ -262,6 +262,72 @@ def write_imaging(out: Path) -> None:
     (c / "snrna_subset.h5ad").write_bytes(b"\x89HDF\r\n\x1a\n" + bytes(120))
 
 
+def write_portals(out: Path) -> None:
+    """Three fictional exports from three kinds of system, with different ID styles and wording.
+
+    Every subject is made up. `_truth_cohort.json` records who really matches 'neuropathology-confirmed
+    PSP with a tau-PET scan and CSF proteomics', so the cohort builder can be scored exactly.
+    One imaging row is written 'sub-412' instead of 'sub-0412': it must be proposed, not guessed.
+    """
+    rng = np.random.default_rng(20261204)
+    p = out / "portals"
+    p.mkdir(parents=True, exist_ok=True)
+    n = 24
+    ids = [f"{i:04d}" for i in range(401, 401 + n)]
+    plan = ["PSP"] * 12 + ["CBS"] * 4 + ["bvFTD"] * 4 + ["none"] * 4
+    rng.shuffle(plan)
+    plan[ids.index("0412")] = "PSP"
+    label_styles = {"PSP": ["PSP-RS", "PSP (Richardson)", "probable PSP", "PSP"], "CBS": ["CBS", "corticobasal syndrome"],
+                    "bvFTD": ["bvFTD"], "none": ["control", "healthy control"]}
+    basis_for = {}
+    psp = [i for i, d in zip(ids, plan) if d == "PSP"]
+    for k, sid in enumerate(psp):  # 6 confirmed at autopsy, 4 clinical only, 2 that never say
+        basis_for[sid] = ["neuropath", "clinical", "neuropath", "none", "neuropath", "clinical", "neuropath", "none", "neuropath",
+                          "clinical", "neuropath", "clinical"][k % 12]
+    basis_for["0412"] = "neuropath"
+    rows_clin, rows_bio, rows_img, truth_subjects = [], [], [], {}
+    for sid, dx in zip(ids, plan):
+        basis = basis_for.get(sid, "clinical" if dx != "none" else "none")
+        label = str(rng.choice(label_styles[dx]))
+        basis_col = {"neuropath": str(rng.choice(["Neuropath confirmed", "autopsy confirmed"])), "clinical": "clinical",
+                     "none": ""}[basis]
+        pet = bool(rng.random() < 0.6)
+        mri = bool(rng.random() < 0.85)
+        csf = bool(rng.random() < 0.55)
+        ipsc = bool(rng.random() < 0.25)
+        if dx == "PSP" and basis == "neuropath":  # make sure there is a real cohort, plus near-misses with one gap each
+            rank = [i for i in psp if basis_for[i] == "neuropath"].index(sid)
+            pet, csf = [(True, True), (True, True), (True, True), (True, False), (False, True), (True, True)][rank % 6]
+        if sid == "0412":
+            pet = csf = True
+        rows_clin.append({"SubjectID": f"ALLFTD-{sid}", "Visit": "baseline", "Age": int(rng.integers(55, 82)),
+                          "Sex": str(rng.choice(["F", "M"])), "Dx_Label": label, "Dx_Basis": basis_col,
+                          "ptau217_plasma_pgml": round(float(rng.uniform(0.2, 1.4)), 2),
+                          "NfL_plasma_pgml": round(float(rng.uniform(8, 60)), 1),
+                          "PSPRS": int(rng.integers(8, 48)) if dx == "PSP" else "",
+                          "PMI_h": int(rng.integers(4, 30)) if basis == "neuropath" else ""})
+        rows_bio.append({"SampleID": str(rng.choice([f"NCRAD-{sid}", sid])), "Collected": "2025-0%d-1%d" % (rng.integers(1, 9), rng.integers(0, 9)),
+                         "CSF_proteomics": "yes" if csf else "no", "iPSC_line": "yes" if ipsc else "no"})
+        img_id = "sub-412" if sid == "0412" else f"sub-{sid}"  # the planted near-miss
+        rows_img.append({"Subject": img_id, "Session": "ses-01", "Tau_PET": "Y" if pet else "N", "T1_MRI": "Y" if mri else "N",
+                         "Scanned": "2025-1%d-0%d" % (rng.integers(0, 3), rng.integers(1, 9))})
+        truth_subjects[sid] = {"diagnosis": dx, "basis": basis, "tau_pet": pet, "mri": mri, "csf_proteomics": csf, "ipsc_line": ipsc}
+    for name, rows in (("clinical_portal_export.csv", rows_clin), ("biospecimen_list.csv", rows_bio), ("imaging_archive_scans.csv", rows_img)):
+        with (p / name).open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    def want(t):
+        return t["diagnosis"] == "PSP" and t["basis"] == "neuropath" and t["tau_pet"] and t["csf_proteomics"]
+    final = sorted(s for s, t in truth_subjects.items() if want(t))
+    (p / "_truth_cohort.json").write_text(json.dumps({
+        "criteria": {"diagnosis": "PSP", "basis": "neuropath", "require": ["tau_pet", "csf_proteomics"]},
+        "subjects": truth_subjects,
+        "cohort_after_approval": final,
+        "cohort_before_approval": [s for s in final if s != "0412"],
+    }, indent=2))
+
+
 def main_tau(out_dir: str = "demo_data_tau") -> None:
     """The tau seeding assay profile: same two-site idea, different science, plus a plate map and a failed control."""
     out = Path(out_dir)
@@ -308,6 +374,7 @@ def main_tau(out_dir: str = "demo_data_tau") -> None:
                      "E": {2: "blank (media only)"}})
 
     write_imaging(out)
+    write_portals(out)
     (out / "_truth.json").write_text(json.dumps(truth, indent=2))
     print(f"Wrote tau demo data to {out.resolve()}")
 

@@ -267,12 +267,11 @@ def read_plate_map(data: bytes, vocabulary: dict) -> dict:
 def read_table(data: bytes) -> list[dict]:
     text = data.decode("utf-8", errors="replace")
     rows = list(csv.DictReader(io.StringIO(text)))
+    number = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?")  # "0412" is an ID, not the number 412: leading zeros stay text
     for r in rows:
         for k, v in list(r.items()):
-            try:
+            if isinstance(v, str) and number.fullmatch(v.strip()):
                 r[k] = float(v) if "." in v else int(v)
-            except (TypeError, ValueError):
-                pass
     return rows
 
 

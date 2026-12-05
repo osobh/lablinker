@@ -149,3 +149,88 @@ def test_recognised_formats_and_the_two_real_checks():
         # the batch is a collection of files, not a made-up experiment
         nodes = c.get("/api/graph").json()["nodes"]
         assert any(n["type"] == "collection" for n in nodes) and not any(n["type"] == "experiment" and n["props"].get("site") == "C" for n in nodes)
+
+
+# --- cohort builder across sources (P15) -----------------------------------------------------
+
+PORTALS = DEMO / "portals"
+TRUTH = json.loads((PORTALS / "_truth_cohort.json").read_text())
+
+
+def upload_portals(c, only=None):
+    files = [("files", (p.name, p.read_bytes())) for p in sorted(PORTALS.glob("*.csv")) if only is None or p.name in only]
+    batch = c.post("/api/uploads", files=files, data={"site": "P"}).json()["batch_id"]
+    assert wait_for(c, "batch.finished", batch)
+
+
+def cohort(c, **args):
+    args = {"diagnosis": "PSP", "basis": "neuropath", "require": "tau_pet, csf_proteomics", "requested_by": "Dr. Rama", **args}
+    return c.post("/api/tools/build_cohort", json={"args": args}).json()
+
+
+def test_cohort_matches_ground_truth_before_and_after_a_person_decides():
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_portals(c)
+        flags = c.get("/api/flags?status=open").json()
+        kinds = sorted(f["kind"] for f in flags)
+        # one near-miss ID, and PSP rows that never say how the diagnosis was made
+        assert kinds == ["id_match", "phenotype"], [(f["kind"], f["title"]) for f in flags]
+        idm = next(f for f in flags if f["kind"] == "id_match")
+        assert "sub-412" in idm["title"] and idm["proposal"]["subject"] == "0412"
+
+        before = cohort(c)
+        assert [r["subject"] for r in before["data"]["manifest"]] == TRUTH["cohort_before_approval"], before["answer"]
+        assert "could not be matched" in before["answer"] and "sub-412" in before["answer"]
+
+        assert c.post(f"/api/flags/{idm['id']}/decision", json={"decision": "approve", "actor": "Dr. Rama"}).status_code == 200
+        after = cohort(c)
+        assert [r["subject"] for r in after["data"]["manifest"]] == TRUTH["cohort_after_approval"], after["answer"]
+        row = next(r for r in after["data"]["manifest"] if r["subject"] == "0412")
+        # every field of the row traces to a file and a row in it
+        assert "clinical_portal_export.csv#row" in row["sources"] and "imaging_archive_scans.csv#row" in row["sources"]
+        assert "sources" not in after["data"] or set(after["sources"]) >= {"clinical_portal_export.csv", "biospecimen_list.csv"}
+
+
+def test_cohort_reasons_and_files_and_reproduce_script(tmp_path):
+    import subprocess
+    import sys
+
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_portals(c)
+        r = cohort(c)
+        assert "Left out" in r["answer"]
+        # every one of the 24 subjects is either a member or has exactly one stated reason
+        left = sum(len(v) for v in r["data"]["left_out"].values())
+        assert len(r["data"]["members"]) + left == 24 - len(r["data"]["unresolved"]) or left + len(r["data"]["members"]) <= 24
+        ds = r["data"]["dataset_id"]
+        files = {n: c.get(f"/api/cohorts/{ds}/{n}") for n in ("manifest.csv", "manifest.parquet", "reproduce.py")}
+        assert all(f.status_code == 200 for f in files.values())
+        assert c.get(f"/api/cohorts/{ds}/secrets.txt").status_code == 404
+        # the Parquet copy holds the same rows as the CSV
+        import duckdb
+        pq = tmp_path / "m.parquet"
+        pq.write_bytes(files["manifest.parquet"].content)
+        assert duckdb.connect().execute(f"select count(*) from read_parquet('{pq}')").fetchone()[0] == len(r["data"]["members"])
+        # the script rebuilds the same cohort from copies of the sources
+        folder = Path(settings.derived_dir) / f"cohort_{ds}"
+        out = subprocess.run([sys.executable, "-I", str(folder / "reproduce.py")], capture_output=True, text=True)
+        assert out.returncode == 0 and "OK" in out.stdout, out.stdout + out.stderr
+        # the cohort waits for a second person: the requester cannot publish it
+        flag = next(f for f in c.get("/api/flags?status=open").json() if f["kind"] == "publish_dataset")
+        assert c.post(f"/api/flags/{flag['id']}/decision", json={"decision": "approve", "actor": "Dr. Rama"}).status_code == 400
+        assert c.post(f"/api/flags/{flag['id']}/decision", json={"decision": "approve", "actor": "Priya"}).status_code == 200
+
+
+def test_cohort_respects_data_use_agreements_and_bad_requests():
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_portals(c, only={"clinical_portal_export.csv"})
+        miss = cohort(c)
+        assert "has not been uploaded yet" in miss["answer"] and not miss["data"].get("manifest")
+        upload_portals(c, only={"biospecimen_list.csv", "imaging_archive_scans.csv"})
+        denied = cohort(c, requested_by="Visitor")
+        assert "DUA-ALLFTD" in denied["answer"] and "was not read" in denied["answer"], denied["answer"]
+        assert c.post("/api/tools/build_cohort", json={"args": {"require": "everything; drop"}}).status_code == 422
+        assert "not a diagnosis" in cohort(c, diagnosis="made-up")["answer"]

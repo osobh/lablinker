@@ -1,0 +1,25 @@
+SubjectID,Visit,Age,Sex,Dx_Label,Dx_Basis,ptau217_plasma_pgml,NfL_plasma_pgml,PSPRS,PMI_h
+ALLFTD-0401,baseline,65,M,PSP-RS,autopsy confirmed,0.29,34.8,9,5
+ALLFTD-0402,baseline,80,F,PSP-RS,clinical,1.19,43.1,10,
+ALLFTD-0403,baseline,81,M,PSP,Neuropath confirmed,1.04,29.0,18,22
+ALLFTD-0404,baseline,67,F,bvFTD,clinical,1.22,21.6,,
+ALLFTD-0405,baseline,56,M,control,,0.71,27.0,,
+ALLFTD-0406,baseline,75,F,CBS,clinical,0.79,31.1,,
+ALLFTD-0407,baseline,68,F,bvFTD,clinical,0.53,36.5,,
+ALLFTD-0408,baseline,76,F,PSP-RS,,1.01,28.2,9,
+ALLFTD-0409,baseline,77,M,bvFTD,clinical,1.25,22.6,,
+ALLFTD-0410,baseline,67,M,bvFTD,clinical,1.31,9.8,,
+ALLFTD-0411,baseline,78,F,healthy control,,1.13,23.5,,
+ALLFTD-0412,baseline,62,F,probable PSP,autopsy confirmed,1.15,55.4,17,21
+ALLFTD-0413,baseline,77,M,PSP (Richardson),clinical,0.26,34.4,14,
+ALLFTD-0414,baseline,68,M,PSP-RS,autopsy confirmed,0.63,27.3,41,23
+ALLFTD-0415,baseline,64,F,PSP (Richardson),,0.88,39.1,39,
+ALLFTD-0416,baseline,55,M,PSP (Richardson),autopsy confirmed,1.4,53.5,20,13
+ALLFTD-0417,baseline,69,F,PSP,clinical,0.37,35.3,18,
+ALLFTD-0418,baseline,64,F,PSP (Richardson),autopsy confirmed,0.8,40.1,25,15
+ALLFTD-0419,baseline,65,F,PSP-RS,clinical,0.72,19.7,24,
+ALLFTD-0420,baseline,74,M,PSP-RS,Neuropath confirmed,1.37,37.4,10,23
+ALLFTD-0421,baseline,59,M,corticobasal syndrome,clinical,0.29,22.7,,
+ALLFTD-0422,baseline,65,F,CBS,clinical,0.41,15.4,,
+ALLFTD-0423,baseline,79,F,CBS,clinical,0.91,39.1,,
+ALLFTD-0424,baseline,63,F,control,,0.27,57.9,,

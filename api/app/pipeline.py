@@ -27,6 +27,7 @@ from . import auth, db, events
 from .config import settings
 from .extract import (classify, count_cells, decode_text, parse_note, plate_map_text, plot_table_name,
                       read_plate_map, read_table, well_of)
+from . import cohort
 from .formats import describe, dicom_identifiers, recognise
 from .ontology import SensitiveHit, ontology
 
@@ -275,6 +276,10 @@ def extraction(file_ids: list[str]) -> None:
             rows = read_table(raw)
             extracted = {"rows": rows, "columns": list(rows[0].keys()) if rows else []}
             msg = f"{f['filename']}: {len(rows)} rows"
+            portal = cohort.read_portal(f["filename"], rows) if cohort.configured() else None
+            if portal:  # a source the cohort builder knows: IDs reduced to one subject number, wording normalised
+                extracted["portal"] = portal
+                msg += f", read as the {portal['label'].lower()} ({len(portal['unmatched'])} IDs to check)"
         elif f["kind"] == "registered":
             raw = path.read_bytes()
             fmt = recognise(f["filename"], raw)
@@ -340,6 +345,11 @@ def _link_collection(batch_id: str, site: str, files: list[dict]) -> str:
     _link(cid, f"site:{site}", "collected_at", created_by=AGENTS[agent])
     for f in files:
         _link(cid, f"file:{f['id']}", "contains_file", created_by=AGENTS[agent])
+        for rec in ((f["extracted"] or {}).get("portal") or {}).get("records", []):
+            if rec["subject"]:  # one node per person, however many sources name them
+                sid = f"subject:{rec['subject']}"
+                db.upsert_node(sid, "subject", f"Subject {rec['subject']}", {"subject": rec["subject"]})
+                _link(sid, f"file:{f['id']}", "appears_in", created_by=AGENTS[agent])
     events.publish("graph.update", f"Collection {code} is in the knowledge graph", agent=agent, collection=code)
     events.audit(AGENTS[agent], "linked collection", code, files=len(files))
     return code
@@ -625,6 +635,37 @@ def _file_flags(agent: str, files: list[dict]) -> int:
                        proposal={"action": "redact_sensitive", "file_id": f["id"],
                                  "summary": "Keep the original locked and use the redacted copy"})
             _pace(0.5)
+        portal = ex.get("portal")
+        if portal:
+            known = {n["props"].get("subject") for n in db.query("SELECT props FROM nodes WHERE type = 'subject'")}
+            known |= {r["subject"] for r in portal["records"] if r["subject"]}
+            for rec in portal["records"]:
+                if rec["subject"]:
+                    continue
+                found += 1
+                cand = cohort.guess_id(rec["raw_id"], known)
+                raise_flag(kind="id_match", rule="ids_match_a_subject", severity="warning", agent=agent,
+                           title=f"ID '{rec['raw_id']}' in {f['filename']} does not fit its system's style",
+                           detail=(f"The {portal['label'].lower()} writes IDs differently from this row (row {rec['row']}). "
+                                   + (f"Its digits point to subject {cand}, which exists. " if cand else "No single existing subject matches it. ")
+                                   + "Until a person decides, this row is not counted in any cohort."),
+                           target=f"file:{f['id']}",
+                           proposal=({"action": "match_subject", "filename": f["filename"], "file_id": f["id"],
+                                      "raw_id": rec["raw_id"], "subject": cand,
+                                      "summary": f"Treat '{rec['raw_id']}' as subject {cand}"} if cand else
+                                     {"action": "none", "summary": "Ask the source to correct this ID"}))
+                _pace(0.3)
+            undeclared = [r["subject"] or r["raw_id"] for r in portal["records"]
+                          if r["fields"].get("diagnosis") not in (None, "none") and r["fields"].get("basis") is None]
+            if undeclared:
+                found += 1
+                raise_flag(kind="phenotype", rule="diagnosis_basis_declared", severity="info", agent=agent,
+                           title=f"{len(undeclared)} diagnoses in {f['filename']} do not say how they were made",
+                           detail=("These rows give a diagnosis but not whether it was clinical or confirmed at autopsy: "
+                                   + ", ".join(undeclared[:8]) + (", ..." if len(undeclared) > 8 else "")
+                                   + ". They are left out of any cohort that asks for a specific basis."),
+                           target=f"file:{f['id']}",
+                           proposal={"action": "none", "summary": "Ask the source how these diagnoses were made"})
         if ex.get("family") == "bids_sidecar" and ex.get("missing"):
             found += 1
             raise_flag(kind="format_check", rule="bids_sidecar_complete", severity="warning", agent=agent,

@@ -57,6 +57,9 @@ def decide(flag_id: str, decision: str, actor: str, comment: str = "") -> dict:
         _set_prop(flag["target"], {"dose_status": "ok"})
     elif kind == "missing_images" and approved:
         _set_prop(flag["target"], {"images_pending": True})
+    elif kind == "id_match" and approved and p.get("subject"):
+        db.upsert_node(f"subject:{p['subject']}", "subject", f"Subject {p['subject']}", {"subject": p["subject"]})
+        db.add_edge(f"subject:{p['subject']}", f"file:{p['file_id']}", "appears_in", created_by=actor)
     elif kind == "control_quality":
         _set_prop(flag["target"], {"plate_quality": "unreliable" if approved else "accepted"})
     elif kind == "discrepancy":

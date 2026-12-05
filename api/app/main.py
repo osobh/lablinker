@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import mimetypes
+import re
 import time
 from pathlib import Path
 
@@ -161,6 +162,18 @@ def file_content(file_id: str):
         raise HTTPException(403, "This file is locked until a person has reviewed it")
     media = mimetypes.guess_type(f["filename"])[0] or "application/octet-stream"
     return FileResponse(f["path"], media_type=media)
+
+
+@app.get("/api/cohorts/{dataset_id}/{name}")
+def cohort_file(dataset_id: str, name: str):
+    """The manifest, its Parquet copy and the script that rebuilds it. Only those three names are served."""
+    if name not in ("manifest.csv", "manifest.parquet", "reproduce.py") or not re.fullmatch(r"ds_[0-9a-f]{6,}", dataset_id):
+        raise HTTPException(404)
+    ds = db.one("SELECT kind FROM datasets WHERE id = ?", [dataset_id])
+    path = settings.derived_dir / f"cohort_{dataset_id}" / name
+    if not ds or ds["kind"] != "cohort" or not path.exists():
+        raise HTTPException(404)
+    return FileResponse(path, filename=name)
 
 
 @app.get("/api/files/{file_id}/cells")

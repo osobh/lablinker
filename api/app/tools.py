@@ -192,6 +192,12 @@ def find_protocol(query: str = "", field: str = "") -> dict:
     return {"answer": "\n".join(lines), "data": data, "sources": sorted(set(sources))}
 
 
+def build_cohort(diagnosis: str = "PSP", basis: str = "any", require: str = "", requested_by: str = "scientist") -> dict:
+    from . import cohort
+
+    return cohort.build_cohort(diagnosis=diagnosis, basis=basis, require=require, requested_by=requested_by)
+
+
 def check_data() -> dict:
     flags = db.query("SELECT * FROM flags ORDER BY created_at")
     open_flags = [f for f in flags if f["status"] == "open"]
@@ -277,6 +283,11 @@ TOOLS: dict[str, dict] = {
                       "description": "Protocol details (seeding agent, heparin, shaking, differentiation day) from the notes, with the line each came from.",
                       "params": {"query": "Experiment code, a site ('Site B'), or empty for all experiments",
                                  "field": "Optional detail to look for, for example 'heparin'"}},
+    "build_cohort": {"fn": build_cohort,
+                     "description": "Build a cohort across the lab's sources (clinical export, biospecimen list, imaging archive): members with the file and row behind every field, who was left out and why, plus a manifest and a script that rebuilds it. Needs a second person's approval before it is shared.",
+                     "params": {"diagnosis": "For example PSP", "basis": "any, neuropath (confirmed at autopsy) or clinical",
+                                "require": "Comma-separated: tau_pet, mri, csf_proteomics, ipsc_line",
+                                "requested_by": "The person asking"}},
     "check_data": {"fn": check_data, "description": "List problems found by the quality checks and their status.", "params": {}},
     "draft_report": {"fn": draft_report, "description": "Draft the weekly lab update. It needs approval before sharing.", "params": {}},
     "graph_neighbors": {"fn": graph_neighbors, "description": "Show everything linked to a node in the knowledge graph.",
