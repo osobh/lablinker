@@ -8,12 +8,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# A profile picks the ontology and the demo data together. `baseline` is the original two-site cell
+# experiment; `tau` is a tau seeding assay in iPSC-derived neurons. Same code, different YAML and data.
+PROFILE = os.getenv("LAB_PROFILE", "baseline")
+_PROFILES = {"baseline": ("lab_ontology.yaml", "demo_data"), "tau": ("tau_ontology.yaml", "demo_data_tau")}
+if PROFILE not in _PROFILES:
+    raise SystemExit(f"LAB_PROFILE must be one of {sorted(_PROFILES)}, not {PROFILE!r}")
+
 
 @dataclass(frozen=True)
 class Settings:
     data_dir: Path = Path(os.getenv("LAB_DATA_DIR", ROOT / "var"))
-    demo_data_dir: Path = Path(os.getenv("LAB_DEMO_DATA_DIR", ROOT / "demo_data"))
-    ontology_path: Path = Path(os.getenv("LAB_ONTOLOGY", ROOT / "ontology" / "lab_ontology.yaml"))
+    profile: str = PROFILE
+    demo_data_dir: Path = Path(os.getenv("LAB_DEMO_DATA_DIR", ROOT / _PROFILES[PROFILE][1]))
+    ontology_path: Path = Path(os.getenv("LAB_ONTOLOGY", ROOT / "ontology" / _PROFILES[PROFILE][0]))
     # Seconds between pipeline steps, so the audience can watch agents work. 0 in tests.
     demo_pace: float = float(os.getenv("LAB_DEMO_PACE", "0.6"))
     # OpenClaw gateway (optional). Token is an operator credential: server-side only.

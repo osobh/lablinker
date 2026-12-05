@@ -1,0 +1,199 @@
+# Lab Linker ontology, tau seeding assay profile (LAB_PROFILE=tau)
+# Same structure as lab_ontology.yaml: a shared vocabulary plus the rules every agent and write must pass.
+# Everything named here is fictional or a public name; no real compound, donor or result is meant.
+
+version: 1
+
+vocabulary:
+  cell_lines:
+    P301L-iNeuron:
+      aliases: ["P301L", "MAPT P301L", "MAPT-P301L", "P301L iNeurons", "P301L iPSC neurons", "p301l ineuron"]
+      description: iPSC-derived cortical neurons carrying the MAPT P301L variant
+    Isogenic-WT-iNeuron:
+      aliases: ["isogenic control", "WT isogenic", "isogenic WT neurons"]
+      description: Gene-corrected isogenic control neurons
+  treatments:
+    TX-17:
+      aliases: ["TX17", "tx-17", "tx17", "Compound TX-17"]
+      description: Investigational tau aggregation inhibitor (fictional)
+  conditions:
+    control:
+      aliases: ["vehicle control", "vehicle ctrl", "vehicle", "ctrl", "control", "seeded control", "seeded vehicle"]
+    treated:
+      aliases: ["TX-17 treated", "treated", "tx", "treatment"]
+    unseeded:
+      aliases: ["unseeded control", "unseeded", "no seed", "buffer only", "negative control", "neg ctrl"]
+  assays:
+    tau_seeding:
+      aliases: ["tau seeding", "seeding assay", "FRET biosensor seeding"]
+      description: Cells with a tau FRET biosensor are given seeds; seeded (FRET-positive) cells are counted per field
+  sample_types:
+    cell_image:
+      description: Fluorescence image of a well (seeded cells show as bright cells)
+    lab_note:
+      description: Free-text notebook entry
+    plot:
+      description: Chart exported from analysis software
+    table:
+      description: Counts per well exported from the plate reader or analysis software
+    plate_map:
+      description: Spreadsheet saying what was in every well of the plate
+
+units:
+  dose:
+    canonical: "µM"
+    conversions:           # factor to multiply by to reach the canonical unit
+      "pM": 0.000001
+      "nM": 0.001
+      "uM": 1
+      "µM": 1
+      "mM": 1000
+  incubation:
+    canonical: "h"
+    conversions:
+      "h": 1
+      "hr": 1
+      "hrs": 1
+      "hours": 1
+      "min": 0.016667
+      "d": 24
+      "days": 24
+
+entities:
+  Experiment:
+    required: [site, date, cell_line, treatment, dose, conditions]
+  Image:
+    required: [site, condition, replicate]
+  PlateWell:
+    required: [well, role]
+  Measurement:
+    required: [metric, value, unit, method, source_file]
+
+# Graph node type -> ontology class (what each node in the knowledge graph is).
+node_types:
+  experiment: Experiment
+  site: Site
+  cell_line: CellLine
+  treatment: Treatment
+  condition: Condition
+  cell_image: Image
+  note: Note
+  plot: Plot
+  table: Table
+  plate_map: PlateMap
+  dataset: Dataset
+
+# Relationships. `from`/`to` are domain/range: an edge whose ends are the wrong class is rejected.
+# Flags (OWL-style): functional = at most one target per source; symmetric = A-B implies B-A;
+# transitive = follow chains (lineage); inverse = the name when read from the other end.
+relationships:
+  - name: ran_at
+    from: Experiment
+    to: Site
+    functional: true
+  - name: has_file
+    from: Experiment
+    to: [Image, Note, Plot, Table, PlateMap]
+  - name: uses_cell_line
+    from: Experiment
+    to: CellLine
+    functional: true
+  - name: uses_treatment
+    from: Experiment
+    to: Treatment
+    functional: true
+  - name: has_condition
+    from: Experiment
+    to: Condition
+  - name: has_image
+    from: Condition
+    to: Image
+    inverse: image_of
+  - name: plot_of
+    from: Plot
+    to: Table
+  - name: same_protocol_as
+    from: Experiment
+    to: Experiment
+    symmetric: true
+    requires_approval: true
+  - name: derived_from
+    from: Dataset
+    to: [Image, Dataset]
+    transitive: true
+
+rules:
+  every_condition_has_images:
+    description: Every condition named in an experiment's notes needs at least one picture.
+    severity: warning
+  reported_matches_measured:
+    description: A number in a table should be close to the count measured from its picture.
+    tolerance_pct: 20
+    severity: warning
+  control_wells_pass_zprime:
+    description: The seeded and unseeded control wells must be far enough apart (Z-prime at least 0.5) for the plate's results to be trusted.
+    severity: warning
+  every_plate_well_has_images:
+    description: Every well the plate map says was imaged has a picture. Missing ones are asked for, never assumed.
+    severity: warning
+  units_are_canonical:
+    description: Doses are compared in one standard unit. A different unit is converted, and a person is asked to approve it.
+    severity: info
+  required_fields_present:
+    description: Every experiment record has the basics filled in (site, date, cell line, treatment, dose, conditions). Missing ones are asked for, never guessed.
+    severity: warning
+  relationships_are_valid:
+    description: A connection is made only between the right kinds of things (a chart belongs to a table, not to a cell line), and rules like one cell line per experiment are enforced. Anything else goes to a person.
+    severity: blocking
+  names_are_canonical:
+    description: Each cell line and treatment has one official name. Other spellings are flagged for a person to approve.
+    severity: info
+
+sensitivity:
+  # Text is normalised first (Unicode compatibility forms, invisible characters, odd hyphens), so
+  # fullwidth letters, zero-width spaces and non-breaking hyphens do not hide an identifier.
+  # Once a labelled identifier is found, every occurrence of the same value is redacted, labelled or not.
+  patterns:
+    - name: donor_id
+      regex: '(?i)\bdonor(?:[\s_-]*(?:i\.?d\.?|identifier|number|no\.?))?[\s_:=#-]*([A-Z]{2}[\s-]*\d{4,6})\b'
+      action: quarantine
+    - name: date_of_birth
+      regex: '(?i)\b(?:d\.?o\.?b\.?|date\s+of\s+birth|born(?:\s+on)?)\s*[:=]?\s*\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}'
+      action: quarantine
+    - name: medical_record_number
+      regex: '(?i)\bMRN\s*[:=#]?\s*\d{5,}'
+      action: quarantine
+    - name: email
+      regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+      action: redact
+
+approvals:
+  # Actions an agent may propose but never perform without a person saying yes.
+  - link_experiments
+  - apply_correction
+  - redact_sensitive
+  - publish_derived_dataset
+  - share_report
+
+# Protocol details that are usually buried in free-text notebooks. Each field has patterns whose first
+# capture group is the value; the note reader keeps the value, the line it came from and the file.
+protocol_fields:
+  seeding_agent:
+    label: Seeding agent
+    patterns: ['(?im)^\s*seeding(?:\s+agent)?\s*:\s*(.+)$', '(?i)seeded with ([^.,;\n]+)']
+  heparin:
+    label: Heparin
+    patterns: ['(?im)^\s*heparin\s*:\s*(.+)$', '(?i)heparin[^0-9\n]{0,15}(\d+(?:\.\d+)?\s*(?:µM|uM|nM|mM))']
+  shaking:
+    label: Shaking
+    patterns: ['(?im)^\s*shaking\s*:\s*(.+)$', '(?i)shak(?:en|ing)[^0-9\n]{0,15}(\d+(?:\.\d+)?\s*(?:hours|hrs|hr|h))']
+  differentiation_day:
+    label: Differentiation day
+    patterns: ['(?im)^\s*differentiation day\s*:\s*(\d+)', '(?i)\bDIV\s*(\d+)\b', '(?i)day\s*(\d+)\s+neurons?']
+
+# Assay quality: Z-prime from the control wells. Positive wells are the seeded vehicle control, negative
+# wells are the unseeded control. Below the threshold the plate cannot separate signal from background.
+assay_quality:
+  zprime_min: 0.5
+  positive_condition: control
+  negative_condition: unseeded

@@ -161,6 +161,37 @@ def compare_experiments(a: str = "", b: str = "", dataset_id: str | None = None)
             "sources": sorted(set(sources))}
 
 
+def find_protocol(query: str = "", field: str = "") -> dict:
+    """Protocol details (seeding agent, heparin, shaking...) as written in the notes, with the line each came from.
+
+    With no query it lists every experiment, so two sites' protocols can be read side by side.
+    """
+    exps = _experiments()
+    if query.strip():
+        e = _pick(query)
+        if e is None:
+            return _no_match(query)
+        exps = [e]
+    shown = [e for e in exps if (e.get("protocol") or {}).get("fields")]
+    if not shown:
+        return {"answer": "No protocol details have been read from any notes yet.", "data": {}, "sources": []}
+    want = _alnum(field)
+    lines, data, sources = [], {}, []
+    for e in shown:
+        proto = e["protocol"]
+        fields = {k: v for k, v in proto["fields"].items()
+                  if not want or want in _alnum(k) or want in _alnum(v.get("label", ""))}
+        if not fields:
+            lines.append(f"**{e['code']}** (Site {e['site']}): the notes do not give '{field}'.")
+            continue
+        lines.append(f"**{e['code']}** (Site {e['site']}), from {proto['source_file']}:")
+        for k, v in fields.items():
+            lines.append(f"- {v['label']}: {v['value']} (line {v['line']}: \"{v['text'][:140]}\")")
+        data[e["code"]] = {k: v["value"] for k, v in fields.items()}
+        sources.append(proto["source_file"])
+    return {"answer": "\n".join(lines), "data": data, "sources": sorted(set(sources))}
+
+
 def check_data() -> dict:
     flags = db.query("SELECT * FROM flags ORDER BY created_at")
     open_flags = [f for f in flags if f["status"] == "open"]
@@ -242,6 +273,10 @@ TOOLS: dict[str, dict] = {
     "compare_experiments": {"fn": compare_experiments, "description": "Compare two experiments condition by condition, with sources.",
                             "params": {"a": "First experiment (default: latest)", "b": "Second experiment (default: other site)",
                                        "dataset_id": "Optional derived dataset to compare instead"}},
+    "find_protocol": {"fn": find_protocol,
+                      "description": "Protocol details (seeding agent, heparin, shaking, differentiation day) from the notes, with the line each came from.",
+                      "params": {"query": "Experiment code, a site ('Site B'), or empty for all experiments",
+                                 "field": "Optional detail to look for, for example 'heparin'"}},
     "check_data": {"fn": check_data, "description": "List problems found by the quality checks and their status.", "params": {}},
     "draft_report": {"fn": draft_report, "description": "Draft the weekly lab update. It needs approval before sharing.", "params": {}},
     "graph_neighbors": {"fn": graph_neighbors, "description": "Show everything linked to a node in the knowledge graph.",

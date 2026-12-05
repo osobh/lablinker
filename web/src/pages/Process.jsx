@@ -6,7 +6,7 @@ import OntologyView from '../components/OntologyView'
 import ReviewQueue from '../components/ReviewQueue'
 import { useLiveData } from '../lib/live'
 
-const PIPELINE_KINDS = ['link_proposal', 'alias', 'unit', 'missing_images', 'discrepancy', 'sensitive']
+const PIPELINE_KINDS = ['link_proposal', 'alias', 'unit', 'missing_images', 'discrepancy', 'sensitive', 'control_quality']
 
 const TABS = [
   { id: 'graph', label: 'How it connects' },

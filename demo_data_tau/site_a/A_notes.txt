@@ -1,0 +1,25 @@
+Lab notebook export - Site A
+Experiment: EXP-A-1120
+Date: 2026-11-20
+Scientist: P. Raman
+Cell line: P301L-iNeuron
+Treatment: TX-17
+Dose: 0.5 uM
+Incubation: 48 h
+Conditions: vehicle control; unseeded control; TX-17 treated
+Assay: tau seeding (FRET biosensor), seeded cells counted per field
+Replicates: 2 per condition
+
+Protocol:
+Seeding agent: recombinant 4R tau fibrils, 100 nM
+Heparin: 10 uM
+Shaking: 24 h
+Differentiation day: 28
+
+Observations:
+Seeded cells are clearly fewer in the treated wells. Unseeded wells show only a faint background.
+Imaging on the widefield scope, 10x, GFP channel.
+
+Plate map: A_platemap.xlsx
+Images: A_B02.png, A_B03.png, A_C02.png, A_C03.png, A_D02.png, A_D03.png
+Data: A_counts.csv (plot: A_counts.png)

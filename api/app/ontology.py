@@ -65,6 +65,8 @@ class Ontology:
         self.node_types: dict = self.raw.get("node_types", {})
         self.relationships: dict[str, dict] = {r["name"]: r for r in self.raw.get("relationships", [])}
         self.entities: dict = self.raw.get("entities", {})
+        self.protocol_fields: dict = self.raw.get("protocol_fields", {})  # optional, per profile
+        self.assay_quality: dict = self.raw.get("assay_quality", {})
         self.sensitivity = [
             {**p, "compiled": re.compile(p["regex"])} for p in self.raw.get("sensitivity", {}).get("patterns", [])
         ]

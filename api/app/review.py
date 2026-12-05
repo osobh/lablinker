@@ -57,6 +57,8 @@ def decide(flag_id: str, decision: str, actor: str, comment: str = "") -> dict:
         _set_prop(flag["target"], {"dose_status": "ok"})
     elif kind == "missing_images" and approved:
         _set_prop(flag["target"], {"images_pending": True})
+    elif kind == "control_quality":
+        _set_prop(flag["target"], {"plate_quality": "unreliable" if approved else "accepted"})
     elif kind == "discrepancy":
         db.execute("UPDATE measurements SET status = ? WHERE id = ?",
                    ["disputed" if approved else "ok", p.get("measurement")])

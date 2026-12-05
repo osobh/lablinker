@@ -1,0 +1,9 @@
+Site B run notes, 3 Dec 2026
+
+Ran TX-17 on P301L neurons today, 500 nM, 48hr incubation, same protocol as Site A's November run.
+Seeded with recombinant 4R tau fibrils, heparin 10 µM, shaken for 24 hrs, using day 28 neurons.
+Vehicle ctrl and unseeded control wells on the same plate; treated wells in triplicate (plate map: B_platemap.xlsx).
+Line provenance: Donor ID DN-48213 per the cell bank sheet.
+
+Seeding looked weaker than last time. Counts exported to B_counts.csv (plot B_counts.png).
+Scientist: J. Okafor

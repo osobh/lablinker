@@ -1,0 +1,10 @@
+well,condition,replicate,cells_per_field
+B_B02,ctrl,1,98
+B_B03,ctrl,2,108
+B_B04,ctrl,3,89
+B_C02,unseeded,1,52
+B_C03,unseeded,2,61
+B_C04,unseeded,3,44
+B_D02,tx,1,66
+B_D03,tx,2,71
+B_D04,tx,3,96

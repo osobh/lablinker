@@ -21,9 +21,12 @@ import threading
 import time
 from pathlib import Path
 
+import numpy as np
+
 from . import auth, db, events
 from .config import settings
-from .extract import classify, count_cells, decode_text, parse_note, plot_table_name, read_table
+from .extract import (classify, count_cells, decode_text, parse_note, plate_map_text, plot_table_name,
+                      read_plate_map, read_table, well_of)
 from .ontology import ontology
 
 AGENTS = {
@@ -204,9 +207,10 @@ def intake(batch_id: str, site: str, files: list[tuple[str, bytes]], actor: str)
         # Scan the name and the content of every file we can read as text; a file we cannot read
         # (unknown binary) cannot be checked, so it is locked until a person looks at it.
         name_hits = ontology.scan(Path(filename).name)
-        text = decode_text(data) if kind in ("note", "table", "unknown") else None
+        text = decode_text(data) if kind in ("note", "table", "unknown") else (
+            plate_map_text(data) if kind == "plate_map" else None)
         hits = name_hits + (ontology.scan(text) if text else [])
-        unreadable = kind == "unknown" and text is None
+        unreadable = (kind == "unknown" or kind == "plate_map") and text is None
         if name_hits:
             filename = ontology.redact(Path(filename).name)  # the identifier never reaches the graph or the UI
         path = site_dir / f"{fid}_{Path(filename).name}"
@@ -242,7 +246,7 @@ def _file(fid: str) -> dict:
 def extraction(file_ids: list[str]) -> None:
     agent = "extraction"
     files = [_file(f) for f in file_ids]
-    _say(agent, "Choosing a tool for each file: cell counter, note reader, table reader, plot matcher")
+    _say(agent, "Choosing a tool for each file: cell counter, note reader, table reader, plate-map reader, plot matcher")
     _pace()
     tables = [f["filename"] for f in files if f["kind"] == "table"]
     for f in files:
@@ -256,7 +260,7 @@ def extraction(file_ids: list[str]) -> None:
         elif f["kind"] == "note":
             text = decode_text(path.read_bytes()) or ""
             safe_text = ontology.redact(text) if f["sensitivity"] != "internal" else text
-            extracted = parse_note(safe_text, ontology.vocabulary)
+            extracted = parse_note(safe_text, ontology.vocabulary, ontology.protocol_fields)
             extracted["text"] = safe_text
             got = [k for k in ("cell_line", "treatment", "dose", "incubation", "date", "conditions") if k in extracted]
             msg = f"{f['filename']}: read {len(got)} fields ({', '.join(got)})"
@@ -267,6 +271,12 @@ def extraction(file_ids: list[str]) -> None:
             rows = read_table(raw)
             extracted = {"rows": rows, "columns": list(rows[0].keys()) if rows else []}
             msg = f"{f['filename']}: {len(rows)} rows"
+        elif f["kind"] == "plate_map":
+            plate = read_plate_map(path.read_bytes(), ontology.vocabulary)
+            if f["sensitivity"] != "internal":
+                plate = ontology.redact_obj(plate)
+            extracted = plate
+            msg = f"{f['filename']}: {len(plate['wells'])} wells read"
         elif f["kind"] == "plot":
             match = plot_table_name(f["filename"], tables)
             extracted = {"table": match}
@@ -283,12 +293,17 @@ def extraction(file_ids: list[str]) -> None:
 
 # --- linking ----------------------------------------------------------------
 
-def _condition_for_image(filename: str, table_rows: list[dict]) -> tuple[str | None, int | None, str | None]:
+def _condition_for_image(filename: str, table_rows: list[dict],
+                         plate: dict[str, dict] | None = None) -> tuple[str | None, int | None, str | None]:
     stem = Path(filename).stem
     for r in table_rows:
         if str(r.get("well")) == stem:
             res = ontology.resolve("conditions", str(r.get("condition", "")))
             return res.canonical, int(r.get("replicate") or 0) or None, str(r.get("condition"))
+    pw = (plate or {}).get(well_of(stem) or "")
+    if pw and pw.get("condition"):  # the plate map says what was in this well
+        rep = re.search(r"(\d+)$", stem)
+        return pw["condition"], int(rep.group(1)) if rep else None, pw["text"]
     low = stem.lower()
     cond = "control" if re.search(r"ctrl|control|veh", low) else "treated" if re.search(r"tx|treat", low) else None
     rep = re.search(r"(\d+)$", stem)
@@ -333,6 +348,12 @@ def linking(batch_id: str, site: str, file_ids: list[str]) -> str:
         "mentions_pending_images": facts.get("mentions_pending_images", False),
         "batch_id": batch_id,
     }
+    if facts.get("protocol"):  # protocol details with the note line each came from ("protocol memory")
+        props["protocol"] = {"source_file": note["filename"], "fields": facts["protocol"]}
+    plate_file = next((f for f in files if f["kind"] == "plate_map"), None)
+    plate = {w["well"]: w for w in ((plate_file or {}).get("extracted") or {}).get("wells", [])}
+    if plate_file:
+        props["plate_map"] = {"file": plate_file["filename"], "wells": len(plate)}
     db.upsert_node(exp_id, "experiment", code, props)
     db.upsert_node(f"site:{site}", "site", f"Site {site}", {"site": site})
     _link(exp_id, f"site:{site}", "ran_at", created_by=AGENTS[agent])
@@ -355,7 +376,7 @@ def linking(batch_id: str, site: str, file_ids: list[str]) -> str:
     for f in files:
         fnode = f"file:{f['id']}"
         if f["kind"] == "cell_image":
-            cond, rep, raw_cond = _condition_for_image(f["filename"], rows)
+            cond, rep, raw_cond = _condition_for_image(f["filename"], rows, plate)
             ex = f["extracted"] or {}
             if cond:
                 cid = f"cond:{code}:{cond}"
@@ -489,6 +510,46 @@ def quality(code: str, file_ids: list[str]) -> None:
                                  "from": rep["value"], "to": img["value"],
                                  "summary": "Use the image count; mark the table value as disputed"})
             _pace(0.5)
+
+    # Rule: every well the plate map names has a picture.
+    plate_file = next((f for f in files if f["kind"] == "plate_map"), None)
+    if plate_file:
+        imaged = {well_of(Path(f["filename"]).stem) for f in files if f["kind"] == "cell_image"}
+        absent = [w["well"] for w in (plate_file["extracted"] or {}).get("wells", [])
+                  if w.get("condition") and not w.get("blank") and w["well"] not in imaged]
+        if absent:
+            found += 1
+            raise_flag(kind="missing_images", rule="every_plate_well_has_images", severity="warning", agent=agent,
+                       title=f"{len(absent)} mapped well{'s' if len(absent) != 1 else ''} have no pictures: "
+                             + ", ".join(absent[:6]) + ("..." if len(absent) > 6 else ""),
+                       detail=f"The plate map ({plate_file['filename']}) puts samples in {', '.join(absent)}, but no "
+                              "pictures of those wells were uploaded. Nothing was assumed about what they would show.",
+                       target=exp_id, proposal={"action": "apply_correction", "field": "pending_images",
+                                                "summary": f"Mark those wells as pending and ask Site {exp['site']} for the pictures"})
+            _pace(0.5)
+
+    # Rule: the control wells must separate signal from background (Z-prime).
+    aq = ontology.assay_quality
+    if aq:
+        pos_c, neg_c = aq.get("positive_condition"), aq.get("negative_condition")
+        counts = {c: [m["value"] for m in db.query(
+            "SELECT value FROM measurements WHERE experiment = ? AND method = 'image_count' AND condition = ?", [code, c])
+            if m["value"] is not None] for c in (pos_c, neg_c)}
+        if len(counts[pos_c]) >= 2 and len(counts[neg_c]) >= 2:
+            mp, mn = float(np.mean(counts[pos_c])), float(np.mean(counts[neg_c]))
+            sp, sn = float(np.std(counts[pos_c], ddof=1)), float(np.std(counts[neg_c], ddof=1))
+            z = 1 - 3 * (sp + sn) / abs(mp - mn) if mp != mn else float("-inf")
+            if z < aq.get("zprime_min", 0.5):
+                found += 1
+                zt = f"{z:.2f}" if z != float("-inf") else "far below 0"
+                raise_flag(kind="control_quality", rule="control_wells_pass_zprime", severity="warning", agent=agent,
+                           title=f"Control wells can't separate signal from background (Z-prime {zt})",
+                           detail=f"Seeded controls average {mp:.0f} cells (SD {sp:.1f}, n={len(counts[pos_c])}); unseeded "
+                                  f"controls average {mn:.0f} (SD {sn:.1f}, n={len(counts[neg_c])}). A plate needs a "
+                                  f"Z-prime of at least {aq.get('zprime_min', 0.5):g} before its treated results are trusted.",
+                           target=exp_id, proposal={"action": "apply_correction", "field": "plate_quality",
+                                                    "summary": f"Mark this plate's results as unreliable and ask Site {exp['site']} to repeat the controls"})
+                _pace(0.5)
 
     for f in files:
         if f["status"] == "quarantined":

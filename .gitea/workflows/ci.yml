@@ -16,9 +16,11 @@ jobs:
       - name: Python deps
         run: pip install -r api/requirements.txt
       - name: Generate demo data
-        run: python data/generate.py demo_data
-      - name: API tests
+        run: python data/generate.py demo_data && python data/generate.py demo_data_tau --profile tau
+      - name: API tests (baseline profile)
         run: cd api && LAB_DATA_DIR=$RUNNER_TEMP/lab-test python -m pytest -q tests
+      - name: API tests (tau profile, separate process: the ontology is chosen at start-up)
+        run: cd api && LAB_PROFILE=tau LAB_DATA_DIR=$RUNNER_TEMP/lab-test-tau python -m pytest -q tests_tau
       - name: Web build
         run: cd web && npm ci --no-audit --no-fund && npm run build
 

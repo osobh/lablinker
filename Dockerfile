@@ -15,7 +15,7 @@ COPY ontology/ ontology/
 COPY data/ data/
 COPY openclaw/ openclaw/
 COPY --from=web /web/dist web/dist
-RUN python data/generate.py demo_data
+RUN python data/generate.py demo_data && python data/generate.py demo_data_tau --profile tau
 ENV LAB_DATA_DIR=/data LAB_DEMO_PACE=0.6
 VOLUME /data
 EXPOSE 8000

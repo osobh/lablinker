@@ -1,0 +1,112 @@
+"""The tau seeding assay profile, run through the same code as the baseline.
+
+Run from the api/ folder in its own process, because the ontology is chosen at start-up:
+    LAB_PROFILE=tau python -m pytest -q tests_tau
+These assertions mirror the baseline ones (counts match truth, the full upload-to-review flow, the
+planted problems and nothing else) so a second domain has to pass the same bar.
+"""
+
+import json
+import os
+import time
+from pathlib import Path
+
+os.environ["LAB_PROFILE"] = "tau"
+os.environ["LAB_DEMO_PACE"] = "0"
+os.environ["LAB_AUTH"] = "off"
+os.environ.setdefault("LAB_DATA_DIR", str(Path(__file__).resolve().parents[2] / "var-test-tau"))
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import pipeline, snapshot  # noqa: E402
+from app.config import settings  # noqa: E402
+from app.extract import count_cells, read_plate_map, well_of  # noqa: E402
+from app.main import app  # noqa: E402
+from app.ontology import ontology  # noqa: E402
+
+DEMO = Path(__file__).resolve().parents[2] / "demo_data_tau"
+PLANTED = ["alias", "control_quality", "discrepancy", "link_proposal", "missing_images", "sensitive", "unit"]
+
+
+def wait_for(client, event_type, batch_id=None, timeout=60):
+    end = time.time() + timeout
+    while time.time() < end:
+        if any(e["type"] == event_type and (batch_id is None or e["data"].get("batch_id") == batch_id)
+               for e in client.get("/api/events/recent").json()):
+            return True
+        time.sleep(0.3)
+    return False
+
+
+def upload_b(c):
+    files = [("files", (p.name, p.read_bytes())) for p in sorted((DEMO / "site_b").iterdir())]
+    batch = c.post("/api/uploads", files=files, data={"site": "B"}).json()["batch_id"]
+    assert wait_for(c, "batch.finished", batch)
+
+
+def test_profile_is_tau():
+    assert settings.profile == "tau" and settings.ontology_path.name == "tau_ontology.yaml"
+    assert "P301L-iNeuron" in ontology.vocabulary["cell_lines"]
+
+
+def test_cell_counts_match_truth():
+    truth = json.loads((DEMO / "_truth.json").read_text())
+    for name, t in truth.items():
+        path = DEMO / ("site_a" if name.startswith("A") else "site_b") / name
+        assert count_cells(path)["cell_count"] == t["total_cells"], name
+        assert count_cells(path, 2.5)["cell_count"] == t["bright_cells"], name
+
+
+def test_plate_map_is_read_and_wells_are_named():
+    a = read_plate_map((DEMO / "site_a" / "A_platemap.xlsx").read_bytes(), ontology.vocabulary)
+    assert [w["well"] for w in a["wells"]] == ["B02", "B03", "C02", "C03", "D02", "D03"]
+    assert {w["well"]: w["condition"] for w in a["wells"]}["C02"] == "unseeded"
+    b = read_plate_map((DEMO / "site_b" / "B_platemap.xlsx").read_bytes(), ontology.vocabulary)
+    blank = next(w for w in b["wells"] if w["well"] == "E02")
+    assert blank["blank"] and blank["condition"] is None
+    assert well_of("B_C03") == "C03" and well_of("B_tx_1") is None
+
+
+def test_full_flow_finds_the_planted_problems_and_nothing_else():
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        assert c.get("/api/flags").json() == [], "Site A baseline should be clean (its controls pass Z-prime)"
+        upload_b(c)
+        flags = c.get("/api/flags?status=open").json()
+        assert sorted(f["kind"] for f in flags) == PLANTED, [(f["kind"], f["title"]) for f in flags]
+        by = {f["kind"]: f for f in flags}
+        assert "Z-prime -0." in by["control_quality"]["title"]
+        assert by["missing_images"]["title"].startswith("2 mapped wells have no pictures: D05, D06")
+        assert "96" in by["discrepancy"]["title"] and "63" in by["discrepancy"]["title"]
+        # the donor identifier never reaches anything an agent or the UI reads
+        for f in c.get("/api/files").json():
+            assert "48213" not in json.dumps(f)
+        # every flag can be decided; the control-quality decision is recorded on the experiment
+        for f in flags:
+            r = c.post(f"/api/flags/{f['id']}/decision", json={"decision": "approve", "actor": "Dr. Rama"})
+            assert r.status_code == 200, (f["kind"], r.text)
+        exp = next(n for n in c.get("/api/graph").json()["nodes"] if n["id"] == "exp:EXP-B-1203")
+        assert exp["props"]["plate_quality"] == "unreliable"
+
+
+def test_protocol_memory_answers_with_the_line_it_came_from():
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_b(c)
+        r = c.post("/api/tools/find_protocol", json={"args": {"query": "Site B", "field": "heparin"}}).json()
+        assert "10" in r["answer"] and "B_notes.txt" in r["sources"] and "line" in r["answer"], r
+        both = c.post("/api/tools/find_protocol", json={"args": {}}).json()
+        assert {"EXP-A-1120", "EXP-B-1203"} <= set(both["data"]), both["data"]
+        assert both["data"]["EXP-A-1120"]["differentiation_day"] == "28"
+        none = c.post("/api/tools/find_protocol", json={"args": {"query": "EXP-Z-999"}}).json()
+        assert "No experiment matches" in none["answer"]
+
+
+def test_local_pipeline_is_reproducible():
+    def run() -> dict:
+        with TestClient(app) as c:
+            c.post("/api/demo/reset")
+            pipeline.ingest_folder("B", DEMO / "site_b", actor="system", wait=True)
+            return snapshot.take()
+    first, second = run(), run()
+    assert snapshot.diff(first, second) == {}, snapshot.diff(first, second)

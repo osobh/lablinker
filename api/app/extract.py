@@ -21,6 +21,7 @@ MIN_AREA = 20
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 TEXT_EXT = {".txt", ".md"}
 TABLE_EXT = {".csv", ".tsv"}
+PLATE_EXT = {".xlsx"}  # a spreadsheet of what was in every well
 
 
 def decode_text(data: bytes) -> str | None:
@@ -40,6 +41,8 @@ def classify(filename: str, data: bytes) -> str:
         return "table"
     if ext in TEXT_EXT:
         return "note"
+    if ext in PLATE_EXT:
+        return "plate_map" if data[:2] == b"PK" else "unknown"  # an .xlsx file is a zip
     if ext in IMAGE_EXT:
         try:
             img = Image.open(io.BytesIO(data)).convert("RGB")
@@ -94,7 +97,7 @@ MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
 
 
-def parse_note(text: str, vocabulary: dict) -> dict:
+def parse_note(text: str, vocabulary: dict, protocol_fields: dict | None = None) -> dict:
     """Pull structured fields out of a notebook entry.
 
     Tries labelled fields first ("Dose: 0.5 uM"), then falls back to free-text
@@ -139,18 +142,123 @@ def parse_note(text: str, vocabulary: dict) -> dict:
         if hit:
             out["treatment"] = hit
     if "conditions" not in out:
-        found = []
-        low = text.lower()
-        if re.search(r"vehicle|ctrl|control", low):
-            found.append("vehicle control")
-        if re.search(r"treated|replicates imaged", low):
-            found.append("treated")
+        # Look for each known condition name anywhere in the text, longest names first, and blank out
+        # what matched so "unseeded control" does not also count as a plain "control".
+        names = sorted(((n, canon) for canon, spec in vocabulary.get("conditions", {}).items()
+                        for n in [canon, *(spec or {}).get("aliases", [])]), key=lambda x: -len(x[0]))
+        work, found = text, []
+        for name, canon in names:
+            pat = re.compile(rf"(?<![A-Za-z0-9_.-]){re.escape(name)}(?![A-Za-z0-9_])", re.I)
+            if pat.search(work):
+                if canon not in found:
+                    found.append(canon)
+                work = pat.sub(" " * len(name), work)
+        order = list(vocabulary.get("conditions", {}))
+        found.sort(key=order.index)
         if found:
             out["conditions"] = "; ".join(found)
+
+    if protocol_fields:
+        protocol = parse_protocol(text, protocol_fields)
+        if protocol:
+            out["protocol"] = protocol
 
     out["mentioned_files"] = sorted(set(re.findall(r"[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|tif|tiff|csv|txt)", text)))
     out["mentions_pending_images"] = bool(re.search(r"(?i)images? to follow|to be uploaded|pending", text))
     return out
+
+
+def parse_protocol(text: str, fields: dict) -> dict:
+    """Protocol details (seeding agent, heparin, shaking...) with the line each one came from.
+
+    `fields` comes from the ontology: each field has patterns whose first group is the value.
+    Nothing is guessed: a field with no match is simply absent.
+    """
+    lines = text.splitlines()
+    out: dict = {}
+    for name, spec in fields.items():
+        for pat in spec.get("patterns", []):
+            m = re.search(pat, text)
+            if m and m.group(1).strip():
+                line = text.count("\n", 0, m.start(1)) + 1
+                out[name] = {"label": spec.get("label", name), "value": m.group(1).strip(), "line": line,
+                             "text": lines[line - 1].strip() if line <= len(lines) else ""}
+                break
+    return out
+
+
+_WELL = re.compile(r"(?:^|_)([A-P])0?(\d{1,2})$")
+
+
+def well_of(filename_stem: str) -> str | None:
+    """The plate well an image belongs to, from its name: 'B_B02' or 'B02' -> 'B02'. None if it has no well."""
+    m = _WELL.search(filename_stem)
+    return f"{m.group(1)}{int(m.group(2)):02d}" if m else None
+
+
+def plate_map_text(data: bytes) -> str | None:
+    """Every piece of text in a spreadsheet, for the sensitive-data scan. None if it cannot be opened."""
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True, read_only=True)
+        parts = [wb.properties.title or "", wb.properties.creator or ""]
+        for ws in wb.worksheets:
+            parts.append(ws.title)
+            parts += [str(c) for r in ws.iter_rows(values_only=True) for c in r if c not in (None, "")]
+        return "\n".join(parts)
+    except Exception:
+        return None
+
+
+def read_plate_map(data: bytes, vocabulary: dict) -> dict:
+    """Read a plate-map spreadsheet: a grid with column numbers across the top and row letters down the side.
+
+    Each filled cell becomes a well with its role (a known condition, or a blank), the compound and the
+    concentration as written. Names are matched against the vocabulary, never guessed.
+    """
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True, read_only=True)
+    names = sorted(((n, canon) for canon, spec in vocabulary.get("conditions", {}).items()
+                    for n in [canon, *(spec or {}).get("aliases", [])]), key=lambda x: -len(x[0]))
+    compounds = sorted(((n, canon) for canon, spec in vocabulary.get("treatments", {}).items()
+                        for n in [canon, *(spec or {}).get("aliases", [])]), key=lambda x: -len(x[0]))
+
+    def find(options, text):
+        for name, canon in options:
+            if re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(name)}(?![A-Za-z0-9_])", text, re.I):
+                return canon
+        return None
+
+    wells: list[dict] = []
+    title = None
+    for ws in wb.worksheets:
+        rows = [list(r) for r in ws.iter_rows(values_only=True)]
+        header_at = next((i for i, r in enumerate(rows)
+                          if sum(1 for c in r if isinstance(c, (int, float)) and not isinstance(c, bool)) >= 3), None)
+        if header_at is None:
+            continue
+        cols = {j: int(c) for j, c in enumerate(rows[header_at]) if isinstance(c, (int, float)) and not isinstance(c, bool)}
+        title = title or next((str(c).strip() for r in rows[:header_at] for c in r if c not in (None, "")), None)
+        for r in rows[header_at + 1:]:
+            letter = next((str(c).strip().upper() for c in r if c not in (None, "") and re.fullmatch(r"[A-Pa-p]", str(c).strip())), None)
+            if not letter:
+                continue
+            for j, col in cols.items():
+                cell = r[j] if j < len(r) else None
+                if cell in (None, ""):
+                    continue
+                text = str(cell).strip()
+                conc = re.search(r"(?i)(\d+(?:\.\d+)?)\s*(pM|nM|uM|µM|mM)\b", text)
+                blank = bool(re.search(r"(?i)\b(blank|empty|media only)\b", text))
+                wells.append({"well": f"{letter}{col:02d}", "text": text,
+                              "condition": None if blank else find(names, text),
+                              "compound": find(compounds, text),
+                              "concentration": f"{conc.group(1)} {conc.group(2)}" if conc else None,
+                              "blank": blank})
+        if wells:
+            break
+    return {"title": title, "wells": sorted(wells, key=lambda w: w["well"])}
 
 
 def read_table(data: bytes) -> list[dict]:

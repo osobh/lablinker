@@ -71,7 +71,11 @@ def write_plot(path: Path, rows: list[dict], title: str) -> None:
     fig, ax = plt.subplots(figsize=(9, 5), dpi=100)
     labels = [r["well"] for r in rows]
     values = [r["cells_per_field"] for r in rows]
-    colors = ["#94a3b8" if r["condition"].startswith("vehicle") or r["condition"] == "ctrl" else "#6366f1" for r in rows]
+    def shade(c: str) -> str:
+        if c.startswith("vehicle") or c in ("ctrl", "control"):
+            return "#94a3b8"
+        return "#cbd5e1" if c.startswith("unseeded") else "#6366f1"
+    colors = [shade(r["condition"]) for r in rows]
     ax.bar(labels, values, color=colors)
     ax.set_title(title)
     ax.set_ylabel("Cells per field")
@@ -149,5 +153,114 @@ def main(out_dir: str = "demo_data") -> None:
         print(f"  {k}: {v}")
 
 
+TAU_A_NOTES = """Lab notebook export - Site A
+Experiment: EXP-A-1120
+Date: 2026-11-20
+Scientist: P. Raman
+Cell line: P301L-iNeuron
+Treatment: TX-17
+Dose: 0.5 uM
+Incubation: 48 h
+Conditions: vehicle control; unseeded control; TX-17 treated
+Assay: tau seeding (FRET biosensor), seeded cells counted per field
+Replicates: 2 per condition
+
+Protocol:
+Seeding agent: recombinant 4R tau fibrils, 100 nM
+Heparin: 10 uM
+Shaking: 24 h
+Differentiation day: 28
+
+Observations:
+Seeded cells are clearly fewer in the treated wells. Unseeded wells show only a faint background.
+Imaging on the widefield scope, 10x, GFP channel.
+
+Plate map: A_platemap.xlsx
+Images: A_B02.png, A_B03.png, A_C02.png, A_C03.png, A_D02.png, A_D03.png
+Data: A_counts.csv (plot: A_counts.png)
+"""
+
+TAU_B_NOTES = """Site B run notes, 3 Dec 2026
+
+Ran TX-17 on P301L neurons today, 500 nM, 48hr incubation, same protocol as Site A's November run.
+Seeded with recombinant 4R tau fibrils, heparin 10 \u00b5M, shaken for 24 hrs, using day 28 neurons.
+Vehicle ctrl and unseeded control wells on the same plate; treated wells in triplicate (plate map: B_platemap.xlsx).
+Line provenance: Donor ID DN-48213 per the cell bank sheet.
+
+Seeding looked weaker than last time. Counts exported to B_counts.csv (plot B_counts.png).
+Scientist: J. Okafor
+"""
+
+
+def write_plate_map(path: Path, title: str, layout: dict[str, dict[int, str]], columns: int = 6) -> None:
+    import openpyxl
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Plate 1"
+    ws["A1"] = title
+    for c in range(1, columns + 1):
+        ws.cell(row=3, column=c + 1, value=c)
+    for r, (letter, cells) in enumerate(sorted(layout.items()), start=4):
+        ws.cell(row=r, column=1, value=letter)
+        for col, text in cells.items():
+            ws.cell(row=r, column=col + 1, value=text)
+    wb.save(path)
+
+
+def main_tau(out_dir: str = "demo_data_tau") -> None:
+    """The tau seeding assay profile: same two-site idea, different science, plus a plate map and a failed control."""
+    out = Path(out_dir)
+    a, b = out / "site_a", out / "site_b"
+    a.mkdir(parents=True, exist_ok=True)
+    b.mkdir(parents=True, exist_ok=True)
+    truth: dict[str, dict] = {}
+
+    # Site A baseline: seeded control, unseeded control, treated; 2 wells each. Controls separate cleanly.
+    plan_a = [("A_B02", 118, "vehicle control", 1), ("A_B03", 112, "vehicle control", 2),
+              ("A_C02", 14, "unseeded control", 1), ("A_C03", 11, "unseeded control", 2),
+              ("A_D02", 72, "TX-17 treated", 1), ("A_D03", 68, "TX-17 treated", 2)]
+    rows_a = []
+    for name, n, cond, rep in plan_a:
+        truth[f"{name}.png"] = draw_cells(n, 0.15, a / f"{name}.png")
+        rows_a.append({"well": name, "condition": cond, "replicate": rep,
+                       "cells_per_field": truth[f"{name}.png"]["total_cells"]})
+    write_csv(a / "A_counts.csv", rows_a)
+    write_plot(a / "A_counts.png", rows_a, "Site A - seeded cells per field, 48 h")
+    (a / "A_notes.txt").write_text(TAU_A_NOTES)
+    write_plate_map(a / "A_platemap.xlsx", "Plate map - Site A - 20 Nov 2026",
+                    {"B": {2: "Vehicle control", 3: "Vehicle control"},
+                     "C": {2: "Unseeded control", 3: "Unseeded control"},
+                     "D": {2: "TX-17 treated 0.5 uM", 3: "TX-17 treated 0.5 uM"}})
+
+    # Site B upload, with planted problems: alias, nM, two mapped wells never imaged, table 96 vs image 63,
+    # a donor ID in the notes, and unseeded controls with so much background that the plate fails Z-prime.
+    plan_b = [("B_B02", 98, "ctrl", 1), ("B_B03", 108, "ctrl", 2), ("B_B04", 89, "ctrl", 3),
+              ("B_C02", 52, "unseeded", 1), ("B_C03", 61, "unseeded", 2), ("B_C04", 44, "unseeded", 3),
+              ("B_D02", 66, "tx", 1), ("B_D03", 71, "tx", 2), ("B_D04", 63, "tx", 3)]
+    rows_b = []
+    for name, n, cond, rep in plan_b:
+        truth[f"{name}.png"] = draw_cells(n, 0.18, b / f"{name}.png")
+        rows_b.append({"well": name, "condition": cond, "replicate": rep,
+                       "cells_per_field": truth[f"{name}.png"]["total_cells"]})
+    rows_b[-1]["cells_per_field"] = 96  # seeded: the table disagrees with the image of D04
+    write_csv(b / "B_counts.csv", rows_b)
+    write_plot(b / "B_counts.png", rows_b, "Site B - seeded cells per field, 48hr")
+    (b / "B_notes.txt").write_text(TAU_B_NOTES)
+    write_plate_map(b / "B_platemap.xlsx", "plate 1 (B) - dec 3",
+                    {"B": {2: "Veh ctrl", 3: "Veh ctrl", 4: "Veh ctrl"},
+                     "C": {2: "unseeded", 3: "unseeded", 4: "unseeded"},
+                     "D": {2: "tx 500nM", 3: "tx 500nM", 4: "tx 500nM", 5: "tx 500nM", 6: "tx 500nM"},
+                     "E": {2: "blank (media only)"}})
+
+    (out / "_truth.json").write_text(json.dumps(truth, indent=2))
+    print(f"Wrote tau demo data to {out.resolve()}")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "demo_data")
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    if "--profile" in sys.argv and sys.argv[sys.argv.index("--profile") + 1] == "tau":
+        args = [x for x in args if x != "tau"]
+        main_tau(args[0] if args else "demo_data_tau")
+    else:
+        main(args[0] if args else "demo_data")

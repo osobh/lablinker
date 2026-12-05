@@ -43,6 +43,11 @@ class CompareExperiments(_Args):
     dataset_id: Optional[str] = Field(None, pattern=r"^ds_[0-9a-f]{6,}$")
 
 
+class FindProtocol(_Args):
+    query: str = Field("", max_length=300)
+    field: str = Field("", max_length=60, pattern=r"^[A-Za-z _-]*$")
+
+
 class NoArgs(_Args):
     pass
 
@@ -64,6 +69,7 @@ class RunRecount(_Args):
 INPUT_MODELS: dict[str, type[_Args]] = {
     "find_experiment": FindExperiment,
     "compare_experiments": CompareExperiments,
+    "find_protocol": FindProtocol,
     "check_data": NoArgs,
     "draft_report": DraftReport,
     "graph_neighbors": GraphNeighbors,

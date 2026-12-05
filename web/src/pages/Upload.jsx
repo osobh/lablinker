@@ -9,6 +9,7 @@ const KIND = {
   note: { label: 'Notes', icon: FileText, cls: 'text-ink-soft bg-glass' },
   plot: { label: 'Plot', icon: LineChart, cls: 'text-dapi-dark bg-dapi-tint' },
   table: { label: 'Table', icon: FileSpreadsheet, cls: 'text-ink-soft bg-glass' },
+  plate_map: { label: 'Plate map', icon: FileSpreadsheet, cls: 'text-ink-soft bg-glass' },
   unknown: { label: 'Unknown', icon: FileText, cls: 'text-ink-muted bg-glass' },
 }
 
@@ -184,6 +185,7 @@ export default function Upload() {
                       : f.kind === 'plot' && f.extracted?.table ? `Drawn from ${f.extracted.table}`
                       : f.kind === 'note' && f.extracted?.cell_line ? `Read: ${f.extracted.cell_line}, ${f.extracted.dose}, ${f.extracted.incubation}`
                       : f.kind === 'table' && f.extracted?.rows ? `${f.extracted.rows.length} rows read`
+                      : f.kind === 'plate_map' && f.extracted?.wells ? `${f.extracted.wells.length} wells read`
                       : f.status}
                   </p>
                 </li>
