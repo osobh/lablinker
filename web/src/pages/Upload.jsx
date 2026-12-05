@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { FileImage, FileSpreadsheet, FileText, Lock, LineChart, Loader2, CheckCircle2, UploadCloud } from 'lucide-react'
-import { fetchSampleFiles, fileUrl, uploadFiles } from '../lib/api'
+import { FileImage, FileSpreadsheet, FileText, FileQuestion, Lock, LineChart, Loader2, CheckCircle2, UploadCloud } from 'lucide-react'
+import { fetchSampleFiles, fileUrl, get, uploadFiles } from '../lib/api'
 import { useLive, useLiveData } from '../lib/live'
 
 const KIND = {
@@ -10,6 +10,7 @@ const KIND = {
   plot: { label: 'Plot', icon: LineChart, cls: 'text-dapi-dark bg-dapi-tint' },
   table: { label: 'Table', icon: FileSpreadsheet, cls: 'text-ink-soft bg-glass' },
   plate_map: { label: 'Plate map', icon: FileSpreadsheet, cls: 'text-ink-soft bg-glass' },
+  registered: { label: 'Recognised, not analysed', icon: FileQuestion, cls: 'text-ink-soft bg-glass' },
   unknown: { label: 'Unknown', icon: FileText, cls: 'text-ink-muted bg-glass' },
 }
 
@@ -24,6 +25,8 @@ function guess(name) {
   if (['csv', 'tsv'].includes(ext)) return 'Table'
   if (['txt', 'md'].includes(ext)) return 'Text'
   if (['png', 'jpg', 'jpeg', 'tif', 'tiff'].includes(ext)) return 'Image'
+  if (ext === 'xlsx') return 'Spreadsheet'
+  if (['dcm', 'nii', 'gz', 'json', 'mrc', 'h5ad', 'star', 'parquet'].includes(ext)) return 'Research file'
   return 'Unknown'
 }
 
@@ -43,6 +46,9 @@ export default function Upload() {
   const [over, setOver] = useState(false)
   const input = useRef(null)
   const [files] = useLiveData('/files', [])
+  const [sets, setSets] = useState([])
+  useEffect(() => { get('/demo/sample-sets').then(setSets).catch(() => setSets([])) }, [])
+  const otherSets = sets.filter((s) => s.id !== 'site_b')
 
   const previews = useMemo(() => staged.map((f) => ({ file: f, url: f.type.startsWith('image/') ? URL.createObjectURL(f) : null })), [staged])
   useEffect(() => () => previews.forEach((p) => p.url && URL.revokeObjectURL(p.url)), [previews])
@@ -50,9 +56,9 @@ export default function Upload() {
   const mine = batch ? files.filter((f) => f.batch_id === batch) : []
   const finished = batch && events.some((e) => e.type === 'batch.finished' && e.data?.batch_id === batch)
 
-  async function loadSamples() {
+  async function loadSamples(set = 'site_b', siteLetter = 'B') {
     setError('')
-    try { setStaged(await fetchSampleFiles()); setSite('B') } catch (e) { setError(e.message) }
+    try { setStaged(await fetchSampleFiles(set)); setSite(siteLetter) } catch (e) { setError(e.message) }
   }
 
   async function send() {
@@ -88,10 +94,26 @@ export default function Upload() {
                 <p className="mt-3 font-medium">Drag files here</p>
                 <p className="mt-1 text-sm text-ink-muted">Images, notes, plots and tables, in any combination</p>
                 <div className="mt-5 flex gap-2">
-                  <button className="btn-primary" onClick={loadSamples}>Use Site B's files</button>
+                  <button className="btn-primary" onClick={() => loadSamples()}>Use Site B's files</button>
                   <button className="btn-quiet" onClick={() => input.current?.click()}>Choose files</button>
                 </div>
                 <input ref={input} type="file" multiple hidden onChange={(e) => addFiles(e.target.files)} />
+                {otherSets.length > 0 && (
+                  <div className="mt-6 w-full max-w-md border-t border-rule pt-4 text-left">
+                    <p className="text-xs font-medium text-ink-muted">Other sample sets</p>
+                    <ul className="mt-2 flex flex-col gap-1.5">
+                      {otherSets.map((s) => (
+                        <li key={s.id}>
+                          <button className="text-left text-sm text-ink underline decoration-rule underline-offset-4 hover:decoration-ink"
+                            onClick={() => loadSamples(s.id, s.site)}>
+                            {s.label}
+                          </button>
+                          <span className="text-xs text-ink-faint"> · {s.count} files. {s.about}.</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             ) : (
               <>
@@ -174,6 +196,16 @@ export default function Upload() {
                           <tbody>{f.extracted.rows.map((r, i) => <tr key={i} className="border-t border-rule">{f.extracted.columns.map((c) => <td key={c} className="px-1 py-1 text-ink-soft tabular-nums">{r[c]}</td>)}</tr>)}</tbody>
                         </table>
                       </div>
+                    ) : f.kind === 'registered' ? (
+                      <div className="flex h-24 w-full items-center rounded-slide bg-glass p-3 text-[11px] leading-snug text-ink-muted">
+                        {f.extracted?.family === 'dicom'
+                          ? (f.extracted.identifying_fields?.length
+                            ? `Header fields that identify a person were found (${f.extracted.identifying_fields.join(', ')}). Locked; only the field names are shown.`
+                            : 'Header has no identifying fields.')
+                          : f.extracted?.family === 'bids_sidecar' && f.extracted.checked
+                            ? (f.extracted.missing.length ? `Missing scan settings: ${f.extracted.missing.join(', ')}` : `All required ${f.extracted.modality} scan settings are present.`)
+                            : 'Stored read-only. Recognised, but not analysed here.'}
+                      </div>
                     ) : <div className="aspect-[4/3] w-full rounded-slide bg-glass p-3 overflow-hidden text-[11px] leading-snug text-ink-muted whitespace-pre-wrap">{f.extracted?.text?.slice(0, 460)}</div>}
                   <div className="mt-2 flex items-center gap-2">
                     <span className={`pill ${k.cls}`}><Icon size={12} /> {k.label}</span>
@@ -186,6 +218,7 @@ export default function Upload() {
                       : f.kind === 'note' && f.extracted?.cell_line ? `Read: ${f.extracted.cell_line}, ${f.extracted.dose}, ${f.extracted.incubation}`
                       : f.kind === 'table' && f.extracted?.rows ? `${f.extracted.rows.length} rows read`
                       : f.kind === 'plate_map' && f.extracted?.wells ? `${f.extracted.wells.length} wells read`
+                      : f.kind === 'registered' && f.extracted?.label ? `${f.extracted.label}${f.extracted.analysed ? '' : '. Stored and labelled, not analysed here'}`
                       : f.status}
                   </p>
                 </li>

@@ -311,8 +311,9 @@ def _answer(result: dict, manifest: list[dict], ds: dict, used_files: list[str],
         ids = ", ".join(f"'{u['raw_id']}' ({u['file']} row {u['row']})" for u in result["unresolved"][:5])
         lines.append(f"- {len(result['unresolved'])} ID{'s' if len(result['unresolved']) != 1 else ''} could not be matched to a subject "
                      f"and are not counted until a person decides: {ids}. They are in the review queue.")
-    lines.append(f"Files: manifest.csv, manifest.parquet and reproduce.py (rebuilds this cohort from copies of the sources). "
-                 f"The manifest waits for a second person's approval before it is shared. Dataset {ds['id']}.")
+    base = f"/api/cohorts/{ds['id']}"
+    lines.append(f"Files: {base}/manifest.csv, {base}/manifest.parquet and {base}/reproduce.py (rebuilds this cohort from "
+                 f"copies of the sources). The manifest waits for a second person's approval before it is shared. Dataset {ds['id']}.")
     return {"answer": "\n".join(lines), "data": {**result, "dataset_id": ds["id"], "manifest": manifest},
             "sources": sorted(set(used_files) | {ds["id"]})}
 

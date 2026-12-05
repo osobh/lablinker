@@ -41,13 +41,30 @@ alias (`HEK-293`), a dose in nM instead of µM, a control condition with no imag
 count that disagrees with its image (96 vs 63), and a fake donor ID in the notes. They also
 propose one cross-site link (same protocol as Site A).
 
+## Two scenarios, one codebase
+
+`LAB_PROFILE` picks the ontology and the demo data together (same code, different YAML and generated files):
+
+| Profile | Scenario | What it adds |
+| --- | --- | --- |
+| `baseline` (default) | The five-step demo above: two sites, one cell experiment | The original tests (`make test`, first part) |
+| `tau` | A tau seeding assay in iPSC-derived neurons across two labs, plus a consortium cohort scene, an imaging export and a screen hit list | A plate-map reader, control-well quality check (Z-prime), protocol memory (`find_protocol`), a format registry with a DICOM privacy lock and a BIDS sidecar check, a cohort builder across sources with different ID styles (`build_cohort`), and hit triage with public databases (`triage_hits`) |
+
+[docs/FIT.md](docs/FIT.md) answers the challenge's five questions for the Rainwater Charitable Foundation's
+tauopathy research and lists, workflow by workflow, what is built, partly built and not built.
+
+Hit triage asks UniProt, Open Targets and PubMed about gene symbols. **Only a gene symbol and a disease
+identifier leave the server.** `LAB_REFDATA=auto` (default) tries the live databases and falls back to the dated
+copy in `data/refdata_snapshot.json`, and every answer says which one it used. `scripts/refresh_refdata.py` remakes
+the copy. Tests and CI never use the network.
+
 ## Run it
 
 Requirements: Python 3.11+, Node 20+.
 
 ```bash
 make setup          # Python and Node dependencies
-make data           # generate the demo data (fixed seed, reproducible)
+make data           # generate the demo data for both profiles (fixed seed, reproducible)
 make build          # build the web app
 make api            # http://localhost:8000 serves the app and the API
 ```
@@ -57,8 +74,11 @@ http://localhost:5173. API docs are at http://localhost:8000/docs.
 
 With Docker: `cp .env.example .env && docker compose up --build`.
 
-`make test` runs the end-to-end tests: cell counts against the generated truth, the full
-upload-to-review flow, redaction, the sandboxed job and the chat.
+`make test` runs the end-to-end tests in two processes (the ontology is chosen at start-up): the baseline
+profile (cell counts against the generated truth, the full upload-to-review flow, redaction, the sandboxed job
+and the chat) and the tau profile (the same bar on a second domain, plus plate maps, formats, the cohort builder
+against its ground truth, hit triage from the saved copy, and the built-in helper's routing). To run the tau
+scenario: `LAB_PROFILE=tau make api`.
 
 To run everything locally with a real OpenClaw gateway (a separate profile, never your normal one), API and web app: `scripts/live.sh start` (stop with `scripts/live.sh stop`, check with `scripts/live.sh status`); sign in with any name and the password in the script output. For a different gateway, see [openclaw/README.md](openclaw/README.md). Without
 one, a small local agent answers using the same tools, and every reply says which mode
@@ -157,6 +177,15 @@ A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time
   grow, but only this slice is exercised.
 - **Connectors are stand-ins.** Uploads and folders stand in for an electronic lab
   notebook, an image server such as OMERO, and a lab information system.
+- **Outside knowledge.** Public-database annotations are facts with a source URL each, not verdicts. Open Targets
+  lists weak signals for almost every gene, so triage shows only the best label per modality. No claim is made
+  about cell-type expression (not built). The saved copy ages; its date is shown with every answer.
+- **Recognised formats are not analysed.** DICOM, NIfTI, MRC, OME-TIFF, ND2, CZI, AnnData, Parquet, FASTQ, BAM and
+  VCF are stored read-only and labelled as such. Only a DICOM header privacy lock and a BIDS sidecar completeness
+  check are real. Real scanner files carry vendor tags the DICOM check does not read.
+- **Data-use agreements are a demonstration.** A source behind an agreement is not read for a requester without it,
+  but who the requester is comes from a name anyone can type at login (and, in the shared OpenClaw window, from
+  the agent). It shows the check at query time; it is not identity.
 - **Docker.** The image builds and passes a smoke run (login, upload, six flags, redaction, approval,
   recount), tested on an Apple Silicon host (arm64). `docker compose up` and an x86 build are untested.
 

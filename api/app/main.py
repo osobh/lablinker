@@ -94,6 +94,7 @@ def status() -> dict:
         "datasets": count("SELECT count(*) n FROM datasets WHERE kind = 'derived'"),
         "openclaw": openclaw.status(),
         "demo_pace": settings.demo_pace,
+        "profile": settings.profile,
     }
 
 
@@ -107,17 +108,41 @@ def demo_reset() -> dict:
     return status()
 
 
+# Sample sets the upload page can stage: id -> (site letter, folder, plain label, what it is). The first is the
+# main demo; the others exist only when the folder does (the tau profile generates them).
+SAMPLE_SETS = {
+    "site_b": ("B", "site_b", "Site B's files", "Pictures, notes, a chart and its table"),
+    "imaging": ("C", "site_c", "An imaging archive export", "Scans and scan settings in research formats"),
+    "sources": ("P", "portals", "Three consortium sources", "A clinical export, a biospecimen list and an imaging list"),
+    "hits": ("H", "hits", "A screen's hit list", "Genes from a screen, with made-up scores"),
+}
+
+
+def _sample_folder(set_id: str) -> Path:
+    if set_id not in SAMPLE_SETS:
+        raise HTTPException(404, "Unknown sample set")
+    return settings.demo_data_dir / SAMPLE_SETS[set_id][1]
+
+
+@app.get("/api/demo/sample-sets")
+def sample_sets() -> list[dict]:
+    return [{"id": k, "site": v[0], "label": v[2], "about": v[3],
+             "count": sum(1 for p in _sample_folder(k).iterdir() if p.is_file() and not p.name.startswith("_"))}
+            for k, v in SAMPLE_SETS.items() if _sample_folder(k).exists()]
+
+
 @app.get("/api/demo/sample-files")
-def sample_files() -> list[dict]:
-    folder = settings.demo_data_dir / "site_b"
-    return [{"name": p.name, "size": p.stat().st_size, "url": f"/api/demo/sample-files/{p.name}"}
-            for p in sorted(folder.iterdir()) if p.is_file()]
+def sample_files(set: str = "site_b") -> list[dict]:
+    folder = _sample_folder(set)
+    return [{"name": p.name, "size": p.stat().st_size, "url": f"/api/demo/sample-files/{p.name}?set={set}"}
+            for p in sorted(folder.iterdir()) if p.is_file() and not p.name.startswith("_")]
 
 
 @app.get("/api/demo/sample-files/{name}", dependencies=[Depends(auth.human)])
-def sample_file(name: str) -> FileResponse:
-    path = (settings.demo_data_dir / "site_b" / name).resolve()
-    if path.parent != (settings.demo_data_dir / "site_b").resolve() or not path.exists():
+def sample_file(name: str, set: str = "site_b") -> FileResponse:
+    folder = _sample_folder(set).resolve()
+    path = (folder / name).resolve()
+    if path.parent != folder or not path.exists() or name.startswith("_"):
         raise HTTPException(404)
     return FileResponse(path)
 

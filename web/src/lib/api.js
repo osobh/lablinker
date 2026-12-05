@@ -38,8 +38,8 @@ export async function uploadFiles(files, site, actor) {
   return fetch('/api/uploads', { method: 'POST', headers: authHeaders(), body: form }).then(handle)
 }
 
-export async function fetchSampleFiles() {
-  const list = await get('/demo/sample-files')
+export async function fetchSampleFiles(set = 'site_b') {
+  const list = await get(`/demo/sample-files?set=${encodeURIComponent(set)}`)
   return Promise.all(
     list.map(async (f) => {
       const blob = await fetch(f.url, { headers: authHeaders() }).then((r) => r.blob())

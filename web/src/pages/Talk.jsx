@@ -12,6 +12,12 @@ const PROMPTS = [
   { label: 'Act', short: 'draft the Monday update', q: 'Draft the Monday lab update.' },
 ]
 
+const TAU_PROMPTS = [
+  { label: 'Protocol', short: 'heparin and shaking, per site', q: 'What heparin concentration and shaking time did each site use for seeding?' },
+  { label: 'Cohort', short: 'confirmed PSP with PET and CSF', q: 'Who is in the cohort of neuropathology-confirmed PSP cases that have both a tau-PET scan and CSF proteomics?' },
+  { label: 'Hits', short: 'rank the screen hits', q: 'Triage the screen hit list: which genes look most worth following up for PSP?' },
+]
+
 export default function Talk() {
   const { status } = useLive()
   const [files] = useLiveData('/files', [])
@@ -30,7 +36,7 @@ export default function Talk() {
       </p>
 
       <div className="mt-7 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Chat prompts={PROMPTS} onReply={setLast} />
+        <Chat prompts={status?.profile === 'tau' ? [...PROMPTS, ...TAU_PROMPTS] : PROMPTS} onReply={setLast} />
 
         <aside className="flex flex-col gap-7">
           <section>
