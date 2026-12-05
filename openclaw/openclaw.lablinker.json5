@@ -31,7 +31,7 @@
     list: [
       { id: "main", default: true },
       // Models pinned per the plan (docs/VETTING.md): judgement agents on Sonnet 5.5,
-      // narrow tool-sequencing on Haiku 5.5. Unverified until the model bake-off.
+      // narrow tool-sequencing on Haiku 5.5. lab-research stays on Sonnet 5.5 after the bake-off (docs/VETTING.md P20).
       { id: "lab-research", workspace: "/opt/lab-linker/openclaw/workspaces/lab-research", model: "anthropic/claude-sonnet-5-5", skills: ["lab-research", "lab-review"] },  // lab-review is only for relaying a person's one-time approval code; no raw-file or graph-listing skills
       { id: "lab-analysis", workspace: "/opt/lab-linker/openclaw/workspaces/lab-analysis", model: "anthropic/claude-sonnet-5-5", skills: ["lab-analysis", "lab-research"] },
       { id: "lab-steward", workspace: "/opt/lab-linker/openclaw/workspaces/lab-steward", model: "anthropic/claude-haiku-5-5", skills: ["lab-intake", "lab-review", "lab-files", "lab-graph"] },

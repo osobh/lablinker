@@ -66,7 +66,10 @@ def grade(q, reply, calls):
 
 def main():
     reps = int(sys.argv[sys.argv.index("--reps") + 1]) if "--reps" in sys.argv else 1
-    out = os.path.join(ROOT, "eval", "results_tau_live.jsonl")
+    model = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else None
+    if model:
+        R.set_cell(model, "low")
+    out = os.path.join(ROOT, "eval", f"results_tau_live{'_' + model if model else ''}.jsonl")
     for rep in range(reps):
         load()
         for q in QUESTIONS:

@@ -74,9 +74,8 @@ stays server-side. People approve in the web app or by pasting a one-time code i
 the server records the person. If an agent fails, the checked code finishes the step and the log says so.
 
 Deployment pattern for a consortium lab: one Lab Linker API next to the lab's data, one OpenClaw gateway, skills
-read only through the API (one door, one audit log), and approval by named people. Not built: OpenClaw
-**channels** (the lab's chat tool), **scheduled** runs through OpenClaw cron (a weekly update that waits for
-approval), routing restricted data to local models only, and single sign-on.
+read only through the API (one door, one audit log), and approval by named people. A weekly update runs from OpenClaw's own scheduler (`make weekly-on`, Mondays 08:00): the research agent drafts it and it waits in the review queue; it is never shared automatically, and it skips if a draft is already waiting (P19). Not built: OpenClaw
+**channels** (the lab's chat tool), routing restricted data to local models only, and single sign-on.
 
 Honest limits on identity: sign-in is one shared password and any name is accepted. The data-use-agreement check
 (a source is not read for a requester without the agreement) therefore demonstrates the check at query time; it is
@@ -112,5 +111,5 @@ agreement check demonstrated: partly, see above).
   agent's skills were trimmed from four to two partway through; all 10 runs after the trim passed.
 - Extraction runs in the API process, not inside an OpenClaw worker; the sandbox for re-runs is not a security
   boundary; the audit log keeps tool arguments unredacted; `docker compose` and an x86 image are untested.
-- Not yet done: scheduled weekly update through OpenClaw cron, two browsers sharing one session, a cold-cache
+- Not yet done: the weekly job has run only by hand on the scratch gateway (never at its Monday time), two browsers sharing one session, a cold-cache
   timing, and a human-timed comparison.

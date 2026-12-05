@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Weekly lab update through OpenClaw's own scheduler (scratch profile "lablinker", gateway :19002).
+# Every Monday 08:00 the lab-research agent drafts the update. The draft lands in the review queue as
+# "Approve the weekly lab update before it's shared"; nothing is shared until a person approves it, and
+# the job is told not to send anything to a chat (--no-deliver).
+#   scripts/weekly_update.sh install | remove | status | run-now | check
+set -u
+PROFILE="${LAB_OC_PROFILE:-lablinker}"; KEY="lablinker-weekly-update"; NAME="Lab Linker weekly update"
+API="${LAB_API_URL:-http://localhost:8000}"
+oc() { openclaw --profile "$PROFILE" "$@"; }
+job_id() { oc cron list --json 2>/dev/null | python3 -c "
+import json,sys
+raw=sys.stdin.read(); i=raw.find('{'); j=raw.find('['); s=min([x for x in (i,j) if x>=0] or [0])
+d=json.loads(raw[s:]); d=d.get('jobs',d) if isinstance(d,dict) else d
+print(next((x['id'] for x in d if x.get('name')=='$NAME' or x.get('declarationKey')=='$KEY'),''))" 2>/dev/null; }
+pending() { curl -sf "$API/api/flags?status=open" | python3 -c "
+import json,sys
+print(sum(1 for f in json.load(sys.stdin) if f['kind']=='share_report'))"; }
+
+SKILL="$(cd "$(dirname "$0")/.." && pwd)/openclaw/skills/lab-research"
+MESSAGE="It is the scheduled Monday run. Draft the weekly lab update, once.
+1. Run \`python3 $SKILL/scripts/lablinker.py tool check_data\`. If it lists an open item titled \"Approve the weekly lab update before it is shared\" (or similar), a draft is already waiting for a person: do NOT draft another. Reply exactly: SKIPPED: a weekly update is already waiting for approval.
+2. Otherwise run \`python3 $SKILL/scripts/lablinker.py tool draft_report\`. Reply exactly: DRAFTED: waiting for approval.
+3. If any command fails or the API cannot be reached, reply exactly: FAILED: followed by the error. Do not retry more than once, do not invent a draft, and never share anything."
+
+case "${1:-status}" in
+  install)
+    id="$(job_id)"; [ -n "$id" ] && { echo "already installed ($id); run remove first to change it"; exit 0; }
+    oc cron add --name "$NAME" --declaration-key "$KEY" --agent lab-research --model anthropic/claude-sonnet-5-5 --session isolated \
+      --cron "0 8 * * 1" --exact --no-deliver --light-context --timeout-seconds 180 --thinking low \
+      --description "Drafts the weekly lab update for approval. Never shares." --message "$MESSAGE" ;;
+  remove) id="$(job_id)"; [ -z "$id" ] && { echo "not installed"; exit 0; }; oc cron rm "$id" ;;
+  status) id="$(job_id)"; [ -z "$id" ] && { echo "not installed"; exit 0; }; oc cron show "$id"; oc cron runs "$id" 2>&1 | tail -5 ;;
+  run-now) id="$(job_id)"; [ -z "$id" ] && { echo "not installed"; exit 1; }
+    curl -sf "$API/api/health" >/dev/null || echo "note: API at $API is not answering; the agent should report FAILED"
+    oc cron run "$id" --expect-final ;;
+  check) echo "drafts waiting for approval: $(pending || echo 'API not reachable')" ;;
+esac

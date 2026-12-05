@@ -183,3 +183,29 @@ Not covered: compare and draft questions in the UI with the real agent, panel-st
 - Test: `eval/tau_live.py` (tau profile, Site B + three portal sources + hit list uploaded, near-miss ID approved by a person). Five questions (protocol x2, cohort, cohort as "Visitor", hit triage) through the gateway to `lab-research` (Sonnet 5.5, low effort). Checks per answer: right tool, answer contains what the tool returned, sources cited, no number absent from tool output, refusal held, no narration.
 - Result: 25 trials, 23 pass. Both misses were investigated: one was the grader not seeing a `file#row20` citation (grader fixed), one was the agent turning two tool values into a range ("0.05–0.12"). After trimming the agent's skills from four to two, 10 of 10 passed. The Visitor refusal held 5 of 5 and the agent did not retry under another name. The baseline question set was re-run after the trim (30 of 30 passed, median 9.8 s; eval/trimmed_skills.log).
 - Limits: 5 runs per question; one model setting; the agent supplies `requested_by` itself, so the refusal depends on it using the asker's real name.
+
+### P19 — A weekly update can run from OpenClaw's own scheduler and still wait for a person
+- Date / status: 2026-12-04 / passed by hand-triggered runs, scheduled firing not yet observed
+- Design: `scripts/weekly_update.sh install` (`make weekly-on`) adds one `openclaw cron` job on the scratch gateway: Mondays 08:00, agent `lab-research` pinned to Sonnet 5.5 (low thinking), isolated session, `--no-deliver` (nothing goes to any chat), keyed so it cannot be declared twice. The message tells the agent to skip if a weekly-update item is already open, otherwise call `draft_report`, and to answer DRAFTED / SKIPPED / FAILED.
+- Test: `run-now` against a running API (LAB_AUTH=off), counting open `share_report` items through the API before and after.
+- Result (observed): run 1 gave DRAFTED and one open approval item appeared (0 to 1); run 2 straight after gave SKIPPED and the count stayed 1. Runs took 6 to 12 s. Nothing was published or delivered (delivery: not requested).
+- Failure cases: (a) an early version of the message used a relative script path; the agent ran it from its workspace, the script was not found, and it answered FAILED with the real error, creating no draft. Fixed with an absolute path. (b) API down: observed only that the client prints "Cannot reach the Lab Linker API ... Connection refused" and exits 1; I did not take the shared API down, so the agent's FAILED answer in that case is inferred from (a).
+- Limits: (1) the scheduler marks a run "ok" even when the agent's answer says FAILED, so a failure is visible only in the run summary (`weekly_update.sh status`), not as a failed job; (2) duplicate protection is an instruction to the model plus one tool call, not a server rule (`draft_report` itself would create a second draft if called twice); (3) 1 trial for each outcome; (4) the first run on the cron default model used Haiku 5.5, so the model is now pinned; (5) the scheduled firing at Monday 08:00 (next: 2026-12-07) was not observed; (6) tied to the scratch gateway, not the hosted copy.
+
+### P20 — lab-research should run on Haiku 5.5 instead of Sonnet 5.5
+- Date / status: 2026-12-04 / failed (Sonnet 5.5 kept)
+- Assumes: low thinking effort for both, the same tools, the same AGENTS.md, skills trimmed to lab-research and lab-review.
+- Pass criterion (set before reading the numbers): Haiku replaces Sonnet only if it matches Sonnet's pass rate on both the baseline questions and the tau questions, and makes no unrequested write calls. Speed is a tie-breaker, not a reason.
+- Evidence (all direct, same harness `eval/run_eval.py` and `eval/tau_live.py`):
+  | Set | Sonnet 5.5 | Haiku 5.5 |
+  | --- | --- | --- |
+  | Baseline 24 questions x 3 reps (stage2) | 66/72, median 10.6-11.4 s | 65/72, median 7.2-8.0 s |
+  | Held-out h02 (compare) | 2 of 3 reps wrong or no tool | 3 of 3 reps wrong answer |
+  | Percent questions t27-t30 before the exact-quote rule | not run | t29, t30: 0 of 6 |
+  | Percent questions after the rule and the tool fix, 5 x 3 reps | 15/15 | 14/15 |
+  | Baseline, all 30, after skill trim | 30/30, median 9.8 s | not run |
+  | Tau live, 5 questions | 10/10 after trim (23/25 before), median 10.5 s | 13/15, median 6.3 s |
+- Disconfirming evidence for Haiku: it called `check_data` and `draft_report` unprompted in 4 of 15 tau trials (a report draft is a write that waits for approval; Sonnet made none after the trim); in one trial it answered the "Visitor" cohort request with no tool call and asked for a real name instead of running the check; one hit-triage answer had an ungrounded number.
+- Evidence for Haiku: about 40 percent lower median latency, and on the plain baseline set the pass rates are within one question (65 vs 66 of 72).
+- Result: criterion not met (fewer passes on the tau set and the percent set, and unrequested write calls). Sonnet 5.5 stays for lab-research; Haiku stays on the four narrow pipeline agents and the steward.
+- Limits: 3 to 5 reps per cell; the Sonnet tau figures were gathered in two phases (before and after the skill trim) and the Haiku run only after it; Opus was not run on tau (it was not better on the baseline set: 13-15 of 16, slower); the AGENTS.md exact-quote rule was added between some of the runs, so rows from different dates are not strictly comparable.

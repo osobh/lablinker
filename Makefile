@@ -1,4 +1,4 @@
-.PHONY: setup data api web test build up reset sync-skills
+.PHONY: setup data api web test build up reset sync-skills weekly-on weekly-off weekly-now
 
 setup:            ## Install Python and Node dependencies
 	pip install -r api/requirements.txt
@@ -29,3 +29,12 @@ reset:            ## Clear Site B and decisions, reload Site A
 
 sync-skills:      ## Copy the one skill client into every skill folder
 	for d in openclaw/skills/*/scripts; do cp openclaw/tools/lablinker.py $$d/lablinker.py; done
+
+weekly-on:        ## Install the weekly update job in OpenClaw's scheduler (Mondays 08:00, draft waits for approval)
+	scripts/weekly_update.sh install
+
+weekly-off:       ## Remove the weekly update job
+	scripts/weekly_update.sh remove
+
+weekly-now:       ## Run the weekly update job once, now
+	scripts/weekly_update.sh run-now
