@@ -301,3 +301,29 @@ def test_auto_mode_falls_back_to_the_saved_copy_and_says_so(monkeypatch):
     import pytest
     with pytest.raises(refdata.RefDataError):
         refdata.lookup(["MAPT"])
+
+
+def ask(c, text):
+    return c.post("/api/chat", json={"messages": [{"role": "user", "content": text}]}).json()
+
+
+def test_the_built_in_helper_reaches_the_new_tools():
+    """With no OpenClaw gateway the local helper answers through the same tools and says which it used."""
+    with TestClient(app) as c:
+        c.post("/api/demo/reset")
+        upload_b(c)
+        upload_portals(c)
+        upload_hits(c)
+        for flag in c.get("/api/flags?status=open").json():
+            if flag["kind"] == "id_match":
+                c.post(f"/api/flags/{flag['id']}/decision", json={"decision": "approve", "actor": "Dr. Rama"})
+        proto = ask(c, "What heparin concentration did Site B use?")
+        assert proto["mode"] == "local" and proto["tool_calls"][0]["name"] == "find_protocol" and "B_notes.txt" in proto["sources"]
+        coh = ask(c, "Who is in the cohort of neuropathology-confirmed PSP cases with tau PET and CSF proteomics?")
+        assert coh["tool_calls"][0]["name"] == "build_cohort"
+        assert coh["tool_calls"][0]["args"]["basis"] == "neuropath" and "tau_pet" in coh["tool_calls"][0]["args"]["require"]
+        assert "5 subjects match" in coh["content"], coh["content"][:300]
+        hits = ask(c, "Triage the hit list for me")
+        assert hits["tool_calls"][0]["name"] == "triage_hits" and "MAPT" in hits["content"] and "Sources:" in hits["content"]
+        # the baseline question still goes where it always did
+        assert ask(c, "Is anything inconsistent?")["tool_calls"][0]["name"] == "check_data"

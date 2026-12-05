@@ -45,8 +45,8 @@ AGENTS = [
     },
     {
         "id": "research", "name": "Question helper", "runs_in": "OpenClaw", "trigger": "A scientist asks a question",
-        "job": "Answers questions about the data, compares the two sites, explains problems, and drafts the weekly update.",
-        "skills": ["lab-research"], "tools": ["find_experiment", "compare_experiments", "check_data", "graph_neighbors", "draft_report"],
+        "job": "Answers questions about the data, compares the two sites, explains problems, reads protocol details from notes, builds cohorts across sources, ranks screen hits with public knowledge, and drafts the weekly update.",
+        "skills": ["lab-research"], "tools": ["find_experiment", "compare_experiments", "check_data", "graph_neighbors", "draft_report", "find_protocol", "build_cohort", "triage_hits"],
         "can": ["Look things up through the approved tools", "Draft reports"],
         "cannot": ["Answer a number from memory", "Change the data", "Share a report without approval"],
         "approvals": ["Sharing a report"],

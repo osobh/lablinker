@@ -89,6 +89,20 @@ def local_agent(question: str, actor: str = "scientist") -> dict:
     calls: list[tuple[str, dict]] = []
     agent = "research"
     wants_compare = re.search(r"compar|versus|\bvs\b|differ", q)
+    from .ontology import ontology
+    if ontology.portals and re.search(r"cohort|which subjects|who (has|have|matches|is)", q):
+        dx = next((d for d, spec in ontology.portals.get("diagnoses", {}).items()
+                   if re.search(rf"\b{re.escape(d.lower())}\b", q)), "PSP")
+        basis = "neuropath" if re.search(r"neuropath|autopsy|confirmed|pathology", q) else "clinical" if "clinical" in q else "any"
+        need = [k for k, pat in (("tau_pet", r"\bpet\b"), ("mri", r"\bmri\b"), ("csf_proteomics", r"csf|proteomic"),
+                                 ("ipsc_line", r"ipsc")) if re.search(pat, q)]
+        return _run_calls([("build_cohort", {"diagnosis": dx, "basis": basis, "require": ", ".join(need), "requested_by": actor})], agent, actor)
+    if ontology.hit_triage and re.search(r"hit list|triage|screen hits|candidate genes|rank (the )?(hits|genes)", q):
+        return _run_calls([("triage_hits", {})], agent, actor)
+    if ontology.protocol_fields and re.search(r"heparin|shak|seeding agent|differentiation|protocol detail|what protocol", q):
+        field = next((w for w in ("heparin", "shaking", "seeding", "differentiation") if w in q), "")
+        m = re.search(r"site\s*([ab])\b", q)
+        return _run_calls([("find_protocol", {"query": f"Site {m.group(1).upper()}" if m else "", "field": field})], agent, actor)
     wants_new_run = re.search(r"^\s*(please\s+)?(re-?count|re-?run|run)|stricter threshold|new threshold", q)
     if wants_new_run:
         m = re.search(r"(\d+(?:\.\d+)?)\s*x|x\s*(\d+(?:\.\d+)?)|factor\s*(\d+(?:\.\d+)?)", q)
@@ -115,6 +129,10 @@ def local_agent(question: str, actor: str = "scientist") -> dict:
     else:
         calls.append(("find_experiment", {"query": question}))
 
+    return _run_calls(calls, agent, actor)
+
+
+def _run_calls(calls: list[tuple[str, dict]], agent: str, actor: str) -> dict:
     parts, sources = [], []
     for name, args in calls:
         if args.get("dataset_id") == "__latest__":

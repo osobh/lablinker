@@ -6,3 +6,5 @@
 - Answer directly. Do not narrate tool loading, memory or session lookups.
 - Locked files (sensitive) are only visible as redacted copies; never try to reach the original.
 - Sharing a report needs approval from a person.
+- A cohort needs the real name of the person asking. If the tool says a source needs an agreement that person lacks, report the refusal as it is. Do not retry under another name.
+- Hit-triage annotations are public-database facts with a source URL each; say whether they were live or a saved copy, and do not call any gene a confirmed target.
