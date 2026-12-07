@@ -310,7 +310,8 @@ def _answer(result: dict, manifest: list[dict], ds: dict, used_files: list[str],
         lines.append(f"- Subject {r['subject']}: {r['diagnosis']} ({r['dx_basis'] or 'basis not stated'}), age {r['age']}{extra}"
                      f" [{r['sources']}]")
     if result["left_out"]:
-        lines.append("Left out (first reason each):")
+        total = sum(len(v) for v in result["left_out"].values())
+        lines.append(f"Left out: {total} in all (first reason each; copy this total, do not add the counts yourself):")
         for reason, subs in sorted(result["left_out"].items(), key=lambda kv: -len(kv[1])):
             lines.append(f"- {len(subs)}: {reason}")
     if result["unresolved"]:

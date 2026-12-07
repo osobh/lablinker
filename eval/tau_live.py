@@ -12,7 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_eval as R  # noqa: E402
 
 ROOT = R.ROOT
-SEC = dict(l.strip().split("=", 1) for l in open(ROOT + "/var-live/secrets.env") if "=" in l)
+# EVAL_SECRETS / EVAL_GW_TOKEN / EVAL_OUT point the same questions at another stack (the hosted copy, P32 in docs/VETTING.md)
+SEC = dict(l.strip().split("=", 1) for l in open(os.environ.get("EVAL_SECRETS", ROOT + "/var-live/secrets.env")) if "=" in l)
+R.TOK = os.environ.get("EVAL_GW_TOKEN", R.TOK)
 
 
 class _Keyed:
@@ -81,7 +83,7 @@ def grade(q, reply, calls):
     res["answer_matches"] = all(__import__("re").search(m, reply, __import__("re").I) for m in q.get("must", []))
     res["cites_source"] = all(__import__("re").search(s, reply) for s in q.get("sources", [])) if q["kind"] != "refusal" else True
     rows = {float(n) for n in __import__("re").findall(r"#row(\d+)", tool_text)}  # "file#row20" is a citation the number grader cannot see
-    stamp = __import__("re").compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?Z?( UTC)?")  # the agent may reformat the fetch time
+    stamp = __import__("re").compile(r"\d{4}-\d\d-\d\d(?:[T ]| at )\d\d:\d\d(:\d\d)?Z?( UTC)?")  # the agent may reformat the fetch time
     reply, tool_text = stamp.sub("", reply), stamp.sub("", tool_text)
     extra = {n for n in R.nums(reply) - R.nums(tool_text) - R.nums(q["q"]) - rows if not (n == int(n) and abs(n) <= 12) and abs(n) < 1900}
     res["numbers_grounded"] = not extra
@@ -96,7 +98,7 @@ def main():
     model = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else None
     if model:
         R.set_cell(model, "low")
-    out = os.path.join(ROOT, "eval", f"results_tau_live{'_' + model if model else ''}.jsonl")
+    out = os.environ.get("EVAL_OUT") or os.path.join(ROOT, "eval", f"results_tau_live{'_' + model if model else ''}.jsonl")
     for rep in range(reps):
         load()
         for q in QUESTIONS:
