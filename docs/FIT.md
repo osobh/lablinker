@@ -69,7 +69,7 @@ report. Every one waits for a person before anything is shared or changed.
 
 ### 4. How would OpenClaw be deployed?
 
-What runs today (direct): six agents in OpenClaw, each with its own skill, tools, limits and approval rules;
+What runs today (direct, locally and on the hosted copy since 2026-12-07, P28): six agents in OpenClaw, each with its own skill, tools, limits and approval rules;
 four run the upload pipeline stage by stage with a one-stage token, two answer questions. The gateway token
 stays server-side. People approve in the web app or by pasting a one-time code into chat; the agent relays it and
 the server records the person. If an agent fails, the checked code finishes the step and the log says so.
@@ -118,8 +118,7 @@ agreement check enforced by the server, identity not verified without Access: pa
   passed; the miss was one answer that opened with "Let me read the skill first", not a wrong number.
 - Extraction runs in the API process, not inside an OpenClaw worker; the sandbox for re-runs is not a security
   boundary; the audit log now redacts free text and codes but still names who asked and is readable by any signed-in
-  caller; an amd64 image builds and runs under emulation (not a native x86 run, and the prod compose is untested on
-  the host).
+  caller; the hosted copy runs the real agents on a native x86 host (P28), signed in with the Claude CLI login of one person's account.
 - Not yet done: the weekly job has run only by hand on the scratch gateway (its first scheduled firing is Monday
   2026-12-07 08:00 local), two browsers sharing one session, a cold-cache timing, and a human-timed comparison.
 - Co-mention links in the literature graph are not findings; the expression values say where a gene is enriched,

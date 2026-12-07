@@ -2,7 +2,7 @@
 
 Today the hosted copy answers with the built-in helper (`openclaw: configured False`, `LAB_PIPELINE_MODE=local`).
 This checklist adds a real OpenClaw gateway **on the same host**, so the hosted copy runs the real agents.
-Nothing here has been run on gw-05. Steps marked **verify** rest on something not yet observed.
+Run on gw-05 on 2026-12-07 (P28 in VETTING.md). What differed from the first draft of this page: the host had Node 22 and no sudo, so Node 24, OpenClaw and the Claude CLI went under `~/.local/node`; the repo files live in `~/lab-linker` (not `/opt`), with the config's paths rewritten by `sed` into a host-only copy; authentication is the Claude CLI login done by a person on the host (`ssh -t gw-05 claude`, then `/login`), not an API key; the gateway binds to the docker bridge (`gateway.bind custom`, `gateway.customBindHost 172.17.0.1`) as a systemd user service with linger; `ufw` needed `allow from <compose subnet> to 172.17.0.1 port 19002 proto tcp`; `.env` is copied to `src/.env` before `docker compose up -d --no-deps lablinker`. `openclaw config get` hides secrets, so read the gateway token from `~/.openclaw-lablinker/openclaw.json`.
 
 ## What connects to what
 
