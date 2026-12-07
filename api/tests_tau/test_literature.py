@@ -190,3 +190,50 @@ def test_the_built_in_helper_routes_literature_questions():
         assert out["mode"] == "local" and call["name"] == "find_literature"
         assert call["args"] == {"gene": "MAPT", "with_gene": "BIN1"}
         assert "PMID" in out["content"] or "also names BIN1" in out["content"]
+
+
+# --- snapshot refresh checks (P35): offline, on the committed copies and on deliberately broken ones -------------------
+
+def _refresh_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("refresh_snapshots", Path(__file__).resolve().parents[2] / "scripts" / "refresh_snapshots.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_committed_snapshots_pass_their_own_checks():
+    r = _refresh_module()
+    ref, lit = json.loads(r.REF.read_text()), json.loads(r.LIT.read_text())
+    assert r.check_refdata(ref, ref)[0] == []
+    assert r.check_literature(lit, lit)[0] == []
+
+
+def test_broken_snapshots_are_rejected():
+    import copy
+    r = _refresh_module()
+    ref, lit = json.loads(r.REF.read_text()), json.loads(r.LIT.read_text())
+    # a gene lost
+    bad = copy.deepcopy(ref)
+    bad["genes"].pop(next(iter(bad["genes"])))
+    assert any("genes lost" in f for f in r.check_refdata(bad, ref)[0])
+    # a paper without a PubMed ID, and a link to a paper that is not there
+    bad = copy.deepcopy(lit)
+    k = next(iter(bad["papers"]))
+    bad["papers"][k]["pmid"] = ""
+    assert any("PubMed ID" in f for f in r.check_literature(bad, lit)[0])
+    bad = copy.deepcopy(lit)
+    bad["genes"][next(iter(bad["genes"]))]["pmids"].append("99999999")
+    assert any("not in the paper list" in f for f in r.check_literature(bad, lit)[0])
+    # a gene link without its supporting sentence
+    bad = copy.deepcopy(lit)
+    p = next(p for p in bad["papers"].values() if p["mentions"])
+    p["mentions"][0]["evidence"] = ""
+    assert any("supporting sentence" in f for f in r.check_literature(bad, lit)[0])
+    # more than 20% of the papers gone
+    bad = copy.deepcopy(lit)
+    for key in list(bad["papers"])[: len(bad["papers"]) // 4 + 1]:
+        bad["papers"].pop(key)
+    for g in bad["genes"].values():
+        g["pmids"] = [p for p in g["pmids"] if p in bad["papers"]]
+    assert any("dropped" in f for f in r.check_literature(bad, lit)[0])

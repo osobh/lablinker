@@ -48,13 +48,14 @@ def source_for(filename: str) -> tuple[str, dict] | None:
 
 
 def canonical_id(spec: dict, raw: str) -> str | None:
-    m = re.match(spec["id_pattern"], (raw or "").strip())
+    # re.ASCII: `\d` must not match fullwidth or other-script digits ("sub-０６５１"), which look like a real ID but are a different string
+    m = re.match(spec["id_pattern"], (raw or "").strip(), re.ASCII)
     return m.group(1) if m else None
 
 
 def guess_id(raw: str, known: set[str]) -> str | None:
     """A single plausible subject for an ID that does not fit: its digits, padded to 4. None if not exactly one."""
-    digits = re.findall(r"\d+", raw or "")
+    digits = re.findall(r"\d+", raw or "", re.ASCII)
     if len(digits) != 1:
         return None
     cand = digits[0].zfill(4)

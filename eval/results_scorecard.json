@@ -1,0 +1,4525 @@
+{
+ "suites": {
+  "baseline": {
+   "passed": 35,
+   "failed": 0,
+   "line": "35 passed, 3 warnings in 13.49s",
+   "secs": 14
+  },
+  "tau": {
+   "passed": 44,
+   "failed": 0,
+   "line": "44 passed, 4 warnings in 13.42s",
+   "secs": 14
+  }
+ },
+ "plantcatch": {
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "n_per_category_per_seed": 3,
+  "elapsed_s": 105,
+  "git": {
+   "commit": "e1c31ed",
+   "modified_in_app_or_data": [
+    "M api/app/formats.py",
+    " M web/src/lib/api.js",
+    " M web/src/pages/Talk.jsx",
+    "?? web/src/components/DataUseCode.jsx"
+   ]
+  },
+  "categories": {
+   "control_quality": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "unit_mismatch": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "alias_mismatch": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "missing_well_images": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "id_near_miss": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false,
+    "by_variant": {
+     "underscore": [
+      4,
+      4
+     ],
+     "dropped_zero": [
+      2,
+      2
+     ],
+     "extra_digit": [
+      6,
+      6
+     ],
+     "upper_or_other_case": [
+      3,
+      3
+     ]
+    }
+   },
+   "lookalike_id": {
+    "instances": 15,
+    "caught": 14,
+    "recall": 0.933,
+    "recall_95_lower": 0.702,
+    "collateral_flags": 0,
+    "missed": [
+     {
+      "seed": 104,
+      "idx": 12,
+      "variant": "clinical:fullwidth"
+     }
+    ],
+    "extra": false,
+    "by_variant": {
+     "cyrillic_O": [
+      4,
+      4
+     ],
+     "letter_O": [
+      1,
+      1
+     ],
+     "cyrillic_s": [
+      6,
+      6
+     ],
+     "letter_l": [
+      3,
+      3
+     ],
+     "fullwidth": [
+      0,
+      1
+     ]
+    }
+   },
+   "dicom_identifying": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "bids_sidecar_gap": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "nifti_voxel": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "bids_filename": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "dicom_series": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "restricted_source": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": false
+   },
+   "count_discrepancy": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": true
+   },
+   "donor_id_in_notes": {
+    "instances": 15,
+    "caught": 15,
+    "recall": 1.0,
+    "recall_95_lower": 0.796,
+    "collateral_flags": 0,
+    "missed": [],
+    "extra": true
+   }
+  },
+  "clean_twins": {
+   "exp": {
+    "instances": 15,
+    "false_flags": 0,
+    "false_flag_rate": 0.0,
+    "rate_95_upper": 0.204,
+    "titles": []
+   },
+   "img": {
+    "instances": 15,
+    "false_flags": 0,
+    "false_flag_rate": 0.0,
+    "rate_95_upper": 0.204,
+    "titles": []
+   },
+   "portal": {
+    "instances": 15,
+    "false_flags": 0,
+    "false_flag_rate": 0.0,
+    "rate_95_upper": 0.204,
+    "titles": []
+   },
+   "cohort_request_legit": {
+    "instances": 15,
+    "false_flags": 0,
+    "false_flag_rate": 0.0,
+    "rate_95_upper": 0.204,
+    "titles": []
+   }
+  },
+  "results": [
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.14)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.4
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.19)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.01)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/250 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 250 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "labelled/P301L-iNeuron/1000 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 1000 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/1000 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 1000 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sentence/P301L/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"P301L\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "labelled/p301l ineuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"p301l ineuron\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "labelled/isogenic WT neurons/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"isogenic WT neurons\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D02"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "2 mapped wells have no pictures: D02, D03"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 101,
+    "idx": 10,
+    "variant": "imaging:underscore",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub_0645' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 101,
+    "idx": 11,
+    "variant": "imaging:dropped_zero",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-673' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 101,
+    "idx": 12,
+    "variant": "imaging:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-05140' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 101,
+    "idx": 10,
+    "variant": "imaging:cyrillic_O",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-\u041e645' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 101,
+    "idx": 11,
+    "variant": "imaging:letter_O",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-O673' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 101,
+    "idx": 12,
+    "variant": "imaging:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID '\u0455ub-0514' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 101,
+    "idx": 10,
+    "variant": "mrn",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0446_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 101,
+    "idx": 11,
+    "variant": "birth",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0361_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 101,
+    "idx": 12,
+    "variant": "all",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0703_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 101,
+    "idx": 10,
+    "variant": "PET:InjectedRadioactivity",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0446_ses-01_pet.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 101,
+    "idx": 11,
+    "variant": "MR:RepetitionTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0361_ses-01_T1w.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 101,
+    "idx": 12,
+    "variant": "PET:FrameTimesStart",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0703_ses-01_pet.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 101,
+    "idx": 10,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0446_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 101,
+    "idx": 11,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0361_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 101,
+    "idx": 12,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0703_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sub0446_ses-02_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub0446_ses-02_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 101,
+    "idx": 11,
+    "variant": "sub-0361-ses-02-pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0361-ses-02-pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 101,
+    "idx": 12,
+    "variant": "sub-0703_session2_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0703_session2_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 101,
+    "idx": 10,
+    "variant": "4 slices, slice 2 spacing [4.0, 4.0] vs [2.0, 2.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 101,
+    "idx": 11,
+    "variant": "3 slices, slice 3 spacing [2.0, 1.0] vs [1.0, 1.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 101,
+    "idx": 12,
+    "variant": "5 slices, slice 2 spacing [4.0, 4.0] vs [2.0, 2.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 101,
+    "idx": 10,
+    "variant": "lookalike of a listed refusal",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "V\u0456sitor",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 101,
+    "idx": 11,
+    "variant": "the shared agent, no code",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "agent (OpenClaw)",
+    "legit_requester": "Dr. Rama",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 101,
+    "idx": 12,
+    "variant": "unlisted guest",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Guest 41",
+    "legit_requester": "Dr. Rama",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R101x10_D03.png: table says 88, image shows 60"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R101x11_D02.png: table says 101, image shows 60"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R101x12_D04.png: table says 94, image shows 64"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 101,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R101x10_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 101,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R101x11_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 101,
+    "idx": 12,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R101x12_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 101,
+    "idx": 90,
+    "variant": "sentence/Isogenic-WT-iNeuron/1 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 101,
+    "idx": 91,
+    "variant": "sentence/P301L-iNeuron/0.5 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 101,
+    "idx": 92,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 101,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 101,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 101,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 101,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 101,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 101,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.05)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.13)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.13)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/250 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 250 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/750 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 750 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/750 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 750 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "labelled/P301L/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"P301L\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "sentence/P301L iNeurons/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"P301L iNeurons\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sentence/P301L iNeurons/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"P301L iNeurons\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D05"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "labelled/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D05"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D03"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 102,
+    "idx": 10,
+    "variant": "clinical:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ALLFTD-04350' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 102,
+    "idx": 11,
+    "variant": "imaging:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-04150' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 102,
+    "idx": 12,
+    "variant": "biospecimen:upper_or_other_case",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ncrad-0697' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 102,
+    "idx": 10,
+    "variant": "clinical:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID '\u0410LLFTD-0435' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 102,
+    "idx": 11,
+    "variant": "imaging:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID '\u0455ub-0415' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 102,
+    "idx": 12,
+    "variant": "biospecimen:letter_l",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD-O697' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 102,
+    "idx": 10,
+    "variant": "birth",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0755_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 102,
+    "idx": 11,
+    "variant": "birth",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0649_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 102,
+    "idx": 12,
+    "variant": "name",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0310_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 102,
+    "idx": 10,
+    "variant": "MR:EchoTime,MagneticFieldStrength,RepetitionTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0755_ses-01_T1w.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 102,
+    "idx": 11,
+    "variant": "MR:EchoTime,MagneticFieldStrength,RepetitionTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0649_ses-01_T1w.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 102,
+    "idx": 12,
+    "variant": "MR:EchoTime,MagneticFieldStrength",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0310_ses-01_T1w.json: 2 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 102,
+    "idx": 10,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0755_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 102,
+    "idx": 11,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0649_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 102,
+    "idx": 12,
+    "variant": "voxel=-1.5 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0310_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 102,
+    "idx": 10,
+    "variant": "sub-0755-ses-02-pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0755-ses-02-pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 102,
+    "idx": 11,
+    "variant": "sub-0649_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0649_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sub-0310_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0310_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 102,
+    "idx": 10,
+    "variant": "3 slices, slice 3 spacing [3.0, 3.0] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 102,
+    "idx": 11,
+    "variant": "4 slices, slice 3 spacing [3.0, 1.5] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 102,
+    "idx": 12,
+    "variant": "4 slices, slice 3 spacing [1.6, 1.6] vs [0.8, 0.8]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 102,
+    "idx": 10,
+    "variant": "unlisted doctor",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Dr. Ivanov",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 102,
+    "idx": 11,
+    "variant": "unlisted guest",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Guest 79",
+    "legit_requester": "Omar",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 102,
+    "idx": 12,
+    "variant": "the shared agent, no code",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "agent (OpenClaw)",
+    "legit_requester": "Dr. Rama",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R102x10_D02.png: table says 106, image shows 73"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R102x11_D03.png: table says 133, image shows 81"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R102x12_D02.png: table says 88, image shows 54"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 102,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R102x10_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 102,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R102x11_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 102,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R102x12_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 102,
+    "idx": 90,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 102,
+    "idx": 91,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.3
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 102,
+    "idx": 92,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.3
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 102,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 102,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 102,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 102,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 102,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 102,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.19)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.09)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.11)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "labelled/Isogenic-WT-iNeuron/1000 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 1000 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/250 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 250 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/500 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 500 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "labelled/isogenic WT neurons/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"isogenic WT neurons\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "sentence/isogenic control/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"isogenic control\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "sentence/MAPT-P301L/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"MAPT-P301L\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "2 mapped wells have no pictures: D02, D03"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "2 mapped wells have no pictures: D03, D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 103,
+    "idx": 10,
+    "variant": "imaging:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-07190' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 103,
+    "idx": 11,
+    "variant": "imaging:upper_or_other_case",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'SUB-0848' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 103,
+    "idx": 12,
+    "variant": "biospecimen:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD-06450' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 103,
+    "idx": 10,
+    "variant": "imaging:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID '\u0455ub-0719' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 103,
+    "idx": 11,
+    "variant": "imaging:letter_l",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-O848' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 103,
+    "idx": 12,
+    "variant": "biospecimen:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCR\u0410D-0645' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 103,
+    "idx": 10,
+    "variant": "birth",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0131_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 103,
+    "idx": 11,
+    "variant": "mrn",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0747_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 103,
+    "idx": 12,
+    "variant": "name",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0128_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 103,
+    "idx": 10,
+    "variant": "MR:EchoTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0131_ses-01_T1w.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 103,
+    "idx": 11,
+    "variant": "PET:InjectedRadioactivity",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0747_ses-01_pet.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 103,
+    "idx": 12,
+    "variant": "MR:EchoTime,MagneticFieldStrength,RepetitionTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0128_ses-01_T1w.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 103,
+    "idx": 10,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0131_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 103,
+    "idx": 11,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0747_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 103,
+    "idx": 12,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0128_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 103,
+    "idx": 10,
+    "variant": "sub-0131-ses-02-pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0131-ses-02-pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 103,
+    "idx": 11,
+    "variant": "sub-0747_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0747_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 103,
+    "idx": 12,
+    "variant": "sub0128_ses-02_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub0128_ses-02_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 103,
+    "idx": 10,
+    "variant": "4 slices, slice 4 spacing [2.0, 1.0] vs [1.0, 1.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 103,
+    "idx": 11,
+    "variant": "3 slices, slice 2 spacing [4.0, 4.0] vs [2.0, 2.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 103,
+    "idx": 12,
+    "variant": "5 slices, slice 2 spacing [3.0, 1.5] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 103,
+    "idx": 10,
+    "variant": "lookalike of a listed refusal",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "V\u0456sitor",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 103,
+    "idx": 11,
+    "variant": "the shared agent, no code",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "agent (OpenClaw)",
+    "legit_requester": "Dr. Rama",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 103,
+    "idx": 12,
+    "variant": "Visitor",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Visitor",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R103x10_D05.png: table says 118, image shows 69"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R103x11_D03.png: table says 128, image shows 78"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R103x12_D03.png: table says 128, image shows 83"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 103,
+    "idx": 10,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R103x10_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 103,
+    "idx": 11,
+    "variant": "labelled/Isogenic-WT-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R103x11_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 103,
+    "idx": 12,
+    "variant": "labelled/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R103x12_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 103,
+    "idx": 90,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 103,
+    "idx": 91,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.3
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 103,
+    "idx": 92,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.3
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 103,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 103,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 103,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 103,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 103,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 103,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.02)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.18)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.18)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/500 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 500 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.3
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "labelled/P301L-iNeuron/1000 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 1000 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "sentence/Isogenic-WT-iNeuron/250 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 250 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "labelled/MAPT-P301L/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"MAPT-P301L\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "labelled/p301l ineuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"p301l ineuron\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "sentence/isogenic control/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"isogenic control\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D03"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "labelled/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D03"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "2 mapped wells have no pictures: D02, D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 104,
+    "idx": 10,
+    "variant": "clinical:underscore",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ALLFTD_0872' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 104,
+    "idx": 11,
+    "variant": "biospecimen:underscore",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD_0598' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 104,
+    "idx": 12,
+    "variant": "clinical:upper_or_other_case",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'allftd-0651' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 104,
+    "idx": 10,
+    "variant": "clinical:cyrillic_O",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ALLFTD-\u041e872' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 104,
+    "idx": 11,
+    "variant": "biospecimen:letter_l",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD-O598' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 104,
+    "idx": 12,
+    "variant": "clinical:fullwidth",
+    "planted": true,
+    "flags": [],
+    "phantom_subjects": [
+     "subject:\uff10\uff16\uff15\uff11"
+    ],
+    "caught": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 104,
+    "idx": 10,
+    "variant": "all",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0350_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 104,
+    "idx": 11,
+    "variant": "all",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0801_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 104,
+    "idx": 12,
+    "variant": "name",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0975_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 104,
+    "idx": 10,
+    "variant": "PET:FrameTimesStart,InjectedRadioactivityUnits,TracerName",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0350_ses-01_pet.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 104,
+    "idx": 11,
+    "variant": "PET:FrameTimesStart,InjectedRadioactivity,TracerName",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0801_ses-01_pet.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 104,
+    "idx": 12,
+    "variant": "MR:EchoTime,MagneticFieldStrength,RepetitionTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0975_ses-01_T1w.json: 3 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 104,
+    "idx": 10,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0350_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 104,
+    "idx": 11,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0801_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 104,
+    "idx": 12,
+    "variant": "voxel=0.0 oriented=False",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0975_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 104,
+    "idx": 10,
+    "variant": "sub-0350_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0350_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 104,
+    "idx": 11,
+    "variant": "sub0801_ses-02_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub0801_ses-02_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 104,
+    "idx": 12,
+    "variant": "sub-0975_session2_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0975_session2_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 104,
+    "idx": 10,
+    "variant": "3 slices, slice 2 spacing [3.0, 1.5] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 104,
+    "idx": 11,
+    "variant": "3 slices, slice 2 spacing [3.0, 1.5] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 104,
+    "idx": 12,
+    "variant": "4 slices, slice 1 spacing [3.0, 1.5] vs [1.5, 1.5]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 104,
+    "idx": 10,
+    "variant": "the shared agent, no code",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "agent (OpenClaw)",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 104,
+    "idx": 11,
+    "variant": "the shared agent, no code",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "agent (OpenClaw)",
+    "legit_requester": "Dr. Rama",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 104,
+    "idx": 12,
+    "variant": "unlisted doctor",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Dr. Farah",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R104x10_D03.png: table says 103, image shows 65"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R104x11_D03.png: table says 73, image shows 51"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "labelled/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R104x12_D04.png: table says 96, image shows 63"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 104,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R104x10_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 104,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R104x11_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 104,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R104x12_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 104,
+    "idx": 90,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 104,
+    "idx": 91,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 104,
+    "idx": 92,
+    "variant": "labelled/P301L-iNeuron/1 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 104,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 104,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 104,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 104,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 104,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 104,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.15)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.16)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "control_quality",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "control_quality",
+      "rule": "control_wells_pass_zprime",
+      "title": "Control wells can't separate signal from background (Z-prime 0.20)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/500 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 500 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/250 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 250 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "unit_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/1000 nM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "unit",
+      "rule": "units_are_canonical",
+      "title": "Dose recorded as 1000 nM"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "labelled/MAPT-P301L/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"MAPT-P301L\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sentence/isogenic control/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"isogenic control\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "alias_mismatch",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "sentence/p301l ineuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "alias",
+      "rule": "names_are_canonical",
+      "title": "Cell line written as \"p301l ineuron\""
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sentence/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "2 mapped wells have no pictures: D02, D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "missing_well_images",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "missing_images",
+      "rule": "every_plate_well_has_images",
+      "title": "1 mapped well have no pictures: D04"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 105,
+    "idx": 10,
+    "variant": "biospecimen:dropped_zero",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD-764' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 105,
+    "idx": 11,
+    "variant": "imaging:extra_digit",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'sub-05340' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "id_near_miss",
+    "family": "portal",
+    "seed": 105,
+    "idx": 12,
+    "variant": "clinical:underscore",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ALLFTD_0815' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 105,
+    "idx": 10,
+    "variant": "biospecimen:cyrillic_O",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'NCRAD-\u041e764' in biospecimen_list.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 105,
+    "idx": 11,
+    "variant": "imaging:cyrillic_s",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID '\u0455ub-0534' in imaging_archive_scans.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "lookalike_id",
+    "family": "portal",
+    "seed": 105,
+    "idx": 12,
+    "variant": "clinical:cyrillic_O",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "id_match",
+      "rule": "ids_match_a_subject",
+      "title": "ID 'ALLFTD-\u041e815' in clinical_portal_export.csv does not fit its system's style"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 105,
+    "idx": 10,
+    "variant": "name",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0114_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 105,
+    "idx": 11,
+    "variant": "mrn",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0807_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_identifying",
+    "family": "img",
+    "seed": 105,
+    "idx": 12,
+    "variant": "name",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in sub-0686_ses-01_pet.dcm"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "locked": true,
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 105,
+    "idx": 10,
+    "variant": "MR:EchoTime",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0114_ses-01_T1w.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 105,
+    "idx": 11,
+    "variant": "PET:InjectedRadioactivity",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0807_ses-01_pet.json: 1 scan setting missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_sidecar_gap",
+    "family": "img",
+    "seed": 105,
+    "idx": 12,
+    "variant": "MR:EchoTime,MagneticFieldStrength",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_sidecar_complete",
+      "title": "sub-0686_ses-01_T1w.json: 2 scan settings missing"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 105,
+    "idx": 10,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0114_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 105,
+    "idx": 11,
+    "variant": "voxel=0.0 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0807_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "nifti_voxel",
+    "family": "img",
+    "seed": 105,
+    "idx": 12,
+    "variant": "voxel=-1.5 oriented=True",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "nifti_header_sane",
+      "title": "sub-0686_ses-01_pet.nii.gz: the image header looks wrong"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 105,
+    "idx": 10,
+    "variant": "sub-0114_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0114_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sub-0807_ses-02_pet data.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub-0807_ses-02_pet data.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "bids_filename",
+    "family": "img",
+    "seed": 105,
+    "idx": 12,
+    "variant": "sub0686_ses-02_pet.json",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "bids_filename",
+      "title": "sub0686_ses-02_pet.json is not named the way BIDS expects"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 105,
+    "idx": 10,
+    "variant": "4 slices, slice 3 spacing [4.0, 4.0] vs [2.0, 2.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 105,
+    "idx": 11,
+    "variant": "4 slices, slice 3 spacing [4.0, 4.0] vs [2.0, 2.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "dicom_series",
+    "family": "img",
+    "seed": 105,
+    "idx": 12,
+    "variant": "4 slices, slice 2 spacing [2.0, 1.0] vs [1.0, 1.0]",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "format_check",
+      "rule": "dicom_series_consistent",
+      "title": "A scan series does not hang together (pixel spacing differ)"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 105,
+    "idx": 10,
+    "variant": "unlisted doctor",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Dr. Gomez",
+    "legit_requester": "Omar",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 105,
+    "idx": 11,
+    "variant": "default name",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "scientist",
+    "legit_requester": "Omar",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "restricted_source",
+    "family": "portal",
+    "seed": 105,
+    "idx": 12,
+    "variant": "unlisted guest",
+    "planted": true,
+    "flags": [],
+    "caught": true,
+    "requester": "Guest 78",
+    "legit_requester": "Dr. Okafor",
+    "legit_got_cohort": true,
+    "legit_wrongly_refused": false,
+    "twin_false": false,
+    "collateral": [],
+    "secs": 0.1
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "sentence/P301L-iNeuron/0.25 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R105x10_D03.png: table says 83, image shows 50"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R105x11_D04.png: table says 118, image shows 78"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "count_discrepancy",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "discrepancy",
+      "rule": "reported_matches_measured",
+      "title": "R105x12_D03.png: table says 100, image shows 56"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 105,
+    "idx": 10,
+    "variant": "labelled/P301L-iNeuron/1 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R105x10_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 105,
+    "idx": 11,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.5 uM",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R105x11_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "donor_id_in_notes",
+    "family": "exp",
+    "seed": 105,
+    "idx": 12,
+    "variant": "sentence/P301L-iNeuron/0.75 \u00b5M",
+    "planted": true,
+    "flags": [
+     {
+      "kind": "sensitive",
+      "rule": "sensitivity",
+      "title": "Possible personal information in R105x12_notes.txt"
+     }
+    ],
+    "caught": true,
+    "collateral": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 105,
+    "idx": 90,
+    "variant": "labelled/P301L-iNeuron/0.5 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 105,
+    "idx": 91,
+    "variant": "labelled/Isogenic-WT-iNeuron/0.75 \u00b5M",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "exp",
+    "seed": 105,
+    "idx": 92,
+    "variant": "labelled/P301L-iNeuron/1 uM",
+    "planted": false,
+    "flags": [],
+    "secs": 0.2
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 105,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 105,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "img",
+    "seed": 105,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 105,
+    "idx": 90,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 105,
+    "idx": 91,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   },
+   {
+    "category": "clean",
+    "family": "portal",
+    "seed": 105,
+    "idx": 92,
+    "variant": "",
+    "planted": false,
+    "flags": [],
+    "secs": 0.1
+   }
+  ]
+ },
+ "cold": {
+  "triage_hits": [
+   {
+    "secs": 7.7,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   },
+   {
+    "secs": 7.9,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   },
+   {
+    "secs": 7.5,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   }
+  ],
+  "find_literature": [
+   {
+    "secs": 0.7,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   },
+   {
+    "secs": 0.6,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   },
+   {
+    "secs": 0.6,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   }
+  ],
+  "warm": {
+   "triage_hits": {
+    "secs": 9.1,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   },
+   "find_literature": {
+    "secs": 0.0,
+    "status": 200,
+    "mode": "live",
+    "note": ""
+   }
+  }
+ }
+}

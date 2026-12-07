@@ -58,6 +58,12 @@ identifier leave the server.** `LAB_REFDATA=auto` (default) tries the live datab
 copy in `data/refdata_snapshot.json`, and every answer says which one it used. `scripts/refresh_refdata.py` remakes
 the copy. Tests and CI never use the network.
 
+**Refreshing the saved copies (`data/refdata_snapshot.json`, `data/literature_snapshot.json`).** `scripts/refresh_snapshots.sh`
+fetches both live into a scratch folder, checks them against the committed copies (no gene lost, at least 80% of the
+papers, every paper has its PubMed ID and every gene link its sentence) and prints what changed. It replaces the committed
+files only with `--apply`, and a person then reviews `git diff` and commits. It is safe to run weekly without `--apply`
+(for example from cron next to the weekly update); the API and the agents never write these files.
+
 ## Run it
 
 Requirements: Python 3.11+, Node 20+.

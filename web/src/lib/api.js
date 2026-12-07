@@ -23,6 +23,8 @@ export const post = (path, body) =>
   fetch(`/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify(body || {}) }).then(handle)
 
 export const authInfo = () => get('/auth')
+// A person who holds a data-use agreement gets a one-time code to paste in chat (the server decides, and says no otherwise).
+export const createDataUseCode = () => post('/grants/code')
 export async function login(name, password) {
   const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, password }) }).then(handle)
   setToken(res.token)

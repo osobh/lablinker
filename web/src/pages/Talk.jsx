@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import Chat from '../components/Chat'
 import ReviewQueue from '../components/ReviewQueue'
+import DataUseCode from '../components/DataUseCode'
 import { fileUrl } from '../lib/api'
 import { useLive, useLiveData } from '../lib/live'
 
@@ -53,6 +54,8 @@ export default function Talk() {
               </p>
             )}
           </section>
+
+          {status?.profile === 'tau' && <DataUseCode />}
 
           <section>
             <h2 className="panel-title">How it got that answer</h2>

@@ -20,6 +20,7 @@ import json
 import math
 import re
 import struct
+import zlib
 from dataclasses import dataclass
 
 from .ontology import ontology
@@ -42,6 +43,8 @@ _BIDS_KEYS = {"Modality", "RepetitionTime", "EchoTime", "TracerName", "InjectedR
 # BIDS names: sub-<label>[_ses-<label>][_key-<label>...]_<suffix>.<ext>. A file that does not follow it is
 # usually found by the next analysis tool, not by the person who named it, so it is raised at the door.
 DEFAULT_BIDS_NAME = r"^sub-[A-Za-z0-9]+(?:_ses-[A-Za-z0-9]+)?(?:_[a-z]+-[A-Za-z0-9]+)*_[A-Za-z0-9]+\.(?:json|nii|nii\.gz)$"
+# A settings file that applies to many scans: [<key>-<label>_...]<suffix>.json with no sub- entity.
+DEFAULT_BIDS_INHERITED = r"^(?!sub-)(?:[a-z]+-[A-Za-z0-9]+_)*[A-Za-z0-9]+\.json$"
 # Within one DICOM series every slice must agree on these (names as stored by describe()).
 DEFAULT_SERIES_MATCH = ["rows", "columns", "pixel_spacing", "orientation"]
 
@@ -62,9 +65,9 @@ def recognise(filename: str, data: bytes) -> Format | None:
     name = filename.lower()
     if name.endswith(".dcm") or data[128:132] == b"DICM":
         return Format("dicom", "DICOM scan")
-    if name.endswith(".nii.gz") and data[:2] == b"\x1f\x8b":
-        return Format("nifti", "NIfTI brain image")
-    if name.endswith(".nii") and len(data) >= 348 and 348 in (struct.unpack("<i", data[:4])[0], struct.unpack(">i", data[:4])[0]):
+    if name.endswith((".nii.gz", ".nii")):
+        # Named like a NIfTI image: always read as one, so an empty, truncated or mislabelled file is reported by
+        # nifti_header() instead of being stored without a word.
         return Format("nifti", "NIfTI brain image")
     if name.endswith(".json"):
         try:
@@ -105,6 +108,16 @@ def _dicom(data: bytes):
     return pydicom.dcmread(io.BytesIO(data), stop_before_pixels=True, force=True)
 
 
+# A real DICOM data set always carries at least one of these. pydicom's forgiving reader returns an almost empty
+# data set for a file it cannot parse (no preamble, odd leading bytes), which would look "clean": it is not.
+_DICOM_CORE = ("SOPClassUID", "SOPInstanceUID", "StudyInstanceUID", "SeriesInstanceUID", "Modality", "PatientName",
+               "PatientID", "Rows", "Columns", "StudyDate")
+
+
+def _dicom_plausible(ds) -> bool:
+    return any(kw in ds for kw in _DICOM_CORE)
+
+
 def dicom_identifiers(data: bytes) -> list[str]:
     """Names (never values) of header fields that carry identifying information. Empty means clean.
 
@@ -114,6 +127,8 @@ def dicom_identifiers(data: bytes) -> list[str]:
     try:
         ds = _dicom(data)
     except Exception:
+        return ["unreadable header"]
+    if not _dicom_plausible(ds):
         return ["unreadable header"]
     cfg = _cfg().get("dicom_identifying") or DICOM_IDENTIFYING
     found = [kw for kw in cfg if str(getattr(ds, kw, "") or "").strip()]
@@ -145,6 +160,10 @@ def bids_name_problem(filename: str) -> str | None:
     """Why a sidecar or NIfTI file name does not follow BIDS, or None."""
     if re.match(_cfg().get("bids_filename_regex", DEFAULT_BIDS_NAME), filename):
         return None
+    # BIDS lets a sidecar sit higher up the folder tree and apply to every matching file below it (the inheritance
+    # principle), so a settings file without sub-/ses- (task-rest_bold.json, T1w.json) is correct, not misnamed.
+    if filename.endswith(".json") and re.match(_cfg().get("bids_inherited_filename_regex", DEFAULT_BIDS_INHERITED), filename):
+        return None
     return ("the name should look like sub-<id>_ses-<id>_<suffix> (for example sub-0412_ses-01_pet.json), "
             "with no spaces or other separators")
 
@@ -152,21 +171,31 @@ def bids_name_problem(filename: str) -> str | None:
 # --- NIfTI: header sanity -------------------------------------------------------------
 
 def nifti_header(data: bytes) -> dict:
-    """Dimensions, voxel sizes and orientation codes from the first 348 bytes, plus anything that is wrong.
+    """Dimensions, voxel sizes and orientation codes from the header (NIfTI-1: 348 bytes, NIfTI-2: 540), plus
+    anything that is wrong.
 
     Reads the header only; the image is never decompressed beyond it. A header we cannot read is a problem."""
     try:
-        head = gzip.GzipFile(fileobj=io.BytesIO(data)).read(348) if data[:2] == b"\x1f\x8b" else data[:348]
-    except (OSError, EOFError):
+        head = gzip.GzipFile(fileobj=io.BytesIO(data)).read(540) if data[:2] == b"\x1f\x8b" else data[:540]
+    except (OSError, EOFError, zlib.error):
         return {"problems": ["the header could not be read"]}
-    if len(head) < 348:
-        return {"problems": ["the header is shorter than 348 bytes"]}
-    end = "<" if struct.unpack("<i", head[:4])[0] == 348 else ">" if struct.unpack(">i", head[:4])[0] == 348 else None
-    if end is None:
-        return {"problems": ["the header size field is not 348"]}
-    dim = struct.unpack(end + "8h", head[40:56])
-    pixdim = struct.unpack(end + "8f", head[76:108])
-    qform, sform = struct.unpack(end + "2h", head[252:256])
+    if len(head) < 4:
+        return {"problems": ["the file is empty or too short to hold a header"]}
+    size = {struct.unpack(e + "i", head[:4])[0]: e for e in "<>"}
+    version = 1 if 348 in size else 2 if 540 in size else None
+    if version is None:
+        return {"problems": ["the header size field is neither 348 (NIfTI-1) nor 540 (NIfTI-2)"]}
+    end = size[348 if version == 1 else 540]
+    if len(head) < (348 if version == 1 else 540):
+        return {"problems": [f"the header is shorter than {348 if version == 1 else 540} bytes"]}
+    if version == 1:
+        dim = struct.unpack(end + "8h", head[40:56])
+        pixdim = struct.unpack(end + "8f", head[76:108])
+        qform, sform = struct.unpack(end + "2h", head[252:256])
+    else:  # NIfTI-2: 64-bit dimensions, double voxel sizes, 32-bit orientation codes
+        dim = struct.unpack(end + "8q", head[16:80])
+        pixdim = struct.unpack(end + "8d", head[104:168])
+        qform, sform = struct.unpack(end + "2i", head[344:352])
     ndim = dim[0]
     problems = []
     if not 1 <= ndim <= 7 or any(d < 1 for d in dim[1:ndim + 1]):
@@ -177,7 +206,8 @@ def nifti_header(data: bytes) -> dict:
             problems.append("voxel size is zero or negative along axis " + ", ".join(str(i) for i in bad))
     if qform == 0 and sform == 0:
         problems.append("no orientation is stored (qform and sform codes are both 0), so left and right cannot be told apart")
-    return {"dim": list(dim[1:ndim + 1]) if 1 <= ndim <= 7 else [], "voxel_size": [round(float(x), 4) for x in pixdim[1:4]],
+    return {"nifti_version": version, "dim": list(dim[1:ndim + 1]) if 1 <= ndim <= 7 else [],
+            "voxel_size": [round(float(x), 4) for x in pixdim[1:4]],
             "qform_code": qform, "sform_code": sform, "problems": problems}
 
 
