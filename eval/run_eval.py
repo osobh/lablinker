@@ -18,6 +18,7 @@ def _token():  # the scratch profile's gateway token, read from its own file (ov
 
 
 TOK = _token()
+LAST_USAGE = None
 MODELS = {"haiku": "anthropic/claude-haiku-5-5", "sonnet": "anthropic/claude-sonnet-5-5", "opus": "anthropic/claude-opus-5-5"}
 NARRATION = re.compile(r"mcp__|load (their|the) schemas|ToolSearch|session and memory|recent session|tool schema|read the skill|load read tool|still checking|let me (check|look|load|read)", re.I)
 NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)", re.I | re.S)
@@ -94,6 +95,8 @@ def ask(q, model):
     except ValueError:
         j, reply = {}, f"HTTP {r.status_code} (not JSON) {r.text[:200]}"
     if not isinstance(j, dict): j = {}
+    global LAST_USAGE
+    LAST_USAGE = j.get("usage") if isinstance(j.get("usage"), dict) else None  # the gateway's own token counts (see docs/SCORECARD.md for what they mean)
     calls = []
     for h in httpx.get(API + "/api/agent-activity", params={"since": since}).json():
         name = h["path"].removeprefix("/api/tools/") if h["path"].startswith("/api/tools/") and h["method"] == "POST" else f"{h['method']} {h['path']}"
@@ -114,9 +117,15 @@ def main():
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--ids", nargs="*", default=[], help="only these question ids")
+    ap.add_argument("--questions", default=os.path.join(ROOT, "eval", "questions.json"),
+                    help="question file; if it has a .version.json next to it, the pin is checked first (eval/questions_v2.json adds panelist cases, P38)")
     ap.add_argument("--out", default=os.path.join(ROOT, "eval", "results.jsonl"))
     a = ap.parse_args()
-    qs = [q for q in json.load(open(os.path.join(ROOT, "eval", "questions.json"))) if a.split in ("all", q["split"])]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from frozen import load_set
+    import os.path as _p
+    _meta, allq = load_set(a.questions, check=_p.exists(a.questions.replace(".json", ".version.json")))  # a pinned set must be unchanged
+    qs = [q for q in allq if a.split in ("all", q["split"])]
     qs = [q for q in qs if not a.ids or q["id"] in a.ids]
     qs = qs[: a.limit] if a.limit else qs
     for cell in a.cells:
@@ -126,7 +135,7 @@ def main():
             for q in qs:
                 reply, lat, calls, shared, toks = ask(q, model)
                 res, extra = grade(q, reply, calls, shared)
-                row = {"cell": cell, "rep": rep, "id": q["id"], "split": q["split"], "kind": q["kind"], "lat": round(lat, 1), "tokens": toks,
+                row = {"cell": cell, "rep": rep, "id": q["id"], "split": q["split"], "kind": q["kind"], "lat": round(lat, 1), "tokens": toks, "usage": LAST_USAGE,
                        "checks": res, "pass": all(res.values()), "ungrounded": extra, "reply": reply}
                 rows.append(row); open(a.out, "a").write(json.dumps(row) + "\n")
                 print(f"{cell} r{rep} {q['id']} {lat:5.1f}s {'PASS' if row['pass'] else 'FAIL ' + ','.join(k for k, v in res.items() if not v)}", flush=True)

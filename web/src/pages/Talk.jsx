@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import Chat from '../components/Chat'
 import ReviewQueue from '../components/ReviewQueue'
 import DataUseCode from '../components/DataUseCode'
+import AnswerFeedback from '../components/AnswerFeedback'
 import { fileUrl } from '../lib/api'
 import { useLive, useLiveData } from '../lib/live'
 
@@ -37,7 +38,8 @@ export default function Talk() {
       </p>
 
       <div className="mt-7 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Chat prompts={status?.profile === 'tau' ? [...PROMPTS, ...TAU_PROMPTS] : PROMPTS} onReply={setLast} />
+        <Chat prompts={status?.profile === 'tau' ? [...PROMPTS, ...TAU_PROMPTS] : PROMPTS} onReply={setLast}
+          renderAfter={(m, question) => <AnswerFeedback question={question} answer={m.content} tools={(m.meta.tool_calls || []).map((t) => t.name)} sources={m.meta.sources || []} />} />
 
         <aside className="flex flex-col gap-7">
           <section>

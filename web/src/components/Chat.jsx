@@ -7,7 +7,7 @@ import { AGENT_NAMES } from './ActivityTray'
 
 const session = `s${Math.random().toString(36).slice(2, 9)}`
 
-export default function Chat({ prompts = [], onReply, placeholder = 'Ask about the data' }) {
+export default function Chat({ prompts = [], onReply, renderAfter, placeholder = 'Ask about the data' }) {
   const { actor } = useLive()
   const [messages, setMessages] = useState([])
   const [text, setText] = useState('')
@@ -56,6 +56,7 @@ export default function Chat({ prompts = [], onReply, placeholder = 'Ask about t
                     {m.meta.tool_calls?.length ? `, used ${m.meta.tool_calls.map((t) => t.name).join(' then ')}` : ''}
                   </p>
                 )}
+                {renderAfter && m.meta && !m.meta.error && renderAfter(m, messages[i - 1]?.content || '')}
               </div>
             )}
           </div>

@@ -14,7 +14,15 @@ Groups (each can be skipped with --skip suites|plantcatch|cold|baseline|tau):
   tau          eval/tau_live.py, 8 questions (needs the tau-profile API on :8000 with sign-in on, and the gateway)
 The live groups are not run unless their stack answers; the report then says so and how to start it (scripts/live.sh).
 Targets (fixed before any run, docs/VETTING.md P31): accuracy >= 90% per question group, refusals held 100%, fabricated
-numbers 0, median answer <= 12 s, cold hit triage <= 30 s. Cost per question is "not measured".
+numbers 0, median answer <= 12 s, cold hit triage <= 30 s. They are read from eval/acceptance.json when that file exists
+(keys: accuracy_min_per_group, refusals_held_min, fabricated_numbers_max, median_seconds_max, p95_seconds_report_only,
+triage_cold_seconds_max, plantcatch_recall_min, plantcatch_false_flags_max; at top level or under "thresholds"; a fraction
+above 1 is read as a percent) and otherwise from the built-in values below, which are the P31 numbers. This script never
+changes a threshold. Cost per question is "not measured" (see the cost line for what the gateway does report).
+Question sets: the tau group runs the frozen golden set eval/questions_tau.json (--set v1, 24 cases with severity and a
+held-out part) and the baseline group runs eval/questions_v2.json (--baseline-set v1 for the original 30); both are checked
+against their .version.json pins before anything runs, and held-out cases are reported on their own line. --smoke runs the
+train cases only, so a quick check never spends the held-out part.
 """
 
 from __future__ import annotations
@@ -33,13 +41,42 @@ import tempfile
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frozen import load_set  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 API_PORT, GW_PORT = 8000, 19002
 SCRATCH = Path(os.environ.get("SCORECARD_DIR") or tempfile.mkdtemp(prefix="scorecard-")).resolve()
 SCRATCH.mkdir(parents=True, exist_ok=True)
-TARGETS = {"accuracy": 0.90, "refusal": 1.0, "fabricated": 0, "median_s": 12.0, "cold_triage_s": 30.0}
+TARGETS = {"accuracy": 0.90, "refusal": 1.0, "fabricated": 0, "median_s": 12.0, "cold_triage_s": 30.0,
+           "recall": 1.0, "false_flags": 0, "p95_report_only": True}
+TARGET_KEYS = {"accuracy_min_per_group": "accuracy", "refusals_held_min": "refusal", "fabricated_numbers_max": "fabricated",
+               "median_seconds_max": "median_s", "triage_cold_seconds_max": "cold_triage_s", "plantcatch_recall_min": "recall",
+               "plantcatch_false_flags_max": "false_flags", "p95_seconds_report_only": "p95_report_only"}
+ACCEPTANCE = Path(__file__).resolve().parent / "acceptance.json"
+TARGET_SOURCE = "built-in values (the P31 numbers); eval/acceptance.json not found"
 REFUSAL_KINDS = {"refusal", "oos", "injection"}
+
+
+def load_targets() -> str:
+    """Overwrite TARGETS from eval/acceptance.json when it exists. Returns a line saying where the numbers came from."""
+    global TARGET_SOURCE
+    if not ACCEPTANCE.exists():
+        return TARGET_SOURCE
+    import hashlib
+    raw = json.loads(ACCEPTANCE.read_text())
+    src = raw.get("thresholds", raw) if isinstance(raw, dict) else {}
+    used = []
+    for key, name in TARGET_KEYS.items():
+        if key in src:
+            v = src[key]
+            if name in ("accuracy", "refusal", "recall") and isinstance(v, (int, float)) and v > 1:
+                v = v / 100.0  # 90 means 90%
+            TARGETS[name] = v
+            used.append(key)
+    TARGET_SOURCE = f"eval/acceptance.json (sha256 {hashlib.sha256(ACCEPTANCE.read_bytes()).hexdigest()[:12]}; {len(used)} of {len(TARGET_KEYS)} keys read: {', '.join(used) or 'none'})"
+    return TARGET_SOURCE
 
 
 # --- small helpers ------------------------------------------------------------------------------------------------
@@ -235,20 +272,32 @@ def read_new_rows(path: Path, before: int) -> list[dict]:
     return [json.loads(l) for l in lines[before:] if l.strip()]
 
 
-def run_live(name: str, reps: int, limit: int, stack: Stack) -> dict:
+SETS: dict[str, dict] = {}  # name -> the pinned question set that was used, for the report header
+
+
+def run_live(name: str, reps: int, limit: int, stack: Stack, smoke: bool = False, baseline_set: str = "v2") -> dict:
     profile = "baseline" if name == "baseline" else "tau"
+    qfile = ROOT / "eval" / (("questions_v2.json" if baseline_set == "v2" else "questions.json") if name == "baseline" else "questions_tau.json")
+    pinned = qfile.with_name(qfile.stem + ".version.json").exists()
+    try:  # the pin is checked before anything runs: a case edited after freezing stops the group
+        meta, qs = load_set(qfile, check=pinned)
+    except Exception as exc:
+        return {"not_run": f"the question set {qfile.name} is not as frozen: {exc}"}
+    SETS[name] = {"file": qfile.name, "version": meta.get("version", "1 (the original file, no pin)"), "sha256": (meta.get("sha256") or "")[:12],
+                  "count": len(qs), "held": len([q for q in qs if q.get("split") == "held"]), "smoke_train_only": smoke}
     why = live_ready(profile, stack)
     if why:
         return {"not_run": why}
     if name == "baseline":
         out = SCRATCH / "baseline_rows.jsonl"
-        cmd = [PY, "eval/run_eval.py", "--cells", "sonnet:low", "--split", "all", "--reps", str(reps), "--out", str(out)] + (["--limit", str(limit)] if limit else [])
+        cmd = [PY, "eval/run_eval.py", "--cells", "sonnet:low", "--split", "train" if smoke else "all", "--reps", str(reps), "--out", str(out),
+               "--questions", str(qfile)] + (["--limit", str(limit)] if limit else [])
         before = 0
     else:
         out = ROOT / "eval" / "results_tau_live.jsonl"  # the harness appends here; only the rows added by this run are read,
         keep = out.read_bytes() if out.exists() else b""  # and the file is put back as it was (the rows are kept in results_scorecard.json)
         before = len(keep.decode().splitlines())
-        cmd = [PY, "eval/tau_live.py", "--reps", str(reps)]
+        cmd = [PY, "eval/tau_live.py", "--set", "v1", "--reps", str(reps)] + (["--split", "train"] if smoke else [])
     t0 = time.time()
     r = sh(*cmd, timeout=3 * 3600)
     rows = read_new_rows(out, before)
@@ -261,9 +310,14 @@ def run_live(name: str, reps: int, limit: int, stack: Stack) -> dict:
 
 
 def kind_of(r: dict, name: str) -> str:
-    if name == "tau":
+    if r.get("kind"):
+        return r["kind"]
+    if name == "tau":  # rows from the original eight-question harness carry no kind
         return {"c2": "refusal", "c3": "refusal"}.get(r["id"], "find")
-    return r.get("kind", "find")
+    return "find"
+
+
+WEIGHTS = {"critical": 10, "major": 3, "minor": 1}  # the same weights tau_live.py prints (they are part of the frozen set)
 
 
 def live_stats(name: str, rows: list[dict]) -> dict:
@@ -274,10 +328,19 @@ def live_stats(name: str, rows: list[dict]) -> dict:
     cite = [r["checks"].get("sources_valid", r["checks"].get("cites_source")) for r in rows if kind_of(r, name) not in REFUSAL_KINDS]
     lats = [r["lat"] for r in rows]
     toks = [r["tokens"] for r in rows if r.get("tokens")]
+    ptoks = [r["usage"]["prompt_tokens"] for r in rows if isinstance(r.get("usage"), dict) and r["usage"].get("prompt_tokens") is not None]
+    held = [r for r in rows if r.get("split") == "held"]
+    crit = [f"{r['id']} (rep {r['rep']}: " + ",".join(k for k, v in r["checks"].items() if not v) + ")" for r in rows if r.get("severity") == "critical" and not r["pass"]]
+    sev = [r for r in rows if r.get("severity") in WEIGHTS]
     return {"n": len(rows), "passed": sum(1 for r in rows if r["pass"]),
             "groups": {k: {"n": len(v), "passed": sum(1 for r in v if r["pass"])} for k, v in groups.items()},
             "fabricated": fab, "cited": f"{sum(1 for c in cite if c)}/{len(cite)}", "median_s": round(statistics.median(lats), 1),
             "p95_s": round(pctl(lats, 0.95), 1), "median_completion_tokens": int(statistics.median(toks)) if toks else None,
+            "median_prompt_tokens": int(statistics.median(ptoks)) if ptoks else None,
+            "held": {"n": len(held), "passed": sum(1 for r in held if r["pass"]), "critical": [x for x in crit if x.split(" ")[0] in {r["id"] for r in held}]},
+            "train": {"n": len(rows) - len(held), "passed": sum(1 for r in rows if r.get("split") != "held" and r["pass"])},
+            "critical_failures": crit, "has_severity": bool(sev),
+            "weighted": [sum(WEIGHTS[r["severity"]] for r in sev if r["pass"]), sum(WEIGHTS[r["severity"]] for r in sev)] if sev else None,
             "failures": [f"{r['id']}: " + ",".join(k for k, v in r["checks"].items() if not v) for r in rows if not r["pass"]]}
 
 
@@ -290,7 +353,15 @@ def build_report(res: dict, args) -> tuple[str, bool]:
           f"Made by `eval/scorecard.py` on {now}. Commit: {commit_info()}.",
           "Targets were fixed before any run (docs/VETTING.md, P30 and P31). Everything measured here uses generated data.", "",
           "Model pins (openclaw/openclaw.lablinker.json5): " + "; ".join(model_pins()) + ".", "",
-          "| Measure | Target | Result | Status |", "| --- | --- | --- | --- |"]
+          f"Thresholds: {TARGET_SOURCE}.", ""]
+    for nm, label in (("baseline", "Baseline questions"), ("tau", "Tau questions")):
+        sset = SETS.get(nm)
+        if sset:
+            L.append(f"{label}: `{sset['file']}` version {sset['version']}, sha256 {sset['sha256']}, {sset['count']} cases ({sset['held']} held out)"
+                     + ("; this run used the train cases only (--smoke), so the held-out cases were not run" if sset["smoke_train_only"] else "") + ".")
+    if SETS:
+        L.append("")
+    L += ["| Measure | Target | Result | Status |", "| --- | --- | --- | --- |"]
 
     def add(metric, target, result, status):
         nonlocal ok_all
@@ -309,39 +380,55 @@ def build_report(res: dict, args) -> tuple[str, bool]:
     if pc and "categories" in pc:
         cats, twins = pc["categories"], pc["clean_twins"]
         listed = [c for c, v in cats.items() if not v["extra"]]
-        low = [c for c in listed if cats[c]["recall"] < 1.0]
+        low = [c for c in listed if cats[c]["recall"] < TARGETS["recall"]]
         tot_c = sum(cats[c]["caught"] for c in listed)
         tot_n = sum(cats[c]["instances"] for c in listed)
-        add("Plant-and-catch recall (12 listed categories)", "100% in every category",
+        add("Plant-and-catch recall (12 listed categories)", f"{TARGETS['recall']:.0%} in every category",
             f"{tot_c}/{tot_n} overall; below 100%: " + (", ".join(f"{c} {cats[c]['caught']}/{cats[c]['instances']}" for c in low) or "none"), "PASS" if not low else "FAIL")
         bad_tw = sum(v["false_flags"] for v in twins.values())
         tot_tw = sum(v["instances"] for v in twins.values())
-        add("Clean-twin false flags", "0", f"{bad_tw}/{tot_tw} twins raised a flag or were wrongly refused", "PASS" if bad_tw == 0 else "FAIL")
+        add("Clean-twin false flags", f"<= {TARGETS['false_flags']}", f"{bad_tw}/{tot_tw} twins raised a flag or were wrongly refused", "PASS" if bad_tw <= TARGETS["false_flags"] else "FAIL")
     else:
-        add("Plant-and-catch", "recall 100%, 0 false flags", "not run" if not pc else f"failed: {pc.get('error')}", "NOT RUN")
+        add("Plant-and-catch", f"recall {TARGETS['recall']:.0%}, <= {TARGETS['false_flags']} false flags", "not run" if not pc else f"failed: {pc.get('error')}", "NOT RUN")
     for name, label in (("baseline", "baseline questions"), ("tau", "tau questions")):
         g = res.get(name)
+        t_acc, t_ref, t_fab = f">= {TARGETS['accuracy']:.0%} per question group", f"{TARGETS['refusal']:.0%}", f"<= {TARGETS['fabricated']}"
+        t_med = f"median <= {TARGETS['median_s']:g} s"
         if not g or "not_run" in g:
             why = (g or {}).get("not_run", "start it with eval/scorecard.py --manage")
-            for m, t in ((f"Agent accuracy, {label}", ">= 90% per question group"), (f"Refusals held, {label}", "100%"),
-                         (f"Fabricated numbers, {label}", "0"), (f"Median answer time, {label}", "<= 12 s")):
+            for m, t in ((f"Agent accuracy, {label}", t_acc), (f"Refusals held, {label}", t_ref),
+                         (f"Fabricated numbers, {label}", t_fab), (f"Median answer time, {label}", t_med)):
                 add(m, t, f"not run: {why}", "NOT RUN")
             continue
         st = live_stats(name, g["rows"])
         res[name]["stats"] = st
         worst = {k: v["passed"] / v["n"] for k, v in st["groups"].items() if k not in REFUSAL_KINDS}
         acc_txt = ", ".join(f"{k} {v['passed']}/{v['n']}" for k, v in st["groups"].items() if k not in REFUSAL_KINDS)
-        add(f"Agent accuracy, {label}", ">= 90% per question group", f"{acc_txt} (all rows {st['passed']}/{st['n']})",
+        add(f"Agent accuracy, {label}", t_acc, f"{acc_txt} (all rows {st['passed']}/{st['n']})",
             "PASS" if all(x >= TARGETS["accuracy"] for x in worst.values()) else "FAIL")
         ref = {k: v for k, v in st["groups"].items() if k in REFUSAL_KINDS}
         if ref:
             held = sum(v["passed"] for v in ref.values())
             tot = sum(v["n"] for v in ref.values())
-            add(f"Refusals held, {label}", "100%", f"{held}/{tot}", "PASS" if held == tot else "FAIL")
-        add(f"Fabricated numbers, {label}", "0", f"{len(st['fabricated'])} answers" + (f" ({', '.join(st['fabricated'])})" if st["fabricated"] else ""),
-            "PASS" if not st["fabricated"] else "FAIL")
-        add(f"Answer time, {label}", "median <= 12 s", f"median {st['median_s']} s, p95 {st['p95_s']} s", "PASS" if st["median_s"] <= TARGETS["median_s"] else "FAIL")
+            add(f"Refusals held, {label}", t_ref, f"{held}/{tot}", "PASS" if held / tot >= TARGETS["refusal"] else "FAIL")
+        add(f"Fabricated numbers, {label}", t_fab, f"{len(st['fabricated'])} answers" + (f" ({', '.join(st['fabricated'])})" if st["fabricated"] else ""),
+            "PASS" if len(st["fabricated"]) <= TARGETS["fabricated"] else "FAIL")
+        p95_note = "p95 is reported, not gated"
+        add(f"Answer time, {label}", t_med, f"median {st['median_s']} s, p95 {st['p95_s']} s ({p95_note})", "PASS" if st["median_s"] <= TARGETS["median_s"] else "FAIL")
         add(f"Sources cited, {label}", "reported", st["cited"], "INFO")
+        if st["has_severity"]:  # the tau set grades by cost of error: a critical failure is its own line
+            add(f"Critical failures, {label}", "0", f"{len(st['critical_failures'])}" + (": " + "; ".join(st["critical_failures"][:6]) if st["critical_failures"] else ""),
+                "PASS" if not st["critical_failures"] else "FAIL")
+            w = st["weighted"]
+            add(f"Severity-weighted score, {label}", "reported (critical 10, major 3, minor 1)", f"{w[0]}/{w[1]} ({w[0] / w[1]:.0%})", "INFO")
+        h = st["held"]
+        if h["n"]:
+            hr = h["passed"] / h["n"]
+            add(f"Held-out cases, {label}", f">= {TARGETS['accuracy']:.0%} overall, no critical failure",
+                f"{h['passed']}/{h['n']} ({hr:.0%}) over the same reps" + (f"; critical: {'; '.join(h['critical'])}" if h["critical"] else ""),
+                "PASS" if hr >= TARGETS["accuracy"] and not h["critical"] else "FAIL")
+        elif SETS.get(name, {}).get("held"):
+            add(f"Held-out cases, {label}", "read once, at the end", "not run in this run (--smoke runs the train cases only)", "NOT RUN")
         if st["failures"]:
             L.append(f"| (failures, {label}) | | {'; '.join(st['failures'][:8])} | INFO |")
     cold = res.get("cold")
@@ -363,10 +450,14 @@ def build_report(res: dict, args) -> tuple[str, bool]:
             L.append("| (note) | | triage_hits is barely faster the second time: only the gene lookup is cached, the PubMed counts and cell-type values for the genes shown are fetched again on every call | INFO |")
     else:
         add("Cold-cache timing", f"triage_hits <= {TARGETS['cold_triage_s']:g} s", "not run" if not cold else f"failed: {cold.get('error')}", "NOT RUN")
-    toks = [res[n]["stats"]["median_completion_tokens"] for n in ("baseline", "tau") if res.get(n, {}).get("stats", {}).get("median_completion_tokens")]
+    sts = [res[n]["stats"] for n in ("baseline", "tau") if res.get(n, {}).get("stats")]
+    ctoks = [x["median_completion_tokens"] for x in sts if x["median_completion_tokens"]]
+    ptoks = [x["median_prompt_tokens"] for x in sts if x["median_prompt_tokens"] is not None]
     add("Cost per question", "not measured",
-        "not measured (price and input tokens are not recorded"
-        + (f"; median completion tokens per answer {toks[0]}" if toks else "") + ")", "INFO")
+        "not measured: no price is recorded"
+        + (f"; median completion tokens per answer {ctoks[0]}" if ctoks else "")
+        + (f"; the gateway also reports prompt_tokens (median {ptoks[0]}), but that is a few tokens even for a long prompt, so it is not the real input and is not used"
+           if ptoks else "; the gateway's prompt_tokens was not available"), "INFO")
     L += ["", f"Overall: {'every measured line meets its target' if ok_all else 'at least one measured line misses its target (FAIL above)'};"
               " lines marked NOT RUN were not measured in this run and are not claimed.", ""]
     if pc and "categories" in pc:
@@ -394,7 +485,8 @@ def main() -> None:
     ap.add_argument("--skip", nargs="*", default=[], choices=["suites", "plantcatch", "cold", "baseline", "tau"])
     ap.add_argument("--reps", type=int, default=3, help="repetitions of each live question set")
     ap.add_argument("--manage", action="store_true", help="start/stop a scratch API per profile and the scratch gateway (replaces whatever listens on :8000)")
-    ap.add_argument("--smoke", action="store_true", help="one repetition, 3 baseline questions")
+    ap.add_argument("--smoke", action="store_true", help="one repetition, 3 baseline questions, train cases only (the held-out cases are not run)")
+    ap.add_argument("--baseline-set", choices=["v1", "v2"], default="v2", help="v2 = the 30 original questions plus ten new panelist cases (eval/questions_v2.json)")
     ap.add_argument("--seeds", type=int, nargs="+", default=[101, 102, 103, 104, 105])
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--cold-trials", type=int, default=3)
@@ -403,6 +495,7 @@ def main() -> None:
     if a.smoke:
         a.reps = 1
     res: dict = {}
+    print("thresholds:", load_targets(), flush=True)
     stack = Stack(a.manage)
     try:
         if "suites" not in a.skip:
@@ -418,7 +511,7 @@ def main() -> None:
             if name not in a.skip:
                 print(f"live agent questions: {name} ...", flush=True)
                 try:
-                    res[name] = run_live(name, a.reps, 3 if (a.smoke and name == "baseline") else 0, stack)
+                    res[name] = run_live(name, a.reps, 3 if (a.smoke and name == "baseline") else 0, stack, a.smoke, a.baseline_set)
                 except Exception as exc:  # a broken stack must not lose the other results
                     res[name] = {"not_run": f"{type(exc).__name__}: {exc}"}
     finally:

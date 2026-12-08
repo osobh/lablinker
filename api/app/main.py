@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 
-from . import auth, cohort, db, events, extract, guard, jobs, openclaw, pipeline, review, tools
+from . import auth, cohort, db, events, extract, feedback, guard, jobs, openclaw, pipeline, review, tools
 from .agents import AGENTS
 from .config import ROOT, settings
 from .ontology import ontology
@@ -450,6 +450,20 @@ class ChatRequest(BaseModel):
 def chat(body: ChatRequest, who: auth.Principal = Depends(auth.human)) -> dict:
     actor = body.actor if who.kind == "open" else who.name
     return openclaw.chat(body.messages, body.session, body.agent, actor)
+
+
+@app.post("/api/feedback")
+def give_feedback(body: feedback.Feedback, who: auth.Principal = Depends(auth.human)) -> dict:
+    """A signed-in person says whether an answer was right; the reviewer is the login, never a name in the body."""
+    row = feedback.record(body, who.name)
+    return {"ok": True, "reviewer": row["reviewer"], "verdict": row["verdict"]}
+
+
+@app.get("/api/feedback")
+def list_feedback(who: auth.Principal = Depends(auth.human)) -> list[dict]:
+    # answers can quote a source behind a data-use agreement, so a person sees only their own verdicts here;
+    # the file itself is read by the export script on the server
+    return [r for r in feedback.all_rows() if r["reviewer"] == who.name]
 
 
 @app.get("/api/events")

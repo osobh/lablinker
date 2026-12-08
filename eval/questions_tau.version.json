@@ -1,0 +1,38 @@
+{
+ "name": "tau golden set",
+ "version": "1",
+ "date": "2026-12-07",
+ "file": "eval/questions_tau.json",
+ "sha256": "78aa3b44c4b93b815dbb5c07d1ee321c9229e733d6cd887ef8fde5733fd6ab2c",
+ "count": 24,
+ "held_out": [
+  "k2",
+  "m1",
+  "l3",
+  "x2",
+  "t2",
+  "c5",
+  "cr1",
+  "cr4"
+ ],
+ "train": [
+  "p1",
+  "p2",
+  "c1",
+  "c2",
+  "c3",
+  "l1",
+  "x1",
+  "t1",
+  "p3",
+  "k1",
+  "k3",
+  "c4",
+  "cr2",
+  "cr3",
+  "cr6",
+  "cr5"
+ ],
+ "split_chosen": "before any agent run: held-out = new cases never run (k2 m1 l3 x2 t2 c5 cr1 cr4); the original eight and the later train cases were run or tuned before this set existed",
+ "rule": "Frozen. Any change to a case, a pattern or the severity weights needs a new version (file + version file), and results from two versions are not compared without re-scoring both. The held-out part is run once, at the end, never for tuning."
+}
