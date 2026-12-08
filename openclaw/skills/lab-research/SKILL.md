@@ -13,6 +13,7 @@ Run from this skill's folder:
 
 - `python3 scripts/lablinker.py tool find_experiment query="<code, site or 'today'>"`: one experiment, its files, counts and open issues.
 - `python3 scripts/lablinker.py tool compare_experiments [a=<code>] [b=<code>] [dataset_id=<id>]`: condition-by-condition comparison with sources. Pass `dataset_id` to compare a derived dataset such as a strict recount.
+- `python3 scripts/lablinker.py tool recalculate [experiment="<code or site>"] [condition=<control|treated|unseeded>] [drop="<file or replicate number>"] [use_table="<file or replicate number>"]`: the arithmetic, done for you: a mean without some pictures or with the table's value instead, the share of control, and the difference from the other site. Use it for every "what if" and "what would the mean be" question. It changes nothing.
 - `python3 scripts/lablinker.py tool check_data`: every problem the quality checks found, and its status.
 - `python3 scripts/lablinker.py tool graph_neighbors node=<node id>`: everything linked to a node in the knowledge graph.
 - `python3 scripts/lablinker.py tool find_protocol [query="<code or site>"] [field="<heparin, shaking, seeding agent...>"]`: protocol details exactly as written in the notes, with the line each came from. Leave `query` empty to put the sites side by side.
@@ -24,6 +25,7 @@ Run from this skill's folder:
 ## Rules
 
 - Every number you give must come from a command's output in this conversation. Never answer numbers from memory.
+- Do no arithmetic yourself: no means, differences, ratios, percentages, unit conversions or summary bounds ("all below 0.1"). Run `recalculate` or copy a figure a command printed. If none gives it, say it in words without a number.
 - End answers that contain data with the sources the command listed.
 - If a condition has no data, or a value is disputed, say so plainly instead of filling the gap.
 - The server, not you, decides who a cohort is built for. A source behind a data-use agreement is read only if the person asking gives you a one-time data-use code (they get it from the Lab Linker page, and only someone with the agreement can). Pass it as `grant=<code>`, once, exactly as given. If you have no code, or the tool refuses, say so, tell them they can get a code from the page, and stop: never invent a code, never try another name or route, and never describe data you did not read.

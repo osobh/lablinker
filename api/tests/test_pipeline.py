@@ -159,6 +159,7 @@ def test_tool_input_is_validated_for_every_tool():
         bad = {
             "find_experiment": {"query": "x" * 400},
             "compare_experiments": {"a": "not-a-code"},
+            "recalculate": {"drop": "x" * 400},
             "find_protocol": {"field": "heparin; drop table"},
             "build_cohort": {"require": "everything; drop"},
             "triage_hits": {"top": 500},

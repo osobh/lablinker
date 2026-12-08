@@ -43,6 +43,13 @@ class CompareExperiments(_Args):
     dataset_id: Optional[str] = Field(None, pattern=r"^ds_[0-9a-f]{6,}$")
 
 
+class Recalculate(_Args):
+    experiment: str = Field("", max_length=80)
+    condition: str = Field("treated", max_length=40)
+    drop: str = Field("", max_length=200)
+    use_table: str = Field("", max_length=200)
+
+
 class FindProtocol(_Args):
     query: str = Field("", max_length=300)
     field: str = Field("", max_length=60, pattern=r"^[A-Za-z _-]*$")
@@ -87,6 +94,7 @@ class RunRecount(_Args):
 INPUT_MODELS: dict[str, type[_Args]] = {
     "find_experiment": FindExperiment,
     "compare_experiments": CompareExperiments,
+    "recalculate": Recalculate,
     "find_protocol": FindProtocol,
     "build_cohort": BuildCohort,
     "triage_hits": TriageHits,

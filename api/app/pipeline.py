@@ -513,7 +513,7 @@ def quality(code: str, file_ids: list[str]) -> None:
         raise_flag(kind="unit", rule="units_are_canonical", severity="info", agent=agent,
                    title=f"Dose recorded as {exp['dose_raw']}",
                    detail=f"Other sites record dose in {exp['dose_unit']}. {exp['dose_raw']} is "
-                          f"{exp['dose_value']:g} {exp['dose_unit']}.",
+                          f"{exp['dose_value']:g} {exp['dose_unit']}" + (" (1 µM = 1000 nM)." if "M" in str(exp['dose_unit']) else "."),
                    target=exp_id, proposal={"action": "apply_correction", "field": "dose",
                                             "from": exp["dose_raw"], "to": f"{exp['dose_value']:g} {exp['dose_unit']}",
                                             "summary": f"Convert to {exp['dose_value']:g} {exp['dose_unit']}"})

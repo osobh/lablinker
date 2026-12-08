@@ -76,6 +76,20 @@ def _counts(code: str, method: str = "image_count", dataset_id: str | None = Non
     return out
 
 
+def _dose(e: dict) -> str:
+    """The dose with its other unit spelled out, so an agent never converts it itself."""
+    v, unit = e.get("dose_value"), e.get("dose_unit")
+    if v is None:
+        return "an unrecorded dose"
+    return f"{v:g} {unit}" + (f" (= {v * 1000:g} nM; 1 µM = 1000 nM)" if unit in ("µM", "uM", "μM") else "")
+
+
+def _share_of_control(means: dict) -> list[str]:
+    """Each other condition as a share of the control mean, already worked out."""
+    base = means.get("control")
+    return [f"{cond} is {m / base * 100:.0f}% of control" for cond, m in means.items() if base and cond != "control" and m is not None]
+
+
 def find_experiment(query: str = "") -> dict:
     e = _pick(query)
     if not e:
@@ -90,12 +104,15 @@ def find_experiment(query: str = "") -> dict:
     flags += file_flags
     lines = [f"**{e['code']}** (Site {e['site']}, {e['date']}, scientist {e.get('scientist') or 'unknown'})",
              f"- {e.get('cell_line')} cells treated with {e.get('treatment')} at "
-             f"{e.get('dose_value'):g} {e.get('dose_unit')} for {e.get('incubation_h'):g} h"
+             f"{_dose(e)} for {e.get('incubation_h'):g} h"
              + (f" (recorded as {e['dose_raw']})" if e.get('dose_status') == 'pending' else "")]
     for cond, ms in counts.items():
         vals = [m["value"] for m in ms]
         detail = ", ".join("%s %g" % (m["source_file"], m["value"]) for m in ms)
         lines.append(f"- {cond}: {len(vals)} images, {mean(vals):.1f} cells per field on average ({detail})")
+    shares = _share_of_control({c: mean([m["value"] for m in ms]) for c, ms in counts.items()})
+    if shares:
+        lines.append("- " + "; ".join(shares))
     for cond in e.get("conditions", []):
         if cond not in counts:
             lines.append(f"- {cond}: named in the notes, but no images uploaded")
@@ -144,8 +161,7 @@ def compare_experiments(a: str = "", b: str = "", dataset_id: str | None = None)
              f"using {label}:"]
     if linked:
         lines.append(f"- Protocol link between them: {linked['status']}")
-    lines.append(f"- Both used {ea.get('cell_line')} + {ea.get('treatment')} at {ea.get('dose_value'):g} "
-                 f"{ea.get('dose_unit')} for {ea.get('incubation_h'):g} h"
+    lines.append(f"- Both used {ea.get('cell_line')} + {ea.get('treatment')} at {_dose(ea)} for {ea.get('incubation_h'):g} h"
                  if ea.get('dose_value') is not None and ea.get('incubation_h') is not None  # two blanks are not a match
                  and (ea.get('dose_value'), ea.get('cell_line')) == (eb.get('dose_value'), eb.get('cell_line'))
                  else "- The protocols differ or are not fully written down; read the comparison with care")
@@ -313,6 +329,78 @@ def find_literature(gene: str = "", with_gene: str = "", top: int = 5) -> dict:
     return literature.find(gene, with_gene, top)
 
 
+def _chosen(spec: str, images: list[dict]) -> tuple[list[str], list[str]]:
+    """'B_tx_3.png', 'B_tx_3' or a replicate number -> image file names; second list is what matched nothing."""
+    found, unknown = [], []
+    for item in [x.strip() for x in (spec or "").split(",") if x.strip()]:
+        hit = [m["source_file"] for m in images
+               if item.lower() in (m["source_file"].lower(), m["source_file"].rsplit(".", 1)[0].lower(), str(m["replicate"]))]
+        found += hit
+        unknown += [] if hit else [item]
+    return found, unknown
+
+
+def recalculate(experiment: str = "", condition: str = "treated", drop: str = "", use_table: str = "") -> dict:
+    """What-if arithmetic on image counts, done in code. It reads only; no record changes."""
+    exps = _experiments()
+    usable = [x for x in exps if _counts(x["code"])]
+    e = _pick(experiment) if experiment else (usable[-1] if usable else None)
+    if not e:
+        return _no_match(experiment) if experiment else {"answer": "No pictures have been counted yet.", "data": {}, "sources": []}
+    counts = _counts(e["code"])
+    cond = ontology.resolve("conditions", condition).canonical or condition
+    images = counts.get(cond, [])
+    if not images:
+        return {"answer": f"{e['code']} has no counted pictures for '{condition[:40]}'. It has: {', '.join(counts) or 'none'}.",
+                "data": {}, "sources": []}
+    dropped, bad_drop = _chosen(drop, images)
+    swapped, bad_swap = _chosen(use_table, images)
+    table = {m["source_file"]: m for m in db.query(
+        "SELECT * FROM measurements WHERE experiment = ? AND method = 'reported_table' AND condition = ?", [e["code"], cond])}
+    bad_swap += [f for f in swapped if f not in table]
+    if bad_drop or bad_swap:
+        return {"answer": f"Nothing was calculated: no match for {', '.join(bad_drop + bad_swap)}. "
+                          f"Pictures in {e['code']} {cond}: {', '.join(m['source_file'] for m in images)}.", "data": {}, "sources": []}
+    recorded = mean([m["value"] for m in images])
+    values = [table[m["source_file"]]["value"] if m["source_file"] in swapped else m["value"]
+              for m in images if m["source_file"] not in dropped]
+    if not values:
+        return {"answer": "Nothing was calculated: that would drop every picture in the condition.", "data": {}, "sources": []}
+    new = mean(values)
+    changed = bool(dropped or swapped)
+    what = "; ".join([f"without {f}" for f in dropped] +
+                     [f"using the table's {table[f]['value']:g} for {f}" for f in swapped if f not in dropped])
+    lines = [f"Calculation for **{e['code']}** (Site {e['site']}), {cond}. Nothing in the records is changed.",
+             "- Pictures: " + ", ".join(f"{m['source_file']} {m['value']:g}" for m in images),
+             f"- As recorded (image counts): {recorded:.1f} cells per field, n={len(images)}"]
+    differ = [f"{f} table {t['value']:g}, picture {m['value']:g}" for m in images for f, t in table.items()
+              if f == m["source_file"] and t["value"] != m["value"]]
+    if differ:
+        lines.append("- Where the table and the picture disagree: " + "; ".join(differ))
+    if changed:
+        lines.append(f"- What if ({what}): {new:.1f} cells per field, n={len(values)} ({(new - recorded) / recorded * 100:+.1f}% against as recorded)")
+    control = counts.get("control")
+    if control and cond != "control":
+        base = mean([m["value"] for m in control])
+        lines.append(f"- As a share of this experiment's control ({base:.1f}): {recorded / base * 100:.0f}% as recorded"
+                     + (f", {new / base * 100:.0f}% in the what-if" if changed else ""))
+    for other in [x for x in usable if x["code"] != e["code"] and x["site"] != e["site"]][:1]:
+        theirs = _counts(other["code"]).get(cond)
+        if theirs:
+            ref = mean([m["value"] for m in theirs])
+            # the same convention as compare_experiments: the later experiment measured against the earlier one
+            mine_later = (e["date"], e["code"]) >= (other["date"], other["code"])
+            diff = lambda v: ((v - ref) / ref if mine_later else (ref - v) / v) * 100
+            pair = f"{e['code']} vs {other['code']}" if mine_later else f"{other['code']} vs {e['code']}"
+            lines.append(f"- {other['code']} {cond} is {ref:.1f} (n={len(theirs)}). {pair}: {diff(recorded):+.1f}% as recorded"
+                         + (f", {diff(new):+.1f}% in the what-if" if changed else ""))
+    if dropped:
+        lines.append("- Dropping a picture needs a reason written down before looking at the result; a cleaner number is not a reason.")
+    sources = [m["source_file"] for m in images]
+    return {"answer": "\n".join(lines), "data": {"experiment": e["code"], "condition": cond, "recorded": round(recorded, 1),
+                                                 "what_if": round(new, 1) if changed else None}, "sources": sources}
+
+
 def check_data() -> dict:
     flags = db.query("SELECT * FROM flags ORDER BY created_at")
     open_flags = [f for f in flags if f["status"] == "open"]
@@ -411,6 +499,12 @@ TOOLS: dict[str, dict] = {
     "compare_experiments": {"fn": compare_experiments, "description": "Compare two experiments condition by condition, with sources.",
                             "params": {"a": "First experiment (default: latest)", "b": "Second experiment (default: other site)",
                                        "dataset_id": "Optional derived dataset to compare instead"}},
+    "recalculate": {"fn": recalculate,
+                    "description": "Do the arithmetic on image counts: a mean without some pictures or with the table's value, shares of control, differences. Reads only.",
+                    "params": {"experiment": "Experiment code or a site ('Site B'); default: latest with pictures",
+                               "condition": "control, treated (default) or unseeded",
+                               "drop": "Pictures to leave out: file names or replicate numbers, comma-separated",
+                               "use_table": "Pictures whose table value to use instead, same form"}},
     "find_protocol": {"fn": find_protocol,
                       "description": "Protocol details (seeding agent, heparin, shaking, differentiation day) from the notes, with the line each came from.",
                       "params": {"query": "Experiment code, a site ('Site B'), or empty for all experiments",
