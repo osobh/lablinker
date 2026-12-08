@@ -32,6 +32,10 @@ The host time zone is UTC, so the Monday job runs at 08:00 UTC. Do not print the
 Weekly eval check: `scripts/weekly_eval.sh status` (created in round 4; it did not exist when this page was written).
 Shadow comparison: `eval/shadow.py` (created in round 4, same caveat).
 
+Before a demo or after any change: `DEMO_PASSWORD=... python3 scripts/demo_preflight.py --base <url>` must say READY
+(it resets the demo data). The research agent may run only `openclaw/bin/lablinker`; if it says it cannot run commands,
+check the allowlist entry (deploy/OPENCLAW_HOST.md).
+
 ## Rollback triggers: act without a meeting
 
 Roll back to the built-in helper (below) when **any** of these is true:

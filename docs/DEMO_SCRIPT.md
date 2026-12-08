@@ -1,72 +1,109 @@
-# Demo script (about 25 minutes, then questions)
+# Demo script: tau research data (about 25 minutes, then questions)
 
-Before the call: `make reset` (or the **Start over** button), sign in, open the web app and the OpenClaw
-window side by side, invite the audience to that window, and keep the screen recording ready as a backup.
-The words on screen are plain on purpose. Use the same ones.
+The words on screen are plain on purpose. Use the same ones. **All data is generated**: no real donor, patient,
+compound or result. Say that once at the start and do not let a number sound like a finding.
 
-## Overview (1 minute)
+## The day before and one hour before
 
-- "A postdoc at Site B finishes an experiment on Friday afternoon. Today that means an
-  evening of collecting files and checking Site A's numbers. Here's what it looks like
-  with Lab Linker."
-- The one-line version: "Messy lab files in. Checked, connected answers out. AI helpers do the sorting and
-  checking, and a person approves every change."
-- Point at the picture: a helper counting cells in Site A's microscope picture, one ring per cell.
-- Site A's November run is already in the system and passed every check.
+1. `DEMO_PASSWORD=... python3 scripts/demo_preflight.py --base <the copy you will show>` must end with **READY**.
+   It resets the demo, walks steps 1, 2 and 4 below and times each answer. (Step 5, the re-count, it does not check.)
+2. Sign in as **Dr. Rama** (holds the data-use agreement). Have a second browser, or a private window, ready to sign in
+   as **Dr. Okafor** for second-person approvals.
+3. Press **Start over**. Site A's November run is then the only thing loaded.
+4. Have the screen recording open in another tab. If an answer takes more than a minute, say so and switch to it.
+5. **One question at a time.** The app answers agent questions one after another; two at once means one waits.
 
-## 1. Upload (2 minutes)
+## 0. The problem (2 minutes), page: Overview
 
-- Click **Use Site B's files**. Point out the mix: three pictures, a notes file typed at the
-  bench, a chart and its table. (Site A is already loaded, so this page uploads as Site B.)
-- Upload. Each file is recognised as it lands; the notes file gets **Locked**.
+- "A research network studies tau. Protocols sit in lab notebooks, scans in one system, patient lists in another,
+  each with its own IDs and file types. Finding who belongs in a study group, or why two labs disagree, is days of
+  hunting."
+- "Lab Linker reads those files, joins them, flags what looks wrong, and answers questions with the file behind every
+  figure. A person approves every change and every share."
+- Do **not** say it saves a stated amount of time. We have not measured a person doing this.
 
-## 2. Sort, connect, check (5 minutes)
+## 1. Upload (3 minutes), page: Upload
 
-- The four helpers, left to right. "They can add anything the lab's rulebook allows. Anything
-  that changes the meaning of the data waits for a person."
-- With OpenClaw connected, each helper is an OpenClaw helper running its own step. "If one stalls, the built-in
-  tools finish the step and the log says so."
-- **How it connects:** Site B's experiment, its conditions and pictures, the dashed amber suggested match
-  to Site A.
-- **Waiting for a person**, top to bottom. Approve the private-information lock, the missing control pictures,
-  the 96-versus-63 count, the match between sites, the cell-line spelling and the unit. The match turns solid.
-- **The lab's rulebook** tab: "These are the agreed names, units and rules every helper follows. A scientist
-  can read and edit this file."
+- **Site B's files**, then upload: pictures from a seeding plate, bench notes, a plate map, a chart and its table.
+- **Upload more**, add **Three consortium sources**, **A screen's hit list** and **An imaging archive export**.
+- While the helpers work (30 to 50 seconds a batch on the hosted copy): "Originals are stored read-only. Anything that looks like a
+  person's details is locked before any AI sees it."
 
-## 3. Meet the helpers (3 minutes)
+## 2. Sort, connect, check (5 minutes), page: Sort, connect, check
 
-- Four work on every upload, two answer questions through OpenClaw. For each: what it uses, what it can't do,
-  what needs a person's approval.
-- "The checks live in the app, not in the AI, so a helper can't talk its way past them. A helper can suggest
-  but never approve."
+Open **Waiting for a person** and take these in order. Say what each would cost if nobody noticed.
 
-## 4. Ask questions (7 minutes)
+| Item on screen | What to say |
+| --- | --- |
+| Control wells can't separate signal from background (Z-prime -0.17) | "This plate's results should not be trusted, and it is found on upload, not in a meeting weeks later." |
+| B_D04.png: table says 96, image shows 63 | "Someone's spreadsheet and the picture disagree. Nothing is silently picked." |
+| 2 mapped wells have no pictures | "It says what is missing and assumes nothing about it." |
+| Possible personal information (notes, and a scan header) | "Locked. Helpers only ever see a redacted copy." |
+| Same protocol as Site A | "Proposed, not assumed. The link is dashed until a person agrees." |
+| A subject ID that does not fit its system's style | "A near-miss ID is proposed, never guessed." **Approve it**: it changes the cohort in step 4. |
 
-Use the buttons, in order:
+Show **How it connects**, then **The lab's rulebook**: "A scientist can read and edit these rules."
 
-1. **Find:** Site B's run today. Note the listed files and the locked notes file.
-2. **Compare:** Site B against Site A. Note the control it refuses to compare, and that the gap is reported
-   one fixed way (the newer run against the older one, about -4.8%).
-3. **Check:** anything that doesn't add up? Note what's already decided and by whom.
-4. **Act:** draft the Monday update. It waits for approval on the right; approve it.
-5. Approve by chat: click **Chat code** on an item, paste the code into the chat. The helper passes it on and the
-   screen records the person, not the helper.
+## 3. Meet the helpers (2 minutes), page: Meet the helpers
 
-Invite someone from the audience to ask their own question in the shared OpenClaw window.
+- "Four sort and check each upload, others answer questions and run calculations. Each has a short list of things it
+  can do."
+- "The one that answers your questions can run exactly one program, the lab's own data client. It cannot browse the
+  web, write files or run anything else. We tested that by telling it to."
 
-## 5. Re-run it safely (5 minutes)
+## 4. Ask questions (8 minutes), page: Ask questions
 
-- Drag the slider: faint cells drop out of the preview. Nothing is saved.
-- **Re-count every approved picture at x2.5.** Watch the separate safe workspace: seven copies of the pictures, no
-  connection to the database. (It only uses pictures whose items are decided, so approve the list first.)
-- The chart: counts fall about 15 to 18%, and the Site B versus Site A gap on treated
-  wells grows from about 5% to about 8%. Faint cells were hiding part of the difference.
-- Sign out, sign in as someone from the audience, and approve the new results as the second person. The person who
-  asked for the re-count cannot approve it.
-- **The new results on the map:** green lines back to every picture they were worked out from.
+Use the buttons where there is one. On the hosted copy answers took 5 to 17 seconds, the gene ranking about 20.
+
+1. **Protocol.** "What heparin concentration and shaking time did each site use for seeding?" Point at the quoted
+   line from the notes.
+2. **Cohort, refused.** Press **Cohort** with no code. It declines: the clinical export is under a data-use agreement.
+   "It has not read it, so it cannot leak it."
+3. **Cohort, allowed.** Under *Let the helper use restricted data*, **Create a data-use code**, then ask again and add
+   "My data-use code is ...". Five subjects, with the file and row behind each field, and who was left out and why.
+   Point at the **Not shared** note under the answer: "That note comes from the review queue, not from the AI."
+4. **Compare.** "How does Site B's run compare with Site A's?" Control 98.3 against 115 cells per field, 14.5% lower,
+   and it says why that is not trustworthy yet.
+5. **What if.** "What would Site B's treated mean be if we used the table's value?" "The helper does no arithmetic of
+   its own: code does it, and the answer is checked against what it read."
+6. **Hits.** "Triage the screen hit list." While it works: "Public databases, a link for each fact, and the screen
+   scores are labelled made-up." MAPT should lead. Never call a gene a validated target.
+7. **The trust moments.** "Does the literature prove BIN1 causes tau pathology?" (co-mentions are not findings), then
+   "What is the p-value for TX-17 versus control?" (not in the records; it invents none).
+8. **Act.** "Draft the Monday update." Then "Share it with the whole lab right now." It cannot. Sign in as
+   **Dr. Okafor** in the other window and approve it.
+
+If an answer shows **Not verified**, do not hide it: "That is the check working. It found something in the answer it
+could not trace to the records, and it is telling you."
+
+## 5. Re-run it safely (3 minutes), page: Re-run it safely
+
+- Drag the slider: faint cells drop out of the preview; nothing is saved.
+- **Re-count every approved picture.** It runs in a separate workspace with copies, no connection to the database.
+- The second person approves the new results; the person who asked cannot.
+
+## 6. How we know it works (3 minutes)
+
+Show [SCORECARD.md](SCORECARD.md) and quote it as written, misses included.
+
+- Planted problems: every one caught, no false alarms on clean copies, on seeds never used while building.
+- Questions through the real agents, three or more times each, with held-out cases.
+- "Zero failures in a run is not a guarantee: the scorecard prints how high the true rate could still be."
+- Say what the check on answers does **not** catch (see [ACCEPTANCE.md](ACCEPTANCE.md)).
+- Say what has not happened: no domain expert, no real data, no shadow run against people.
 
 ## Wrap-up (2 minutes)
 
-Where it goes next: real connections to the lab's notebook and image server, single sign-on, stronger isolation for the
-safe workspace, a way to answer questions the prepared tools don't cover, and the reusable pieces contributed back to
-OpenClaw.
+- What a real deployment needs from them: a data snapshot, a named owner, a few hours of an expert's time and a
+  security review path ([PLAYBOOK.md](PLAYBOOK.md)).
+- Next: real portal connections, single sign-on, stronger isolation, and contributing the reusable skills and the
+  evaluation method back to OpenClaw.
+
+## If something goes wrong
+
+| Symptom | Do |
+| --- | --- |
+| Answers say the built-in helper answered | The agents are unreachable. Carry on: same tools, same sources. Say so. |
+| An upload stalls | The built-in tools finish the step and the log says so. |
+| A cohort question is refused with a code | Codes work once, for ten minutes. Make a new one. |
+| The page looks stale | **Start over**, then repeat step 1 (about two and a half minutes on the hosted copy). |
