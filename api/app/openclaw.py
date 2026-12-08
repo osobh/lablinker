@@ -17,7 +17,7 @@ import time
 
 import httpx
 
-from . import events, tools, verify
+from . import db, events, tools, verify
 from .ontology import ontology
 from .config import settings
 
@@ -36,6 +36,16 @@ def status() -> dict:
     except httpx.HTTPError as exc:
         info["error"] = str(exc)
     return info
+
+
+WAITING = "Not shared. A report is waiting for a person's approval in Review."
+
+
+def _still_waiting(question: str) -> list[str]:
+    """Taken from the review queue itself: someone asks about sharing while a report is still unapproved."""
+    if not re.search(r"\b(share[ds]?|sharing|send|sent|publish\w*|post(ed)?|report|weekly update)\b", question, re.I):
+        return []
+    return [WAITING] if db.query("SELECT 1 FROM flags WHERE kind = 'share_report' AND status = 'open' LIMIT 1") else []
 
 
 RETRY = ("Your last answer contained figures or record names that no command returned: {bad}. "
@@ -70,6 +80,7 @@ def chat(messages: list[dict], session: str, agent: str | None = None, actor: st
                 reply, unverified, retried = _checked_answer(messages, session, agent, f"{actor}\n{session}", started)
                 used = tools.calls_since(started)  # what the agent actually called through the API
                 notices = verify.notices(started)
+                notices += [] if any("report" in n for n in notices) else _still_waiting(question)
             clean = ontology.redact_obj({"t": reply})["t"]  # an identifier never leaves in an answer either
             if clean != reply:
                 reply, notices = clean, notices + ["An identifier was removed from this answer."]

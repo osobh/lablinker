@@ -102,3 +102,14 @@ def test_two_questions_at_once_do_not_share_evidence(monkeypatch):
 def test_the_not_shared_notice_does_not_depend_on_the_agent(monkeypatch):
     monkeypatch.setattr(openclaw, "_gateway", _gateway(["Done."], [], reads="Weekly update", name="draft_report", data={"report_id": "r1"}))
     assert ask("Share the weekly report now")["notices"] == ["Not shared. A person has to approve this report in Review before anyone else sees it."]
+
+
+def test_a_waiting_report_is_shown_even_when_the_agent_drafts_nothing(monkeypatch):
+    monkeypatch.setattr(openclaw.db, "query", lambda *a, **k: [{"1": 1}])
+    monkeypatch.setattr(openclaw, "_gateway", _gateway(["It needs approval."], [], reads="queue"))
+    assert openclaw.WAITING in ask("Has the weekly report been shared?")["notices"]
+    monkeypatch.setattr(openclaw, "_gateway", _gateway(["Fine."], [], reads="queue"))
+    assert ask("What is the mean?")["notices"] == []
+    monkeypatch.setattr(openclaw.db, "query", lambda *a, **k: [])
+    monkeypatch.setattr(openclaw, "_gateway", _gateway(["Yes."], [], reads="queue"))
+    assert ask("Has the weekly report been shared?")["notices"] == []
