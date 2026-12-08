@@ -71,12 +71,13 @@ PYEOF
 run_check() {
   curl -sf "$API/api/health" >/dev/null || { echo "FAILED: the API at $API is not answering, so nothing was measured"; return 1; }
   curl -s -o /dev/null --max-time 5 "http://localhost:$GW_PORT/" || { echo "FAILED: the OpenClaw gateway on :$GW_PORT is not answering, so nothing was measured (roll back per docs/RUNBOOK.md)"; return 1; }
-  out="$(mktemp -t lab-weekly-eval.XXXXXX)"; rm -f "$out"; trap 'rm -f "$out"' EXIT
+  # kept, not deleted: when a run says FAILED a person must be able to read which answer broke which rule (var-weekly/ is not committed)
+  mkdir -p "$ROOT/var-weekly"; out="$ROOT/var-weekly/last.jsonl"; rm -f "$out"
   ( cd "$ROOT" && EVAL_OUT="$out" "$PY" eval/tau_live.py --reps 1 >/dev/null 2>"$out.err" ) || {
-    echo "FAILED: the question run stopped before it finished: $(grep -v -i -E 'deprecat|testclient' "$out.err" 2>/dev/null | tail -1 | cut -c1-160)"; rm -f "$out.err"; return 1; }
-  rm -f "$out.err"
+    echo "FAILED: the question run stopped before it finished: $(grep -v -i -E 'deprecat|testclient' "$out.err" 2>/dev/null | tail -1 | cut -c1-160)"; return 1; }
   [ -s "$out" ] || { echo "FAILED: the question run wrote no answers"; return 1; }
-  evaluate "$out"
+  echo "answers kept in $out (one JSON line per answer: id, pass, checks, reply)"
+  evaluate "$out"   # its last line is the verdict (PASS: or FAILED:); keep it last
 }
 
 case "${1:-status}" in
