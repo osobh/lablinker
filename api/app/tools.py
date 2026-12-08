@@ -111,10 +111,13 @@ def compare_experiments(a: str = "", b: str = "", dataset_id: str | None = None)
     exps = _experiments()
     if len(exps) < 2:
         return {"answer": "There is only one experiment, so there is nothing to compare yet.", "data": {}, "sources": []}
-    ea = _pick(a) if a else exps[-1]
+    # an experiment with no pictures (say, a lone note just uploaded) is not a useful default: there is nothing to compare in it
+    usable = [x for x in exps if _counts(x["code"], "image_count", None)]
+    usable = usable if len(usable) >= 2 else exps
+    ea = _pick(a) if a else usable[-1]
     if ea is None:
         return _no_match(a)
-    eb = _pick(b) if b else next((x for x in exps if x["code"] != ea["code"] and x["site"] != ea["site"]), exps[0])
+    eb = _pick(b) if b else next((x for x in usable if x["code"] != ea["code"] and x["site"] != ea["site"]), usable[0])
     if eb is None:
         return _no_match(b)
     method = "strict_count" if dataset_id else "image_count"
@@ -143,12 +146,14 @@ def compare_experiments(a: str = "", b: str = "", dataset_id: str | None = None)
         lines.append(f"- Protocol link between them: {linked['status']}")
     lines.append(f"- Both used {ea.get('cell_line')} + {ea.get('treatment')} at {ea.get('dose_value'):g} "
                  f"{ea.get('dose_unit')} for {ea.get('incubation_h'):g} h"
-                 if (ea.get('dose_value'), ea.get('cell_line')) == (eb.get('dose_value'), eb.get('cell_line'))
-                 else "- The protocols differ; read the comparison with care")
+                 if ea.get('dose_value') is not None and ea.get('incubation_h') is not None  # two blanks are not a match
+                 and (ea.get('dose_value'), ea.get('cell_line')) == (eb.get('dose_value'), eb.get('cell_line'))
+                 else "- The protocols differ or are not fully written down; read the comparison with care")
     for r in rows:
         if r["a_mean"] is not None and r["b_mean"] is not None:
             lines.append(f"- {r['condition']}: {r['a_mean']:g} vs {r['b_mean']:g} cells per field "
-                         f"(n={r['a_n']} vs {r['b_n']}); {r['diff_of']}: {r['diff_pct']:+g}%")
+                         f"(n={r['a_n']} vs {r['b_n']}); {r['diff_of']}: {r['diff_pct']:+g}%"
+                         f" ({abs(round(r['a_mean'] - r['b_mean'], 1)):g} cells per field apart)")  # stated so nobody subtracts
         else:
             missing = ea["code"] if r["a_mean"] is None else eb["code"]
             have = r["b_mean"] if r["a_mean"] is None else r["a_mean"]
@@ -352,7 +357,8 @@ def draft_report(requested_by: str = "Research assistant") -> dict:
         for d in ds:
             parts.append(f"- {d['name']} ({d['status'].replace('_', ' ')})")
     open_flags = db.query("SELECT title FROM flags WHERE status = 'open' AND kind <> 'share_report'")
-    parts += ["", "## Open items"] + ([f"- {f['title']}" for f in open_flags] or ["- None"])
+    # the count is stated here so a reader (or an agent) never has to count the lines: counted by eye it came out as 15 in one run and 16 in the next
+    parts += ["", f"## Open items ({len(open_flags)})" if open_flags else "## Open items"] + ([f"- {f['title']}" for f in open_flags] or ["- None"])
     text = "\n".join(parts)
     rid = db.new_id("rep")
     db.execute("INSERT INTO datasets VALUES (?,?,?,?,?,?,?,?,?)",
@@ -371,7 +377,12 @@ def graph_neighbors(node: str) -> dict:
     edges = db.query("SELECT * FROM edges WHERE src = ? OR dst = ?", [node, node])
     ids = {e["src"] for e in edges} | {e["dst"] for e in edges}
     nodes = db.query(f"SELECT id, type, label FROM nodes WHERE id IN ({','.join('?' * len(ids))})", list(ids)) if ids else []
-    lines = [f"{node} has {len(edges)} link(s):"] + [f"- {e['src']} --{e['rel']} ({e['status']})--> {e['dst']}" for e in edges]
+    kinds = {}
+    for e in edges:
+        kinds[e["rel"]] = kinds.get(e["rel"], 0) + 1
+    split = ", ".join(f"{n} {rel}" for rel, n in sorted(kinds.items(), key=lambda kv: -kv[1]))  # stated so nobody counts the lines below
+    lines = [f"{node} has {len(edges)} link(s)" + (f" ({split}):" if edges else ":")] + \
+            [f"- {e['src']} --{e['rel']} ({e['status']})--> {e['dst']}" for e in edges]
     return {"answer": "\n".join(lines), "data": {"nodes": nodes, "edges": edges}, "sources": [node]}
 
 

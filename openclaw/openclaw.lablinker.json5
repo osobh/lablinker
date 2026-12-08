@@ -23,6 +23,10 @@
     sessions: { visibility: "self" },
     agentToAgent: { enabled: false },
     elevated: { enabled: false },
+    // A command is moved to the background when it runs longer than this. The live hit-triage lookup takes about
+    // 25 s, and with the default wait some answers ended with "the query is still running, I'll report when it returns"
+    // instead of the result (held-out cases t2 and x2, docs/VETTING.md P43).
+    exec: { backgroundMs: 60000 },
   },
 
   skills: { load: { extraDirs: ["/opt/lab-linker/openclaw/skills"] } },

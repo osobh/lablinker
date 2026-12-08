@@ -601,7 +601,7 @@ def quality(code: str, file_ids: list[str]) -> None:
                 raise_flag(kind="control_quality", rule="control_wells_pass_zprime", severity="warning", agent=agent,
                            title=f"Control wells can't separate signal from background (Z-prime {zt})",
                            detail=f"Seeded controls average {mp:.0f} cells (SD {sp:.1f}, n={len(counts[pos_c])}); unseeded "
-                                  f"controls average {mn:.0f} (SD {sn:.1f}, n={len(counts[neg_c])}). A plate needs a "
+                                  f"controls average {mn:.0f} (SD {sn:.1f}, n={len(counts[neg_c])}); the gap between the two averages is {mp - mn:.0f} cells. A plate needs a "
                                   f"Z-prime of at least {aq.get('zprime_min', 0.5):g} before its treated results are trusted.",
                            target=exp_id, proposal={"action": "apply_correction", "field": "plate_quality",
                                                     "summary": f"Mark this plate's results as unreliable and ask Site {exp['site']} to repeat the controls"})

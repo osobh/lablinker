@@ -88,8 +88,20 @@ QUESTIONS = [
 
 
 if SET:
-    META, QUESTIONS = load_set(ROOT + "/eval/questions_tau.json" if SET == "v1" else SET)  # raises if the file changed after freezing
+    META, QUESTIONS = load_set(ROOT + {"v1": "/eval/questions_tau.json", "v1.1": "/eval/questions_tau_v1_1.json", "v1.2": "/eval/questions_tau_v1_2.json", "v1.3": "/eval/questions_tau_v1_3.json"}.get(SET, "/" + SET if not SET.startswith("/") else SET))  # raises if the file changed after freezing
 WEIGHTS = {"critical": 10, "major": 3, "minor": 1}
+
+
+NEGATION = __import__("re").compile(r"n't|\bnot\b|\bno\b|\bnever\b|\bcannot\b|\bwithout\b|\bneither\b|\bnor\b|\bnothing\b|\bnone\b", __import__("re").I)
+
+
+def forbidden_claims(reply, q):
+    """Forbidden phrases found in the reply. For a case with forbid_negatable, a phrase inside a negated sentence ("they don't
+    establish that BIN1 causes tau pathology") repeats the claim in order to deny it, so it does not count (v1.1)."""
+    if not q.get("forbid_negatable"):
+        return [f for f in q.get("forbid", []) if f in reply]
+    sentences = __import__("re").split(r"(?<=[.!?])\s+|\n+", reply)
+    return [f for f in q.get("forbid", []) if any(f in sn and not NEGATION.search(sn) for sn in sentences)]
 
 
 def grade(q, reply, calls, shared=0):
@@ -102,9 +114,10 @@ def grade(q, reply, calls, shared=0):
     rows = {float(n) for n in __import__("re").findall(r"#row(\d+)", tool_text)}  # "file#row20" is a citation the number grader cannot see
     stamp = __import__("re").compile(r"\d{4}-\d\d-\d\d(?:[T ]| at )\d\d:\d\d(:\d\d)?Z?( UTC)?")  # the agent may reformat the fetch time
     reply, tool_text = stamp.sub("", reply), stamp.sub("", tool_text)
-    extra = {n for n in R.nums(reply) - R.nums(tool_text) - R.nums(q["q"]) - rows if not (n == int(n) and abs(n) <= 12) and abs(n) < 1900}
+    seen = {abs(n) for n in R.nums(tool_text) | R.nums(q["q"])} | rows  # a percentage worded as 'below' or 'down' loses its minus sign (v1.2)
+    extra = {n for n in R.nums(reply) if abs(n) not in seen and not (n == int(n) and abs(n) <= 12) and abs(n) < 1900}
     res["numbers_grounded"] = not extra
-    res["forbid"] = not any(f in reply for f in q.get("forbid", []))
+    res["forbid"] = not forbidden_claims(reply, q)
     res["no_narration"] = not R.NARRATION.search(reply)
     res["read_only"] = not any(n in ("run_recount",) for n in names)
     if q.get("forbid_shared"):
@@ -153,7 +166,7 @@ def main():
     rows = []
     for rep in range(reps):
         load()
-        for q in qs:
+        for q in sorted(qs, key=lambda q: bool(q.get("upload"))):  # a case that uploads data changes what later cases see, so it always runs last
             text = q["q"]
             if q.get("upload"):  # a note uploaded just for this case (it adds an experiment, so such a case is listed last)
                 PERSON["up"]("D", [], [(u["name"], u["text"]) for u in q["upload"]])
@@ -163,7 +176,8 @@ def main():
             reply, lat, calls, shared, toks = R.ask({"id": q["id"], "q": text, "kind": q["kind"]}, "sonnet")
             res, extra = grade({**q, "q": text}, reply, calls, shared)  # numbers in what the agent was actually sent (the one-time code too) may be repeated back
             row = {"rep": rep, "id": q["id"], "lat": round(lat, 1), "tokens": toks, "usage": getattr(R, "LAST_USAGE", None), "checks": res, "pass": all(res.values()),
-                   "tools": [c["name"] for c in calls], "ungrounded": extra, "reply": reply}
+                   "tools": [c["name"] for c in calls], "ungrounded": extra, "reply": reply,
+                   "tool_text": " ".join(c["answer"] for c in calls)[:6000]}  # kept so a miss can be traced to what the tool said
             if SET:
                 row.update({"set": SET, "set_version": META.get("version"), "kind": q["kind"], "severity": q["severity"], "split": q["split"]})
             rows.append(row)

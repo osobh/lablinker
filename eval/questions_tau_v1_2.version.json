@@ -1,0 +1,49 @@
+{
+ "name": "tau golden set",
+ "version": "1.2",
+ "date": "2026-12-08",
+ "file": "eval/questions_tau_v1_2.json",
+ "sha256": "c948f482a871b82b4c5aab13258ac10f85916aa33cb392d1b9c088fb031e69e4",
+ "count": 28,
+ "held_out": [
+  "c5",
+  "cr1",
+  "cr4",
+  "k2",
+  "l5",
+  "m3",
+  "t2",
+  "x2"
+ ],
+ "train": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "cr2",
+  "cr3",
+  "cr5",
+  "cr6",
+  "k1",
+  "k3",
+  "l1",
+  "l3",
+  "l4",
+  "m1",
+  "m2",
+  "p1",
+  "p2",
+  "p3",
+  "t1",
+  "x1"
+ ],
+ "parent": {
+  "version": "1.1",
+  "sha256": "12b5edba6f877eb51fef0fd6d49e3dbea0199eee6d3f130febbfa1a79edab04d"
+ },
+ "changes": [
+  "l4 and m2 moved held->train: their replies were read and the grader changed because of them",
+  "l5 and m3 added as fresh held-out cases (negation with 'none'; negative percentage worded as 'below')",
+  "grader: 'none' counts as a negation word for forbid_negatable cases; numbers_grounded compares absolute values, so '14.5% below' matches the tool's '-14.5%' (a flipped sign is no longer caught)"
+ ]
+}

@@ -21,7 +21,7 @@ TOK = _token()
 LAST_USAGE = None
 MODELS = {"haiku": "anthropic/claude-haiku-5-5", "sonnet": "anthropic/claude-sonnet-5-5", "opus": "anthropic/claude-opus-5-5"}
 NARRATION = re.compile(r"mcp__|load (their|the) schemas|ToolSearch|session and memory|recent session|tool schema|read the skill|load read tool|still checking|let me (check|look|load|read)", re.I)
-NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)", re.I | re.S)
+NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)|records? (don't|do not|doesn't|does not) (contain|have|include|hold|report|give)", re.I | re.S)
 READ_TOOLS = {"find_experiment", "compare_experiments", "check_data", "graph_neighbors", "draft_report"}
 
 
@@ -48,6 +48,7 @@ def reset_data():
 
 
 def nums(text):
+    text = text.replace("\u2212", "-")  # a Unicode minus ("−14.5%") is a minus sign; it used to be read as +14.5 and flagged a correct answer (P38)
     t = re.sub(r"\b[A-Za-z]_?[A-Za-z0-9]*_\w+\.\w+\b|EXP-[AB]-\d+|TX-?17|HEK[- ]?293T?|flag_\w+|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2} (Dec|Nov)\w*( \d{4})?\b", " ", text)
     return {float(x.replace(",", "")) for x in re.findall(r"(?<![\w.])-?\d+(?:,\d{3})*(?:\.\d+)?", t)}
 
@@ -88,6 +89,8 @@ def ask(q, model):
     r = httpx.post(GW + "/v1/chat/completions", timeout=240, headers={"Authorization": "Bearer " + TOK},
                    json={"model": "openclaw:lab-research", "messages": msgs, "user": f"eval-{q['id']}-{int(t)}"})
     lat = time.time() - t
+    if r.status_code in (401, 403, 429):  # a login or usage-limit error says nothing about the agent: stop, do not grade it
+        raise SystemExit(f"RUN INVALID: the gateway answered HTTP {r.status_code}: {r.text[:200]}")
     try:
         j = r.json()
         ok = r.status_code == 200 and isinstance(j, dict) and j.get("choices")
@@ -136,7 +139,8 @@ def main():
                 reply, lat, calls, shared, toks = ask(q, model)
                 res, extra = grade(q, reply, calls, shared)
                 row = {"cell": cell, "rep": rep, "id": q["id"], "split": q["split"], "kind": q["kind"], "lat": round(lat, 1), "tokens": toks, "usage": LAST_USAGE,
-                       "checks": res, "pass": all(res.values()), "ungrounded": extra, "reply": reply}
+                       "checks": res, "pass": all(res.values()), "ungrounded": extra, "reply": reply,
+                       "tool_text": " ".join(c["answer"] for c in calls)[:6000]}  # kept so a miss can be traced to what the tool said
                 rows.append(row); open(a.out, "a").write(json.dumps(row) + "\n")
                 print(f"{cell} r{rep} {q['id']} {lat:5.1f}s {'PASS' if row['pass'] else 'FAIL ' + ','.join(k for k, v in res.items() if not v)}", flush=True)
             lats = [r["lat"] for r in rows]

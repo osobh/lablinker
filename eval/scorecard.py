@@ -19,7 +19,7 @@ numbers 0, median answer <= 12 s, cold hit triage <= 30 s. They are read from ev
 triage_cold_seconds_max, plantcatch_recall_min, plantcatch_false_flags_max; at top level or under "thresholds"; a fraction
 above 1 is read as a percent) and otherwise from the built-in values below, which are the P31 numbers. This script never
 changes a threshold. Cost per question is "not measured" (see the cost line for what the gateway does report).
-Question sets: the tau group runs the frozen golden set eval/questions_tau.json (--set v1, 24 cases with severity and a
+Question sets: the tau group runs the frozen golden set eval/questions_tau_v1_3.json (--set v1.3, 29 cases with severity and a
 held-out part) and the baseline group runs eval/questions_v2.json (--baseline-set v1 for the original 30); both are checked
 against their .version.json pins before anything runs, and held-out cases are reported on their own line. --smoke runs the
 train cases only, so a quick check never spends the held-out part.
@@ -277,7 +277,7 @@ SETS: dict[str, dict] = {}  # name -> the pinned question set that was used, for
 
 def run_live(name: str, reps: int, limit: int, stack: Stack, smoke: bool = False, baseline_set: str = "v2") -> dict:
     profile = "baseline" if name == "baseline" else "tau"
-    qfile = ROOT / "eval" / (("questions_v2.json" if baseline_set == "v2" else "questions.json") if name == "baseline" else "questions_tau.json")
+    qfile = ROOT / "eval" / (("questions_v2.json" if baseline_set == "v2" else "questions.json") if name == "baseline" else "questions_tau_v1_3.json")
     pinned = qfile.with_name(qfile.stem + ".version.json").exists()
     try:  # the pin is checked before anything runs: a case edited after freezing stops the group
         meta, qs = load_set(qfile, check=pinned)
@@ -297,7 +297,7 @@ def run_live(name: str, reps: int, limit: int, stack: Stack, smoke: bool = False
         out = ROOT / "eval" / "results_tau_live.jsonl"  # the harness appends here; only the rows added by this run are read,
         keep = out.read_bytes() if out.exists() else b""  # and the file is put back as it was (the rows are kept in results_scorecard.json)
         before = len(keep.decode().splitlines())
-        cmd = [PY, "eval/tau_live.py", "--set", "v1", "--reps", str(reps)] + (["--split", "train"] if smoke else [])
+        cmd = [PY, "eval/tau_live.py", "--set", "v1.3", "--reps", str(reps)] + (["--split", "train"] if smoke else [])
     t0 = time.time()
     r = sh(*cmd, timeout=3 * 3600)
     rows = read_new_rows(out, before)
