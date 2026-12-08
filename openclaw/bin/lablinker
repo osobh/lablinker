@@ -1,0 +1,3 @@
+#!/bin/sh
+# The one program the research agent is allowed to run: the Lab Linker API client, and nothing else.
+exec python3 "$(dirname "$0")/../skills/lab-research/scripts/lablinker.py" "$@"

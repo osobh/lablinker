@@ -83,3 +83,16 @@ LAB_API_KEY=<a new long random value>   # the shared key the skills send as X-La
 - One host, one shared agent key; every agent tool call is attributed to "agent" on the server, not to the asking person.
 - The Anthropic key lives on the host in OpenClaw's profile. Anyone with shell access as that user can read it.
 - Not tested on gw-05: gateway install on that distro, bridge reachability, firewall rule, the cron firing on the host.
+
+## Lock the agents down (VETTING P50)
+
+The config gives each lab agent only the tools it needs; the research agent gets `exec` behind an allowlist. The
+allowlist itself lives in the host's approvals file, so add it once per host, then check that anything else is refused:
+
+```
+openclaw --profile lablinker approvals allowlist add "$HOME/lab-linker/openclaw/bin/lablinker" --agent lab-research
+openclaw --profile lablinker approvals get | grep lablinker
+```
+Copy `openclaw/bin/` with the skills and workspaces. Without the allowlist entry the research agent cannot run any
+command and will say so.
+
