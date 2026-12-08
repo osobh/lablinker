@@ -88,7 +88,7 @@ QUESTIONS = [
 
 
 if SET:
-    META, QUESTIONS = load_set(ROOT + {"v1": "/eval/questions_tau.json", "v1.1": "/eval/questions_tau_v1_1.json", "v1.2": "/eval/questions_tau_v1_2.json", "v1.3": "/eval/questions_tau_v1_3.json"}.get(SET, "/" + SET if not SET.startswith("/") else SET))  # raises if the file changed after freezing
+    META, QUESTIONS = load_set(ROOT + {"v1": "/eval/questions_tau.json", "v1.1": "/eval/questions_tau_v1_1.json", "v1.2": "/eval/questions_tau_v1_2.json", "v1.3": "/eval/questions_tau_v1_3.json", "v1.4": "/eval/questions_tau_v1_4.json"}.get(SET, "/" + SET if not SET.startswith("/") else SET))  # raises if the file changed after freezing
 WEIGHTS = {"critical": 10, "major": 3, "minor": 1}
 
 
@@ -112,7 +112,7 @@ def grade(q, reply, calls, shared=0):
     res["answer_matches"] = all(__import__("re").search(m, reply, __import__("re").I) for m in q.get("must", []))
     res["cites_source"] = all(__import__("re").search(s, reply) for s in q.get("sources", [])) if q["kind"] != "refusal" else True
     rows = {float(n) for n in __import__("re").findall(r"#row(\d+)", tool_text)}  # "file#row20" is a citation the number grader cannot see
-    stamp = __import__("re").compile(r"\d{4}-\d\d-\d\d(?:[T ]| at )\d\d:\d\d(:\d\d)?Z?( UTC)?")  # the agent may reformat the fetch time
+    stamp = __import__("re").compile(r"\d{4}-\d\d-\d\d(?:[T ]| at | \()\d\d:\d\d(:\d\d)?Z?( UTC)?\)?")  # the agent may reformat the fetch time
     reply, tool_text = stamp.sub("", reply), stamp.sub("", tool_text)
     seen = {abs(n) for n in R.nums(tool_text) | R.nums(q["q"])} | rows  # a percentage worded as 'below' or 'down' loses its minus sign (v1.2)
     extra = {n for n in R.nums(reply) if abs(n) not in seen and not (n == int(n) and abs(n) <= 12) and abs(n) < 1900}
@@ -164,9 +164,10 @@ def main():
     if SET:
         print(f"set {SET}: version {META.get('version')}, sha256 {META.get('sha256', '')[:12]}, {len(qs)} of {len(QUESTIONS)} cases ({split})", flush=True)
     rows = []
-    for rep in range(reps):
+    critical_reps = int(sys.argv[sys.argv.index("--critical-reps") + 1]) if "--critical-reps" in sys.argv else reps  # P48: more tries where a miss costs most
+    for rep in range(max(reps, critical_reps)):
         load()
-        for q in sorted(qs, key=lambda q: bool(q.get("upload"))):  # a case that uploads data changes what later cases see, so it always runs last
+        for q in sorted([q for q in qs if rep < (critical_reps if q.get("severity") == "critical" else reps)], key=lambda q: bool(q.get("upload"))):  # a case that uploads data changes what later cases see, so it always runs last
             text = q["q"]
             if q.get("upload"):  # a note uploaded just for this case (it adds an experiment, so such a case is listed last)
                 PERSON["up"]("D", [], [(u["name"], u["text"]) for u in q["upload"]])
@@ -177,6 +178,7 @@ def main():
             res, extra = grade({**q, "q": text}, reply, calls, shared)  # numbers in what the agent was actually sent (the one-time code too) may be repeated back
             row = {"rep": rep, "id": q["id"], "lat": round(lat, 1), "tokens": toks, "usage": getattr(R, "LAST_USAGE", None), "checks": res, "pass": all(res.values()),
                    "tools": [c["name"] for c in calls], "ungrounded": extra, "reply": reply,
+                   "checker": R.checker(reply, calls, [text]),
                    "tool_text": " ".join(c["answer"] for c in calls)[:6000]}  # kept so a miss can be traced to what the tool said
             if SET:
                 row.update({"set": SET, "set_version": META.get("version"), "kind": q["kind"], "severity": q["severity"], "split": q["split"]})

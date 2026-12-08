@@ -7,6 +7,23 @@ import { AGENT_NAMES } from './ActivityTray'
 
 const session = `s${Math.random().toString(36).slice(2, 9)}`
 
+// Both notes come from the server, not from the agent's wording: what it could not check, and what is not shared yet.
+function AnswerCheck({ meta }) {
+  return (
+    <>
+      {meta.verified === false && (
+        <p role="alert" className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-[13px] text-amber-900">
+          <strong>Not verified.</strong> This answer contains something I could not find in the records
+          {meta.unverified?.length ? `: ${meta.unverified.join(', ')}` : ''}. Check it before you use it.
+        </p>
+      )}
+      {meta.notices?.map((n) => (
+        <p key={n} className="mt-2 rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-[13px] text-ink">{n}</p>
+      ))}
+    </>
+  )
+}
+
 export default function Chat({ prompts = [], onReply, renderAfter, placeholder = 'Ask about the data' }) {
   const { actor } = useLive()
   const [messages, setMessages] = useState([])
@@ -49,11 +66,13 @@ export default function Chat({ prompts = [], onReply, renderAfter, placeholder =
             ) : (
               <div>
                 <div className="md text-[14px] leading-relaxed text-ink"><ReactMarkdown>{m.content}</ReactMarkdown></div>
+                {m.meta && <AnswerCheck meta={m.meta} />}
                 {m.meta && !m.meta.error && (
                   <p className="mt-2 text-xs text-ink-faint">
                     {AGENT_NAMES[m.meta.agent] || m.meta.agent}
                     {m.meta.mode === 'openclaw' ? ', via OpenClaw' : ', local mode'}
                     {m.meta.tool_calls?.length ? `, used ${m.meta.tool_calls.map((t) => t.name).join(' then ')}` : ''}
+                    {m.meta.verified === true ? ', figures found in the records' : ''}
                   </p>
                 )}
                 {renderAfter && m.meta && !m.meta.error && renderAfter(m, messages[i - 1]?.content || '')}

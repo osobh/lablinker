@@ -458,7 +458,8 @@ def draft_report(requested_by: str = "Research assistant") -> dict:
                target=f"report:{rid}", proposal={"action": "share_report", "report_id": rid,
                                                   "summary": "Share with the lab channel"})
     events.publish("report.draft", "Weekly update drafted, waiting for approval", agent="research", report_id=rid)
-    return {"answer": text, "data": {"report_id": rid}, "sources": [e["code"] for e in exps]}
+    return {"answer": text + "\n\nNOT SHARED: a person has to approve this in Review first. Say so in your answer.",
+            "data": {"report_id": rid}, "sources": [e["code"] for e in exps]}
 
 
 def graph_neighbors(node: str) -> dict:

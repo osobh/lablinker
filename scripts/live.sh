@@ -20,7 +20,7 @@ stop_port() { local p; p="$(listening "$1")"; [ -n "$p" ] && kill "$p" && echo "
 
 case "${1:-status}" in
   start)
-    [ -z "$(listening "$GW_PORT")" ] && { (nohup openclaw --profile "$PROFILE" gateway run >"$STATE/gateway.log" 2>&1 </dev/null &); }
+    [ -z "$(listening "$GW_PORT")" ] && { (nohup "$ROOT/scripts/gateway_env.sh" "$PROFILE" >"$STATE/gateway.log" 2>&1 </dev/null &); }
     for _ in $(seq 40); do [ -n "$(listening "$GW_PORT")" ] && break; sleep 0.5; done
     # `config get` redacts secrets, so read the profile's own file (never printed or copied elsewhere)
     TOKEN="$(python3 -c "import json,os,sys;print(json.load(open(os.path.expanduser('~/.openclaw-$PROFILE/openclaw.json')))['gateway']['auth']['token'])")"

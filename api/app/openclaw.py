@@ -17,7 +17,8 @@ import time
 
 import httpx
 
-from . import events, tools
+from . import events, tools, verify
+from .ontology import ontology
 from .config import settings
 
 
@@ -37,21 +38,49 @@ def status() -> dict:
     return info
 
 
+RETRY = ("Your last answer contained figures or record names that no command returned: {bad}. "
+         "Answer this question again, using only what a command prints, and do no arithmetic: {question}")
+
+
+def _checked_answer(messages: list[dict], session: str, agent: str, conversation: str, started: float) -> tuple[str, list[str], bool]:
+    """Ask, check the answer against what the agent read, and ask once more if something is unaccounted for."""
+    asked = [m.get("content", "") for m in messages if m.get("role") == "user"]  # only what the person typed
+    reply = _gateway(messages, session, agent)
+    bad = verify.unsupported(reply, verify.remember(conversation, verify.read_by_agents(started)), asked)
+    if not bad:
+        return reply, [], False
+    events.publish("chat.check", "An answer contained something no record accounts for; asking again", agent=agent)
+    again = RETRY.format(bad=", ".join(bad[:8]), question=asked[-1] if asked else "")
+    try:
+        reply = _gateway([*messages, {"role": "assistant", "content": reply}, {"role": "user", "content": again}], session, agent)
+    except httpx.HTTPError:
+        return reply, bad, True  # the first answer, still marked
+    # the retry message names the bad figures, so it is deliberately not part of what counts as typed by the person
+    return reply, verify.unsupported(reply, verify.remember(conversation, verify.read_by_agents(started)), asked), True
+
+
 def chat(messages: list[dict], session: str, agent: str | None = None, actor: str = "scientist") -> dict:
     agent = agent or settings.openclaw_agent
     question = next((m["content"] for m in reversed(messages) if m.get("role") == "user"), "")
     events.publish("chat.message", question, agent=None, actor=actor, role="user", session=session)
     if settings.openclaw_url and settings.openclaw_token:
         try:
-            started = time.time()
-            reply = _gateway(messages, session, agent)
-            used = tools.calls_since(started)  # what the agent actually called through the API
+            with verify.TURN:  # one agent answer at a time, so an answer is only ever checked against its own reading
+                started = time.time()
+                reply, unverified, retried = _checked_answer(messages, session, agent, f"{actor}\n{session}", started)
+                used = tools.calls_since(started)  # what the agent actually called through the API
+                notices = verify.notices(started)
+            clean = ontology.redact_obj({"t": reply})["t"]  # an identifier never leaves in an answer either
+            if clean != reply:
+                reply, notices = clean, notices + ["An identifier was removed from this answer."]
             events.publish("chat.message", reply[:280], agent=agent, role="assistant", session=session, mode="openclaw")
             events.audit(agent, "answered", f"a question of {len(question)} characters", mode="openclaw", asked_by=actor,
-                         tools=[c["name"] for c in used], sources=len({x for c in used for x in c["sources"]}))
+                         tools=[c["name"] for c in used], sources=len({x for c in used for x in c["sources"]}),
+                         checked="not verified" if unverified else "verified", retried=retried)
             return {"mode": "openclaw", "agent": agent, "content": reply,
                     "tool_calls": [{"name": c["name"], "args": c["args"]} for c in used],
-                    "sources": list(dict.fromkeys(x for c in used for x in c["sources"]))}
+                    "sources": list(dict.fromkeys(x for c in used for x in c["sources"])),
+                    "verified": not unverified, "unverified": unverified[:12], "retried": retried, "notices": notices}
         except httpx.HTTPError as exc:
             events.publish("chat.fallback", f"OpenClaw unreachable ({exc}); answering locally", agent=None)
     out = local_agent(question, actor)

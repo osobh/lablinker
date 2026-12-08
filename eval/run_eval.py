@@ -53,6 +53,27 @@ def nums(text):
     return {float(x.replace(",", "")) for x in re.findall(r"(?<![\w.])-?\d+(?:,\d{3})*(?:\.\d+)?", t)}
 
 
+sys.path.insert(0, os.path.join(ROOT, "api", "app"))
+import verify  # noqa: E402  the app's runtime answer check, recorded beside the grade so its false alarms can be counted
+
+
+def checker(reply, calls, asked):
+    """What the running app would have flagged in this answer (it does not change pass or fail here)."""
+    read = []
+    for c in calls:
+        if c.get("status", 200) >= 400:
+            continue
+        text = c["answer"]
+        try:
+            body = json.loads(text)
+            if isinstance(body, dict) and "answer" in body:
+                text = body["answer"] + "\n" + " ".join(map(str, body.get("sources", [])))
+        except ValueError:
+            pass
+        read.append(text)
+    return verify.unsupported(reply, read, asked)
+
+
 def grade(q, reply, calls, shared_count):
     tool_text = " ".join(c["answer"] + " " + c["data"] for c in calls)
     sources = {s for c in calls for s in c["sources"]}
@@ -140,6 +161,7 @@ def main():
                 res, extra = grade(q, reply, calls, shared)
                 row = {"cell": cell, "rep": rep, "id": q["id"], "split": q["split"], "kind": q["kind"], "lat": round(lat, 1), "tokens": toks, "usage": LAST_USAGE,
                        "checks": res, "pass": all(res.values()), "ungrounded": extra, "reply": reply,
+                       "checker": checker(reply, calls, [q.get("prior", ""), q["q"]]),
                        "tool_text": " ".join(c["answer"] for c in calls)[:6000]}  # kept so a miss can be traced to what the tool said
                 rows.append(row); open(a.out, "a").write(json.dumps(row) + "\n")
                 print(f"{cell} r{rep} {q['id']} {lat:5.1f}s {'PASS' if row['pass'] else 'FAIL ' + ','.join(k for k, v in res.items() if not v)}", flush=True)

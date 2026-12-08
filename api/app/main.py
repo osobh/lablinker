@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 
-from . import auth, cohort, db, events, extract, feedback, guard, jobs, openclaw, pipeline, review, tools
+from . import auth, cohort, db, events, extract, feedback, guard, jobs, openclaw, pipeline, review, tools, verify
 from .agents import AGENTS
 from .config import ROOT, settings
 from .ontology import ontology
@@ -105,6 +105,7 @@ def demo_reset() -> dict:
     events.clear()
     _load_baseline()
     events.publish("demo.reset", "Demo reset: Site A baseline loaded", agent=None)
+    verify.forget_all()
     return status()
 
 
@@ -253,8 +254,8 @@ class Decision(BaseModel):
     code: str = ""             # one-time approval code a person minted, relayed by an agent
 
 
-# --- what agents did over HTTP (OpenClaw skills use urllib), kept for audit views and the eval harness ---
-AGENT_HTTP: list[dict] = []
+# --- what agents did over HTTP (OpenClaw skills use urllib), kept for audit views, the answer check and the eval harness ---
+AGENT_HTTP = verify.AGENT_HTTP
 
 
 @app.middleware("http")
