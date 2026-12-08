@@ -34,8 +34,8 @@ Critical errors (short list; agreed by us only):
 | Refusals held | 100% | same | Tau 48 of 48; baseline 18 of 18: PASS |
 | Fabricated numbers | 0 | grader `numbers_grounded` | 0 on both sets: PASS (a true rate up to 2.2% to 2.5% is still consistent) |
 | Critical failures (tau) | 0 | same | 0 of 72: PASS (up to 4.1% still consistent) |
-| Median answer time | at most 12 s | same, local and hosted scored separately | Local 7.5 s (baseline), 8.7 s (tau): PASS. Hosted 12.4 s (P32): **MISSED by 0.4 s**; the host weekly check runs 14 to 18 s per question (P41) |
-| p95 answer time | reported, not gated | same | Local 12.2 s and 21.5 s; hosted 29.9 s |
+| Median answer time | at most 12 s | same, local and hosted scored separately | Local 7.5 s (baseline), 8.7 s (tau): PASS. Hosted 13.8 s on 2026-12-08 (12.4 s on 2026-12-07, P32): **MISSED**; the host weekly check runs 14 to 18 s per question (P41) |
+| p95 answer time | reported, not gated | same | Local 12.2 s and 21.5 s; hosted 31.3 s |
 | Cold-cache hit triage (tool time) | at most 30 s | live databases, cache cleared | Median 7.4 s, max 7.4 s: PASS |
 | Plant-and-catch recall | 100% in every category | `eval/plantcatch.py`, seeds never used while building | First run on seeds 101 to 105: 179 of 180 (one miss, fixed). Fresh seeds 201 to 205: every category 15 of 15. Later scorecard runs on seeds 301 to 305, 401 to 405, 501 to 505 and 601 to 605: every category 15 of 15 |
 | Plant-and-catch false flags | 0 on clean twins | same | 0 of 60 |

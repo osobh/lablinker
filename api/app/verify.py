@@ -85,6 +85,8 @@ def unsupported(reply: str, evidence: list[str], asked: list[str]) -> list[str]:
         whole = "." not in raw and "e" not in raw.lower()
         if whole and (abs(value) <= 12 or 1900 <= value <= 2100):
             continue
+        if whole and value in rows and re.search(r"\brows?\b", reply, re.I):
+            continue  # a table with a "Row" column lists the numbers bare
         if not _supported(raw, value, known):
             bad.append(raw)
     return list(dict.fromkeys(bad))

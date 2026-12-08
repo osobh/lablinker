@@ -24,6 +24,7 @@ READ = ["Calculation for **EXP-B-1203** (Site B), treated.\n- As recorded: 66.7 
     "FDR 2.3 × 10⁻⁶ (PMID 22722634), fetched on 2026-12-08 (17:23 UTC).", "500 nM is 0.5 µM, since 1 µM = 1000 nM.",
     "TX-17 in HEK293 cells, 3 images, 2 sites, in 2026.", "The change was −4.8% in EXP-B-1203.",
     "| 22722634 | a paper in a table |", "See rows 14–18.", "Links look like https://pubmed.ncbi.nlm.nih.gov/<ID>/ .",
+    "| Subject | Row |\n|---|---|\n| 0414 | 18 |\n| 0414 | 20 |",
     "EXP-B-1203 ran on 20 November 2026.", "See rows 14, 18 and 20.", "Subject 0414 [paper](https://pubmed.ncbi.nlm.nih.gov/22722634/).",
 ])
 def test_answers_that_only_repeat_what_was_read_pass(good):
@@ -35,6 +36,7 @@ def test_answers_that_only_repeat_what_was_read_pass(good):
     ("See EXP-C-1300 for that.", "exp-c-1300"), ("As shown in PMID 12345678.", "12345678"), ("Look at B_tx_9.png.", "b_tx_9.png"),
     ("The p-value is 0.03.", "0.03"), ("There were 41 open items.", "41"),
     ("| 22722635 |", "22722635"), ("See rows 14–99.", "row 99"), ("https://made.up/<ID>", "https://made.up/<id"),
+    ("| Row | Age |\n| 14 | 77 |", "77"), ("The count was 18.", "18"),
     ("See row 99.", "row 99"), ("Read https://example.org/made-up.", "https://example.org/made-up"),
 ])
 def test_planted_figures_and_names_are_caught(bad, found):
