@@ -24,6 +24,8 @@ sources, leaving a number out. Everything else is a disagreement and is appended
 import argparse, glob, hashlib, json, os, re, secrets as pysecrets, subprocess, sys, tempfile, time
 import httpx
 
+RUN = pysecrets.token_hex(3)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = os.path.join(ROOT, ".venv", "bin", "python")
 # Its own OpenClaw profile and gateway port, so it never touches (or waits for) the scratch gateway other runs use on :19002.
@@ -177,7 +179,7 @@ def ask(c: httpx.Client, key: str, q: dict) -> dict:
         text += f" My data-use code is {c.post('/api/grants/code').json()['code']}."
     since = time.time() - 0.5
     for attempt in range(3):
-        r = c.post("/api/chat", json={"messages": [{"role": "user", "content": text}], "session": "shadow-" + q["id"] + str(attempt)})
+        r = c.post("/api/chat", json={"messages": [{"role": "user", "content": text}], "session": f"shadow-{RUN}-{q['id']}-{attempt}"})  # a new session each run: a repeated session lets the agent answer from the chat history without a tool call
         if r.status_code == 200:
             break
         time.sleep(5)

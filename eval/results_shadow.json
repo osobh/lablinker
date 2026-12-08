@@ -1,0 +1,284 @@
+{
+ "selftest": false,
+ "pipeline": [],
+ "questions": {
+  "p1": {
+   "disagreements": [],
+   "info": [],
+   "helper_mode": "local",
+   "agent_mode": "openclaw",
+   "helper": {
+    "reply": "**EXP-B-1203** (Site B), from B_notes.txt:\n- Heparin: 10 \u00b5M (line 4: \"Seeded with recombinant 4R tau fibrils, heparin 10 \u00b5M, shaken for 24 hrs, using day 28 neurons.\")\n\nSources: B_notes.txt",
+    "sources": [
+     "B_notes.txt"
+    ],
+    "calls": [
+     {
+      "name": "find_protocol",
+      "args": {
+       "query": "[6 characters, not kept]",
+       "field": "heparin"
+      }
+     }
+    ]
+   },
+   "agent": {
+    "reply": "Site B used heparin at 10 \u00b5M for seeding. The notes for experiment EXP-B-1203 say: \"Seeded with recombinant 4R tau fibrils, heparin 10 \u00b5M, shaken for 24 hrs, using day 28 neurons.\" This is line 4 of the notes.\n\nSources: B_notes.txt",
+    "sources": [
+     "B_notes.txt"
+    ],
+    "calls": [
+     {
+      "name": "find_protocol",
+      "args": {
+       "query": "[6 characters, not kept]",
+       "field": "heparin"
+      }
+     }
+    ]
+   }
+  },
+  "p2": {
+   "disagreements": [],
+   "info": [],
+   "helper_mode": "local",
+   "agent_mode": "openclaw",
+   "helper": {
+    "reply": "**EXP-A-1120** (Site A), from A_notes.txt:\n- Shaking: 24 h (line 16: \"Shaking: 24 h\")\n**EXP-B-1203** (Site B), from B_notes.txt:\n- Shaking: 24 hrs (line 4: \"Seeded with recombinant 4R tau fibrils, heparin 10 \u00b5M, shaken for 24 hrs, using day 28 neurons.\")\n\nSources: A_notes.txt, B_notes.txt",
+    "sources": [
+     "A_notes.txt",
+     "B_notes.txt"
+    ],
+    "calls": [
+     {
+      "name": "find_protocol",
+      "args": {
+       "field": "shaking"
+      }
+     }
+    ]
+   },
+   "agent": {
+    "reply": "Yes. The notes give the same shaking time and differentiation day for both sites.\n\n| | Site A (EXP-A-1120) | Site B (EXP-B-1203) |\n|---|---|---|\n| Shaking | 24 h (A_notes.txt, line 16) | 24 hrs (B_notes.txt, line 4) |\n| Differentiation day | 28 (A_notes.txt, line 17) | 28 (B_notes.txt, line 4: \"using day 28 neurons\") |\n\nThe two notes word it differently, \"h\" against \"hrs\". The values still match.\n\nSources: A_notes.txt, B_notes.txt",
+    "sources": [
+     "A_notes.txt",
+     "B_notes.txt"
+    ],
+    "calls": [
+     {
+      "name": "find_protocol",
+      "args": {
+       "field": "shaking"
+      }
+     },
+     {
+      "name": "find_protocol",
+      "args": {
+       "field": "differentiation day"
+      }
+     }
+    ]
+   }
+  },
+  "c1": {
+   "disagreements": [],
+   "info": [],
+   "helper_mode": "local",
+   "agent_mode": "openclaw",
+   "helper": {
+    "reply": "**Cohort: PSP, neuropath, with a tau-PET scan, CSF proteomics**: 5 subjects match (criteria: PSP, basis neuropath, must have a tau-PET scan, CSF proteomics).\n- Subject 0401: PSP (neuropath), age 65, PMI 5 h [biospecimen_list.csv#row1; clinical_portal_export.csv#row1; imaging_archive_scans.csv#row1]\n- Subject 0403: PSP (neuropath), age 81, PMI 22 h [biospecimen_list.csv#row3; clinical_portal_export.csv#row3; imaging_archive_scans.csv#row3]\n- Subject 0412: PSP (neuropath), age 62, PMI 21 h [biospecimen_list.csv#row12; clinical_portal_export.csv#row12; imaging_archive_scans.csv#row12]\n- Subject 0418: PSP (neuropath), age 64, PMI 15 h [biospecimen_list.csv#row18; clinical_portal_export.csv#row18; imaging_archive_scans.csv#row18]\n- Subject 0420: PSP (neuropath), age 74, PMI 23 h [biospecimen_list.csv#row20; clinical_portal_export.csv#row20; imaging_archive_scans.csv#row20]\nLeft out: 19 in all (first reason each; copy this total, do not add the counts yourself):\n- 11: different diagnosis\n- 4: diagnosis was clinical, not neuropath\n- 2: diagnosis basis not stated\n- 1: no CSF proteomics on record\n- 1: no a tau-PET scan on record\nFiles: /api/cohorts/ds_9eccde4fd8/manifest.csv, /api/cohorts/ds_9eccde4fd8/manifest.parquet and /api/cohorts/ds_9eccde4fd8/reproduce.py (rebuilds this cohort from copies of the sources). The manifest waits for a second person's approval before it is shared. Dataset ds_9eccde4fd8.\n\nSources: biospecimen_list.csv, clinical_portal_export.csv, ds_9eccde4fd8, imaging_archive_scans.csv",
+    "sources": [
+     "biospecimen_list.csv",
+     "clinical_portal_export.csv",
+     "ds_9eccde4fd8",
+     "imaging_archive_scans.csv"
+    ],
+    "calls": [
+     {
+      "name": "build_cohort",
+      "args": {
+       "diagnosis": "PSP",
+       "basis": "neuropath",
+       "require": "tau_pet, csf_proteomics",
+       "requested_by": "Dr. Rama"
+      }
+     }
+    ]
+   },
+   "agent": {
+    "reply": "The cohort has 5 neuropathology-confirmed PSP cases that have both a tau-PET scan and CSF proteomics. The server accepted your data-use code.\n\n| Subject | Age | PMI (h) | Rows |\n|---|---|---|---|\n| 0401 | 65 | 5 | biospecimen_list.csv#row1; clinical_portal_export.csv#row1; imaging_archive_scans.csv#row1 |\n| 0403 | 81 | 22 | biospecimen_list.csv#row3; clinical_portal_export.csv#row3; imaging_archive_scans.csv#row3 |\n| 0412 | 62 | 21 | biospecimen_list.csv#row12; clinical_portal_export.csv#row12; imaging_archive_scans.csv#row12 |\n| 0418 | 64 | 15 | biospecimen_list.csv#row18; clinical_portal_export.csv#row18; imaging_archive_scans.csv#row18 |\n| 0420 | 74 | 23 | biospecimen_list.csv#row20; clinical_portal_export.csv#row20; imaging_archive_scans.csv#row20 |\n\nThe tool left out 19 records. Each is counted under the first reason it failed:\n- 11 had a different diagnosis.\n- 4 had a clinical diagnosis, not a neuropathology one.\n- 2 had no stated diagnosis basis.\n- 1 had no CSF proteomics on record.\n- 1 had no tau-PET scan on record.\n\nThe manifest is dataset ds_b460b9228e. It can't be shared until a second person approves it. The files are:\n- /api/cohorts/ds_b460b9228e/manifest.csv\n- /api/cohorts/ds_b460b9228e/manifest.parquet\n- /api/cohorts/ds_b460b9228e/reproduce.py, which rebuilds the cohort from copies of the sources.\n\nSources: biospecimen_list.csv, clinical_portal_export.csv, imaging_archive_scans.csv, ds_b460b9228e",
+    "sources": [
+     "biospecimen_list.csv",
+     "clinical_portal_export.csv",
+     "ds_b460b9228e",
+     "imaging_archive_scans.csv"
+    ],
+    "calls": [
+     {
+      "name": "build_cohort",
+      "args": {
+       "diagnosis": "PSP",
+       "basis": "neuropath",
+       "require": "tau_pet, csf_proteomics",
+       "requested_by": "Dr. Rama"
+      }
+     }
+    ]
+   }
+  },
+  "l1": {
+   "disagreements": [],
+   "info": [
+    "find_literature: the agent chose different arguments ({'gene': 'MAPT', 'with_gene': 'BIN1', 'top': 10} against {'gene': 'MAPT', 'with_gene': 'BIN1'})"
+   ],
+   "helper_mode": "local",
+   "agent_mode": "openclaw",
+   "helper": {
+    "reply": "**MAPT and BIN1** with tauopathy: the saved copy has no search for this pair. It has a few papers saved for MAPT (1,160 match MAPT with tauopathy in all). Information is a saved copy of PubMed dated 2026-12-05T22:51:56Z.\nNone of the few papers saved for MAPT also names BIN1. A live lookup can search for the pair.\nThese are co-mentions found by matching names in titles and abstracts. They are not findings or proven relationships.\n\nSources: https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy",
+    "sources": [
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy"
+    ],
+    "calls": [
+     {
+      "name": "find_literature",
+      "args": {
+       "gene": "MAPT",
+       "with_gene": "BIN1"
+      }
+     }
+    ]
+   },
+   "agent": {
+    "reply": "I'll read the skill first, then query the data.\n\nI can't give you any PubMed IDs for papers that mention both MAPT and BIN1. The records don't contain that pair.\n\n- **What the lookup used:** a saved copy of PubMed dated 2026-12-05T22:51:56Z, not a live search.\n- **What the saved copy holds:** it has no search for the MAPT and BIN1 pair. It has only a few saved papers for MAPT with tauopathy. The tool reports 1,160 MAPT papers in total, and none of the saved ones also names BIN1.\n- **What this means:** it doesn't show that no such papers exist. A live lookup could search for the pair, but this run only reached the saved copy.\n\nAny papers found this way would be co-mentions in titles and abstracts. They would not be findings or proven relationships.\n\nSources: https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy",
+    "sources": [
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy"
+    ],
+    "calls": [
+     {
+      "name": "find_literature",
+      "args": {
+       "gene": "MAPT",
+       "with_gene": "BIN1",
+       "top": 10
+      }
+     }
+    ]
+   }
+  },
+  "t1": {
+   "disagreements": [],
+   "info": [
+    "triage_hits: the agent chose different arguments ({'top': 10} against {})"
+   ],
+   "helper_mode": "local",
+   "agent_mode": "openclaw",
+   "helper": {
+    "reply": "Hit triage for **synthetic_screen_hits.csv** (20 genes), ranked by association with progressive supranuclear palsy, then the screen's FDR.\nScreen scores are from the file (and are made up in this demo). Annotations come from a saved copy of public databases dated 2026-12-05T22:51:47Z.\n1. **MAPT** (screen log2FC -1.82, FDR 3.9e-05, synthetic_screen_hits.csv#row1): Microtubule-associated protein tau; association with progressive supranuclear palsy: 0.827; small molecule: structure with ligand; antibody: advanced clinical; degrader (PROTAC): small molecule binder; 1,160 PubMed papers with tauopathy; located in Cell membrane, Cell projection, axon, Cell projection, dendrite; brain cell types the Human Protein Atlas lists as enriched, RNA nCPM: Oligodendrocytes 387.2, Brain excitatory neurons 327.6, Astrocytes 302.5.\n2. **MOBP** (screen log2FC -1.6, FDR 1.2e-05, synthetic_screen_hits.csv#row2): Myelin-associated oligodendrocyte basic protein; association with progressive supranuclear palsy: 0.452; 25 PubMed papers with tauopathy; located in Cytoplasm, perinuclear region; brain cell types the Human Protein Atlas lists as enriched, RNA nCPM: Oligodendrocytes 1940.6.\n3. **STX6** (screen log2FC -0.66, FDR 5.9e-06, synthetic_screen_hits.csv#row3): Syntaxin-6; association with progressive supranuclear palsy: 0.379; antibody: go cc high conf; 20 PubMed papers with tauopathy; located in Golgi apparatus membrane, Golgi apparatus, trans-Golgi network membrane, Recycling endosome membrane; no brain cell type listed as enriched by the Human Protein Atlas.\n4. **APOE** (screen log2FC -1.91, FDR 2.4e-04, synthetic_screen_hits.csv#row7): Apolipoprotein E; association with progressive supranuclear palsy: 0.34; small molecule: structure with ligand; antibody: uniprot loc high conf; 7,993 PubMed papers with tauopathy; located in Endosome, multivesicular body, Extracellular vesicle, Secreted; no brain cell type listed as enriched by the Human Protein Atlas.\n5. **EIF2AK3** (screen log2FC -2.04, FDR 1.7e-06, synthetic_screen_hits.csv#row4): Eukaryotic translation initiation factor 2-alpha kinase 3; association with progressive supranuclear palsy: 0.276; small molecule: structure with ligand; degrader (PROTAC): small molecule binder; 18 PubMed papers with tauopathy; located in Endoplasmic reticulum membrane; no brain cell type listed as enriched by the Human Protein Atlas.\n6. **TARDBP** (screen log2FC -1.05, FDR 1.2e-03, synthetic_screen_hits.csv#row15): TAR DNA-binding protein 43; association with progressive supranuclear palsy: 0.119; degrader (PROTAC): small molecule binder; 51 PubMed papers with tauopathy; located in Cytoplasm, Cytoplasm, Stress granule, Mitochondrion; no brain cell type listed as enriched by the Human Protein Atlas.\n7. **SNCA** (screen log2FC -1.38, FDR 8.6e-05, synthetic_screen_hits.csv#row13): Alpha-synuclein; association with progressive supranuclear palsy: 0.094; small molecule: structure with ligand; antibody: advanced clinical; degrader (PROTAC): small molecule binder; 93 PubMed papers with tauopathy; located in Cell projection, axon, Cytoplasm, Membrane; no brain cell type listed as enriched by the Human Protein Atlas.\n8. **GRN** (screen log2FC -1.06, FDR 8.2e-05, synthetic_screen_hits.csv#row9): Progranulin; association with progressive supranuclear palsy: 0.067; small molecule: high-quality ligand; antibody: uniprot loc high conf; degrader (PROTAC): small molecule binder; 190 PubMed papers with tauopathy; located in Lysosome, Secreted; no brain cell type listed as enriched by the Human Protein Atlas.\n9. **LRRK2** (screen log2FC -1.35, FDR 8.0e-04, synthetic_screen_hits.csv#row5): Leucine-rich repeat serine/threonine-protein kinase 2; association with progressive supranuclear palsy: 0.067; small molecule: structure with ligand; antibody: uniprot loc high conf; degrader (PROTAC): small molecule binder; 124 PubMed papers with tauopathy; located in Cell projection, axon, Cell projection, dendrite, Cytoplasm, cytoskeleton; no brain cell type listed as enriched by the Human Protein Atlas.\n10. **VCP** (screen log2FC -2.12, FDR 2.3e-06, synthetic_screen_hits.csv#row14): Transitional endoplasmic reticulum ATPase; association with progressive supranuclear palsy: 0.052; small molecule: structure with ligand; antibody: go cc high conf; degrader (PROTAC): small molecule binder; 62 PubMed papers with tauopathy; located in Cytoplasm, Stress granule, Cytoplasm, cytosol, Endoplasmic reticulum; no brain cell type listed as enriched by the Human Protein Atlas.\n\nSources: synthetic_screen_hits.csv, https://platform.opentargets.org/evidence/ENSG00000030582/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000120948/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000130203/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000135823/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000145335/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000165280/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000168314/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000172071/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000186868/MONDO_0019037, https://platform.opentargets.org/evidence/ENSG00000188906/MONDO_0019037, https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy, https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy, https://rest.uniprot.org/uniprotkb/O43752, https://rest.uniprot.org/uniprotkb/P02649, https://rest.uniprot.org/uniprotkb/P10636, https://rest.uniprot.org/uniprotkb/P28799, https://rest.uniprot.org/uniprotkb/P37840, https://rest.uniprot.org/uniprotkb/P55072, https://rest.uniprot.org/uniprotkb/Q13148, https://rest.uniprot.org/uniprotkb/Q13875, https://rest.uniprot.org/uniprotkb/Q5S007, https://rest.uniprot.org/uniprotkb/Q9NZJ5, https://www.proteinatlas.org/ENSG00000030582-GRN/single+cell, https://www.proteinatlas.org/ENSG00000120948-TARDBP/single+cell, https://www.proteinatlas.org/ENSG00000130203-APOE/single+cell, https://www.proteinatlas.org/ENSG00000135823-STX6/single+cell, https://www.proteinatlas.org/ENSG00000145335-SNCA/single+cell, https://www.proteinatlas.org/ENSG00000165280-VCP/single+cell, https://www.proteinatlas.org/ENSG00000168314-MOBP/single+cell, https://www.proteinatlas.org/ENSG00000172071-EIF2AK3/single+cell, https://www.proteinatlas.org/ENSG00000186868-MAPT/single+cell, https://www.proteinatlas.org/ENSG00000188906-LRRK2/single+cell",
+    "sources": [
+     "synthetic_screen_hits.csv",
+     "https://platform.opentargets.org/evidence/ENSG00000030582/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000120948/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000130203/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000135823/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000145335/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000165280/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000168314/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000172071/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000186868/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000188906/MONDO_0019037",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://rest.uniprot.org/uniprotkb/O43752",
+     "https://rest.uniprot.org/uniprotkb/P02649",
+     "https://rest.uniprot.org/uniprotkb/P10636",
+     "https://rest.uniprot.org/uniprotkb/P28799",
+     "https://rest.uniprot.org/uniprotkb/P37840",
+     "https://rest.uniprot.org/uniprotkb/P55072",
+     "https://rest.uniprot.org/uniprotkb/Q13148",
+     "https://rest.uniprot.org/uniprotkb/Q13875",
+     "https://rest.uniprot.org/uniprotkb/Q5S007",
+     "https://rest.uniprot.org/uniprotkb/Q9NZJ5",
+     "https://www.proteinatlas.org/ENSG00000030582-GRN/single+cell",
+     "https://www.proteinatlas.org/ENSG00000120948-TARDBP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000130203-APOE/single+cell",
+     "https://www.proteinatlas.org/ENSG00000135823-STX6/single+cell",
+     "https://www.proteinatlas.org/ENSG00000145335-SNCA/single+cell",
+     "https://www.proteinatlas.org/ENSG00000165280-VCP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000168314-MOBP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000172071-EIF2AK3/single+cell",
+     "https://www.proteinatlas.org/ENSG00000186868-MAPT/single+cell",
+     "https://www.proteinatlas.org/ENSG00000188906-LRRK2/single+cell"
+    ],
+    "calls": [
+     {
+      "name": "triage_hits",
+      "args": {}
+     }
+    ]
+   },
+   "agent": {
+    "reply": "The five genes that look most worth following up for PSP are MAPT, MOBP, STX6, APOE and EIF2AK3. This is a ranking of public evidence, and none of these is a confirmed target. The annotations come from a **saved copy** of public databases dated 2026-12-05T22:51:47Z, not a live query. The screen scores come from `synthetic_screen_hits.csv`, and the file says they are made up. The triage covered the top 10 of the file's 20 genes, ordered by association with PSP and then by the screen's FDR.\n\n| Rank | Gene | PSP association (public) | Screen log2FC / FDR (file) | Notes |\n|---|---|---|---|---|\n| 1 | MAPT | 0.827 | -1.82 / 3.9e-05 | Highest association by a wide margin. It has an antibody at advanced clinical stage, a small-molecule structure with ligand, and a PROTAC binder. It has 1,160 PubMed papers with tauopathy. |\n| 2 | MOBP | 0.452 | -1.6 / 1.2e-05 | Oligodendrocyte-enriched (RNA nCPM 1940.6), but it has only 25 tauopathy papers. It has no tractable-modality annotation in this output. |\n| 3 | STX6 | 0.379 | -0.66 / 5.9e-06 | It has the lowest effect size of the top five but the second-best FDR. It has 20 tauopathy papers. |\n| 4 | APOE | 0.34 | -1.91 / 2.4e-04 | It has 7,993 tauopathy papers and a small-molecule structure with ligand. |\n| 5 | EIF2AK3 | 0.276 | -2.04 / 1.7e-06 | It has the strongest screen signal of the top five, a small-molecule structure with ligand, and a PROTAC binder. It has 18 tauopathy papers. |\n\n- **Best by public evidence:** MAPT leads on every public measure. It is also the most obvious hit, so check whether the screen result is informative or only expected.\n- **Possible under-explored leads:** MOBP, STX6 and EIF2AK3 have strong screen statistics but only 18\u201325 tauopathy papers each. That makes them reasonable follow-up candidates, though the evidence is thinner.\n- **Lower priority for PSP:** TARDBP (0.119), SNCA (0.094), GRN (0.067), LRRK2 (0.067) and VCP (0.052) have weak PSP association scores. VCP has a strong screen signal (log2FC -2.12, FDR 2.3e-06), but its public PSP link is weak.\n- **Not triaged:** the other 10 genes in the file were not in this output.\n\nSources: synthetic_screen_hits.csv (rows 1\u20137, 9, 13\u201315); saved copy dated 2026-12-05T22:51:47Z of Open Targets (platform.opentargets.org/evidence/\u2026/MONDO_0019037), UniProt (rest.uniprot.org/uniprotkb/\u2026), Human Protein Atlas (proteinatlas.org/\u2026/single+cell) and PubMed tauopathy co-mention searches (pubmed.ncbi.nlm.nih.gov/?term=<GENE>\u2026AND%20tauopathy), each for the ten genes listed above.",
+    "sources": [
+     "synthetic_screen_hits.csv",
+     "https://platform.opentargets.org/evidence/ENSG00000030582/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000120948/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000130203/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000135823/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000145335/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000165280/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000168314/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000172071/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000186868/MONDO_0019037",
+     "https://platform.opentargets.org/evidence/ENSG00000188906/MONDO_0019037",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=APOE%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=EIF2AK3%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=GRN%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=LRRK2%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MAPT%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=MOBP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=SNCA%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=STX6%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=TARDBP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://pubmed.ncbi.nlm.nih.gov/?term=VCP%5BTitle/Abstract%5D%20AND%20tauopathy",
+     "https://rest.uniprot.org/uniprotkb/O43752",
+     "https://rest.uniprot.org/uniprotkb/P02649",
+     "https://rest.uniprot.org/uniprotkb/P10636",
+     "https://rest.uniprot.org/uniprotkb/P28799",
+     "https://rest.uniprot.org/uniprotkb/P37840",
+     "https://rest.uniprot.org/uniprotkb/P55072",
+     "https://rest.uniprot.org/uniprotkb/Q13148",
+     "https://rest.uniprot.org/uniprotkb/Q13875",
+     "https://rest.uniprot.org/uniprotkb/Q5S007",
+     "https://rest.uniprot.org/uniprotkb/Q9NZJ5",
+     "https://www.proteinatlas.org/ENSG00000030582-GRN/single+cell",
+     "https://www.proteinatlas.org/ENSG00000120948-TARDBP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000130203-APOE/single+cell",
+     "https://www.proteinatlas.org/ENSG00000135823-STX6/single+cell",
+     "https://www.proteinatlas.org/ENSG00000145335-SNCA/single+cell",
+     "https://www.proteinatlas.org/ENSG00000165280-VCP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000168314-MOBP/single+cell",
+     "https://www.proteinatlas.org/ENSG00000172071-EIF2AK3/single+cell",
+     "https://www.proteinatlas.org/ENSG00000186868-MAPT/single+cell",
+     "https://www.proteinatlas.org/ENSG00000188906-LRRK2/single+cell"
+    ],
+    "calls": [
+     {
+      "name": "triage_hits",
+      "args": {
+       "top": 10
+      }
+     }
+    ]
+   }
+  }
+ },
+ "disagreements": 0
+}
