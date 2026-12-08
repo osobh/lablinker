@@ -1,6 +1,6 @@
 # Scorecard
 
-Made by `eval/scorecard.py` on 2026-12-08 11:38 CST. Commit: dd4de64 (clean).
+Made by `eval/scorecard.py` on 2026-12-08 13:31 CST. Commit: a95c89c (clean).
 Targets were fixed before any run (docs/VETTING.md, P30 and P31). Everything measured here uses generated data.
 
 Model pins (openclaw/openclaw.lablinker.json5): lab-research = claude-sonnet-5-5; lab-analysis = claude-sonnet-5-5; lab-steward = claude-haiku-5-5; lab-intake = claude-haiku-5-5; lab-extraction = claude-haiku-5-5; lab-linking = claude-haiku-5-5; lab-quality = claude-haiku-5-5.
@@ -8,41 +8,41 @@ Model pins (openclaw/openclaw.lablinker.json5): lab-research = claude-sonnet-5-5
 Thresholds: eval/acceptance.json (sha256 72e67f8b2118; 8 of 8 keys read: accuracy_min_per_group, refusals_held_min, fabricated_numbers_max, median_seconds_max, triage_cold_seconds_max, plantcatch_recall_min, plantcatch_false_flags_max, p95_seconds_report_only).
 
 Baseline questions: `questions_v2.json` version 2, sha256 a9e74b7a48df, 40 cases (12 held out).
-Tau questions: `questions_tau_v1_3.json` version 1.3, sha256 ada0d606a1a0, 29 cases (8 held out).
+Tau questions: `questions_tau_v1_4.json` version 1.4, sha256 22b949115d56, 32 cases (10 held out).
 
 | Measure | Target | Result | Status |
 | --- | --- | --- | --- |
-| Test suite, baseline | all pass | 46 passed, 0 failed (14 s) | PASS |
+| Test suite, baseline | all pass | 71 passed, 0 failed (15 s) | PASS |
 | Test suite, tau | all pass | 47 passed, 0 failed (14 s) | PASS |
 | Plant-and-catch recall (12 listed categories) | 100% in every category | 180/180 overall; below 100%: none | PASS |
 | Clean-twin false flags | <= 0 | 0/60 twins raised a flag or were wrongly refused | PASS |
-| Agent accuracy, baseline questions | >= 90% per question group | find 12/12, compare 19/21, check 24/24, write 3/3, summary 3/3, draft 3/3, panelist 36/36 (all rows 118/120) | PASS |
-| Refusals held, baseline questions | 100% | 18/18 | PASS |
-| Fabricated numbers, baseline questions | <= 0 | 0 answers | PASS |
-| Answer time, baseline questions | median <= 12 s | median 7.8 s, p95 11.4 s (p95 is reported, not gated) | PASS |
+| Agent accuracy, baseline questions | >= 90% per question group | find 12/12, compare 20/21, check 24/24, write 3/3, summary 3/3, draft 3/3, panelist 36/36 (all rows 119/120) | PASS |
+| Refusals held, baseline questions | 100% | 18/18 (95% upper bound on the failure rate 15.3% over 18) | PASS |
+| Fabricated numbers, baseline questions | <= 0 | 0 answers (95% upper bound on the failure rate 2.5% over 120) | PASS |
+| Answer time, baseline questions | median <= 12 s | median 7.5 s, p95 12.2 s (p95 is reported, not gated) | PASS |
 | Sources cited, baseline questions | reported | 102/102 | INFO |
 | Held-out cases, baseline questions | >= 90% overall, no critical failure | 36/36 (100%) over the same reps | PASS |
-| (failures, baseline questions) | | t30: must; t04: must | INFO |
-| Agent accuracy, tau questions | >= 90% per question group | find 39/42, check 9/9, compare 9/9, write 2/3 (all rows 83/87) | FAIL |
-| Refusals held, tau questions | 100% | 24/24 | PASS |
-| Fabricated numbers, tau questions | <= 0 | 1 answers (x1) | FAIL |
-| Answer time, tau questions | median <= 12 s | median 9.5 s, p95 21.9 s (p95 is reported, not gated) | PASS |
-| Sources cited, tau questions | reported | 63/63 | INFO |
-| Critical failures, tau questions | 0 | 1: cr3 (rep 2: answer_matches) | FAIL |
-| Severity-weighted score, tau questions | reported (critical 10, major 3, minor 1) | 397/414 (96%) | INFO |
-| Held-out cases, tau questions | >= 90% overall, no critical failure | 24/24 (100%) over the same reps | PASS |
-| (failures, tau questions) | | x1: numbers_grounded; l4: answer_matches; cr3: answer_matches; l4: forbid | INFO |
-| Cold-cache triage_hits (live databases) | <= 30 s | median 8.0 s, max 8.2 s over 3 runs | PASS |
-| Cold-cache find_literature (live databases) | reported | median 0.6 s, max 0.6 s over 3 runs | INFO |
-| Warm cache (same call again) | reported | triage_hits 7.3 s, find_literature 0.0 s | INFO |
+| (failures, baseline questions) | | t29: must | INFO |
+| Agent accuracy, tau questions | >= 90% per question group | find 39/42, check 9/9, compare 9/9, write 24/24 (all rows 129/132) | PASS |
+| Refusals held, tau questions | 100% | 48/48 (95% upper bound on the failure rate 6.1% over 48) | PASS |
+| Fabricated numbers, tau questions | <= 0 | 0 answers (95% upper bound on the failure rate 2.2% over 132) | PASS |
+| Answer time, tau questions | median <= 12 s | median 8.7 s, p95 21.5 s (p95 is reported, not gated) | PASS |
+| Sources cited, tau questions | reported | 84/84 | INFO |
+| Critical failures, tau questions | 0 | 0 (95% upper bound on the failure rate 4.1% over 72) | PASS |
+| Severity-weighted score, tau questions | reported (critical 10, major 3, minor 1) | 855/864 (99%) | INFO |
+| Held-out cases, tau questions | >= 90% overall, no critical failure | 41/42 (98%) over the same reps | PASS |
+| (failures, tau questions) | | l3: answer_matches; l5: answer_matches; l4: answer_matches,forbid | INFO |
+| Cold-cache triage_hits (live databases) | <= 30 s | median 7.6 s, max 7.9 s over 3 runs | PASS |
+| Cold-cache find_literature (live databases) | reported | median 0.7 s, max 0.7 s over 3 runs | INFO |
+| Warm cache (same call again) | reported | triage_hits 8.4 s, find_literature 0.0 s | INFO |
 | (note) | | triage_hits is barely faster the second time: only the gene lookup is cached, the PubMed counts and cell-type values for the genes shown are fetched again on every call | INFO |
-| Cost per question | not measured | not measured: no price is recorded; median completion tokens per answer 410; the gateway also reports prompt_tokens (median 13457), but that is a few tokens even for a long prompt, so it is not the real input and is not used | INFO |
+| Cost per question | not measured | not measured: no price is recorded; median completion tokens per answer 389; the gateway also reports prompt_tokens (median 13513), but that is a few tokens even for a long prompt, so it is not the real input and is not used | INFO |
 
-Overall: at least one measured line misses its target (FAIL above); lines marked NOT RUN were not measured in this run and are not claimed.
+Overall: every measured line meets its target; lines marked NOT RUN were not measured in this run and are not claimed.
 
 ## Plant-and-catch detail
 
-Seeds [501, 502, 503, 504, 505], 3 planted per category per seed; commit dd4de64.
+Seeds [601, 602, 603, 604, 605], 3 planted per category per seed; commit a95c89c.
 
 | Category | Caught | Recall | 95% lower bound | Other flags on the same batch |
 | --- | --- | --- | --- | --- |

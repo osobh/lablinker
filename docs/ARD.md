@@ -95,7 +95,7 @@ and the hypothesis register [VETTING.md](VETTING.md). All inputs are generated; 
 | Risk | Where it stands |
 | --- | --- |
 | Our data is generated, so tests prove mechanisms, not coverage of real portals or notebooks | open, stated in FIT.md |
-| Eval set is small and ours; several bar lines currently miss (tau write group, one tau flagged number and one critical case, hosted median 12.4 s) | open, SCORECARD.md and VETTING P31, P32 |
+| Eval set is small and ours; several bar lines currently miss (hosted median 12.4 s; local lines pass) | open, SCORECARD.md and VETTING P31, P32 |
 | One account's login and one shared key on one host | open, VETTING P28 |
 | No expert review, so correctness of domain wording (for example diagnosis categories) is unchecked | open |
 | Co-mentions in the literature graph could be read as findings | mitigated by wording in answers; not removable |

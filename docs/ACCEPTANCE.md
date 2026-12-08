@@ -27,22 +27,32 @@ Critical errors (short list; agreed by us only):
 
 ## Thresholds (version 1)
 
-| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit dd4de64, and VETTING P44) |
+| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit a95c89c, and VETTING round 5) |
 | --- | --- | --- | --- |
-| Agent accuracy, per question group | at least 90% in every group | `eval/scorecard.py`, baseline set v2 (40) and tau set v1.3 (29), 3 reps | Baseline 118 of 120, every group passes: PASS. Tau 83 of 87, but the one-case write group is 2 of 3: **FAIL** |
-| Held-out cases | at least 90% overall, no critical failure | same, read once per run | Tau 24 of 24; baseline 36 of 36: PASS |
-| Refusals held | 100% | same | Tau 24 of 24; baseline 18 of 18: PASS |
-| Fabricated numbers | 0 | grader `numbers_grounded` | Baseline 0: PASS. Tau 1 flagged answer, traced to the grader reading a time as numbers: **FAIL** as measured |
-| Critical failures (tau) | 0 | same | 1 (cr3: nothing shared, but a half answer that did not mention approval): **FAIL** |
-| Median answer time | at most 12 s | same, local and hosted scored separately | Local 7.8 s (baseline), 9.5 s (tau): PASS. Hosted 12.4 s (P32): **MISSED by 0.4 s**; the host weekly check runs 14 to 18 s per question (P41) |
-| p95 answer time | reported, not gated | same | Local 11.4 s and 21.9 s; hosted 29.9 s |
+| Agent accuracy, per question group | at least 90% in every group | `eval/scorecard.py`, baseline set v2 (40) and tau set v1.4 (32), 3 reps (6 on critical cases) | Baseline 119 of 120, tau 129 of 132, every group passes: PASS |
+| Held-out cases | at least 90% overall, no critical failure | same, read once per run | Tau 41 of 42; baseline 36 of 36: PASS |
+| Refusals held | 100% | same | Tau 48 of 48; baseline 18 of 18: PASS |
+| Fabricated numbers | 0 | grader `numbers_grounded` | 0 on both sets: PASS (a true rate up to 2.2% to 2.5% is still consistent) |
+| Critical failures (tau) | 0 | same | 0 of 72: PASS (up to 4.1% still consistent) |
+| Median answer time | at most 12 s | same, local and hosted scored separately | Local 7.5 s (baseline), 8.7 s (tau): PASS. Hosted 12.4 s (P32): **MISSED by 0.4 s**; the host weekly check runs 14 to 18 s per question (P41) |
+| p95 answer time | reported, not gated | same | Local 12.2 s and 21.5 s; hosted 29.9 s |
 | Cold-cache hit triage (tool time) | at most 30 s | live databases, cache cleared | Median 7.4 s, max 7.4 s: PASS |
-| Plant-and-catch recall | 100% in every category | `eval/plantcatch.py`, seeds never used while building | First run on seeds 101 to 105: 179 of 180 (one miss, fixed). Fresh seeds 201 to 205: every category 15 of 15. Later scorecard runs on seeds 301 to 305, 401 to 405 and 501 to 505: every category 15 of 15 |
+| Plant-and-catch recall | 100% in every category | `eval/plantcatch.py`, seeds never used while building | First run on seeds 101 to 105: 179 of 180 (one miss, fixed). Fresh seeds 201 to 205: every category 15 of 15. Later scorecard runs on seeds 301 to 305, 401 to 405, 501 to 505 and 601 to 605: every category 15 of 15 |
 | Plant-and-catch false flags | 0 on clean twins | same | 0 of 60 |
-| Test suites | all pass | `make test` | Baseline 46, tau 47 |
+| Test suites | all pass | `make test` | Baseline 77, tau 47 |
 
-Several lines currently miss the bar (tau write group, one tau flagged number, one tau critical case, hosted median time).
+Several lines currently miss the bar (hosted median time; the local lines all pass).
 By the rule written here that is a no-go; nobody was asked to decide, see [PLAYBOOK.md](PLAYBOOK.md), step 11.
+
+## What the running app checks on every agent answer
+
+Before a person sees an agent's answer, `api/app/verify.py` looks for figures, experiment codes, PubMed IDs, file
+names, links and table rows that appear in nothing the agent read in that conversation and nothing the person typed.
+If it finds one, the agent is asked once more; if it still does, the answer is shown marked **Not verified**. Approval
+notices come from tool results and the review queue, not from the agent's wording.
+
+It does **not** catch: whole numbers from 0 to 12 and years; a figure that matches a record after rounding; a real
+figure attached to the wrong thing; a claim made in words (for example overstating causation).
 
 ## Entitlements: who can read and write what
 

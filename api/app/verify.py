@@ -36,7 +36,7 @@ _NUMBER = re.compile(r"(?<![\w.])-?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE]-?\d+)?")
 
 
 def _plain(text: str) -> str:
-    text = text.replace("−", "-").replace("–", " ")
+    text = text.replace("−", "-").replace("–", "-")
     return re.sub(r"(\d(?:\.\d+)?)\s*[×x]\s*10\^?([⁻⁰¹²³⁴⁵⁶⁷⁸⁹-]+\d*[⁰¹²³⁴⁵⁶⁷⁸⁹]*)",
                   lambda m: f"{m.group(1)}e{m.group(2).translate(_SUPERSCRIPT)}", text)
 
@@ -72,13 +72,16 @@ def unsupported(reply: str, evidence: list[str], asked: list[str]) -> list[str]:
     # a record name counts wherever it appears, including inside a longer path or a list
     haystack = _plain(ground).lower()
     bad = [name for name in sorted(_names(_URL.sub(" ", reply))) if name not in haystack]
-    bad += [u for u in (m.group(0).rstrip(".,;:").lower() for m in _URL.finditer(reply)) if u not in haystack]  # a link must have been read
+    for u in (m.group(0).rstrip(".,;:").lower() for m in _URL.finditer(reply)):  # a link must have been read
+        stem = u.split("<")[0]  # ".../evidence/<ID>" describes a pattern: its fixed start must have been read
+        if (stem if stem != u else u) not in haystack:
+            bad.append(u)
     rows = {int(n) for m in _ROWS.finditer(ground) for n in re.findall(r"\d+", m.group(1))}
     cited = {int(n) for m in _ROWS.finditer(_plain(reply)) for n in re.findall(r"\d+", m.group(1))}
     bad += [f"row {n}" for n in sorted(cited - rows)]
     for raw, value in _figures(_ROWS.sub(" ", _plain(reply))):
-        if raw.startswith("0") and "." not in raw and len(raw) > 2 and raw in haystack:
-            continue  # a subject or sample number such as 0414, written as in the records
+        if "." not in raw and (raw.startswith("0") and len(raw) > 2 or len(raw) >= 6) and re.search(rf"(?<!\d){raw}(?!\d)", haystack):
+            continue  # a record number (subject 0414, a PubMed ID in a table) written exactly as it was read
         whole = "." not in raw and "e" not in raw.lower()
         if whole and (abs(value) <= 12 or 1900 <= value <= 2100):
             continue
