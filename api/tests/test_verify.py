@@ -5,6 +5,7 @@ import json
 import os
 import threading
 import time
+import types
 from pathlib import Path
 
 os.environ.setdefault("LAB_DATA_DIR", str(Path(__file__).resolve().parents[2] / "var-test"))
@@ -105,11 +106,11 @@ def test_the_not_shared_notice_does_not_depend_on_the_agent(monkeypatch):
 
 
 def test_a_waiting_report_is_shown_even_when_the_agent_drafts_nothing(monkeypatch):
-    monkeypatch.setattr(openclaw.db, "query", lambda *a, **k: [{"1": 1}])
+    monkeypatch.setattr(openclaw, "db", types.SimpleNamespace(query=lambda *a, **k: [{"1": 1}]))
     monkeypatch.setattr(openclaw, "_gateway", _gateway(["It needs approval."], [], reads="queue"))
     assert openclaw.WAITING in ask("Has the weekly report been shared?")["notices"]
     monkeypatch.setattr(openclaw, "_gateway", _gateway(["Fine."], [], reads="queue"))
     assert ask("What is the mean?")["notices"] == []
-    monkeypatch.setattr(openclaw.db, "query", lambda *a, **k: [])
+    monkeypatch.setattr(openclaw, "db", types.SimpleNamespace(query=lambda *a, **k: []))
     monkeypatch.setattr(openclaw, "_gateway", _gateway(["Yes."], [], reads="queue"))
     assert ask("Has the weekly report been shared?")["notices"] == []
