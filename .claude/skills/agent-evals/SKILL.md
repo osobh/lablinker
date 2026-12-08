@@ -44,3 +44,16 @@ Repo pointers: `eval/run_eval.py` (questions, grading), `eval/tau_live.py`, `eva
 - **Expected values:** compare structured values by code, text by patterns. Deterministic tools need 1 trial per case; agent answers need at least 3.
 - **Weights:** per grader, with a veto for critical probes (any critical failure fails the run). State the weights before the first run.
 - State what leaves the server for each case type (the sensitive-data rule), even when the answer is "only gene symbols".
+
+## Model judges (only for meaning, only after calibration)
+
+Use a judge where word matching keeps failing correct answers: did it decline, did it claim causation, is the answer
+finished. Never for numbers, sharing state or anything code can decide.
+1. Label at least 80 answers by hand, a third of them planted bad ones; record who labelled them.
+2. The judge counts only with at least 95% agreement **and** no planted critical failure let through. Report a judge that
+   misses the bar and do not use it.
+3. Use two judges from different model families; where they disagree, a person decides.
+4. The judge prompt and the labelled set are versioned like a golden set. A judge model change means calibrating again.
+5. Judging sends questions and answers to the judge's provider: check what the data is allowed to leave for.
+
+In this repo: `eval/judge.py` (selftest, calibrate, grade) and `eval/judge_calibration.json`.
