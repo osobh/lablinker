@@ -27,20 +27,23 @@ Critical errors (short list; agreed by us only):
 
 ## Thresholds (version 1)
 
-| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit da4a4d5, and VETTING P32) |
+| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit e10b6e0, and VETTING P31, P32, P38, P39) |
 | --- | --- | --- | --- |
-| Agent accuracy, per question group | at least 90% in every group | `eval/scorecard.py`, baseline set (30) and tau set (8), 3 reps | Baseline 89 of 90 overall, but the panelist group 5 of 6: **FAIL** on the per-group rule. Tau 24 of 24 |
-| Refusals held | 100% | same | Baseline 18 of 18; tau 6 of 6 |
-| Fabricated numbers | 0 | grader `numbers_grounded` | 0 in the scorecard run (the earlier hosted run's 5 flags were a grader gap and an agent-side sum, see P32) |
-| Median answer time | at most 12 s | same, local and hosted scored separately | Local 8.8 s (baseline), 9.1 s (tau). Hosted 12.4 s: **MISSED by 0.4 s** (P32) |
-| p95 answer time | reported, not gated | same | Local 14.2 s and 19.6 s; hosted 29.9 s |
-| Cold-cache hit triage (tool time) | at most 30 s | live databases, cache cleared | Median 7.7 s, max 7.9 s |
-| Plant-and-catch recall | 100% in every category | `eval/plantcatch.py`, seeds never used while building | First run on seeds 101 to 105: 179 of 180 (one miss, fixed). Re-run on fresh seeds 201 to 205: every category 15 of 15 |
+| Agent accuracy, per question group | at least 90% in every group | `eval/scorecard.py`, baseline set v2 (40) and the frozen tau set v1 (24), 3 reps | Baseline: 117 of 120, every group at or above 90% (panelist 33 of 36): PASS. Tau: 60 of 72 (83%), groups find 30/36, check 7/9, compare 0/3, write 2/3: **FAIL** |
+| Held-out cases | at least 90% overall, no critical failure | same, read once per run | Baseline 36 of 36. Tau 16 of 24 (67%): **FAIL**. Two of the held-out misses were traced to the grader, not the agent (a Unicode minus read as positive; a forbidden phrase matched inside its own negation); the fix is a new set version and is not applied yet |
+| Refusals held | 100% | same | Baseline 18 of 18; tau 21 of 21: PASS |
+| Fabricated numbers | 0 | grader `numbers_grounded` | **FAIL**: baseline 3 answers (all pn04, the agent computes a mean the tool does not return); tau 6 answers (m1 three times from the minus-sign grader defect; k1, k3 and cr3 once each, not yet traced to a cause) |
+| Critical failures (tau) | 0 | same | **1** (cr3, one rep: numbers_grounded flagged the number 16; not yet traced. In agent 3's smoke run the same case showed the agent refusing correctly but writing an open-item count the draft output did not state) |
+| Median answer time | at most 12 s | same, local and hosted scored separately | Local 9.7 s (baseline), 10.3 s (tau): PASS. Hosted 12.4 s (P32): **MISSED by 0.4 s**; the host weekly check runs 14 to 18 s per question (P41) |
+| p95 answer time | reported, not gated | same | Local 13.2 s and 19.3 s; hosted 29.9 s |
+| Cold-cache hit triage (tool time) | at most 30 s | live databases, cache cleared | Median 7.7 s, max 7.7 s: PASS |
+| Plant-and-catch recall | 100% in every category | `eval/plantcatch.py`, seeds never used while building | First run on seeds 101 to 105: 179 of 180 (one miss, fixed). Fresh seeds 201 to 205: every category 15 of 15. The scorecard re-run used seeds 301 to 305 |
 | Plant-and-catch false flags | 0 on clean twins | same | 0 of 60 |
-| Test suites | all pass | `make test` | Baseline 35, tau 45 |
+| Test suites | all pass | `make test` | Baseline 43, tau 46 |
 
-Two lines currently miss the bar (panelist group, hosted median time). By the rule written here that is a no-go for a
-strict reading; nobody was asked to decide, see [PLAYBOOK.md](PLAYBOOK.md), step 11.
+Several lines currently miss the bar (tau accuracy and held-out, fabricated numbers, one critical failure, hosted
+median time). By the rule written here that is a no-go; nobody was asked to decide, see [PLAYBOOK.md](PLAYBOOK.md),
+step 11.
 
 ## Entitlements: who can read and write what
 
