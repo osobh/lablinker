@@ -83,7 +83,7 @@ run_check() {
 case "${1:-status}" in
   install)
     id="$(job_id)"; [ -n "$id" ] && { echo "already installed ($id); run remove first to change it"; exit 0; }
-    oc cron add --name "$NAME" --declaration-key "$KEY" --agent lab-research --model anthropic/claude-haiku-5-5 --session isolated \
+    oc cron add --name "$NAME" --declaration-key "$KEY" --agent lab-steward --model anthropic/claude-haiku-5-5 --session isolated \
       --cron "0 9 * * 1" --exact --no-deliver --light-context --timeout-seconds 900 --thinking low \
       --description "Asks the eight tau questions through the real agents and reports PASS or FAILED. Read only." --message "$MESSAGE" ;;
   remove) id="$(job_id)"; [ -z "$id" ] && { echo "not installed"; exit 0; }; oc cron rm "$id" ;;

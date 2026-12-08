@@ -118,3 +118,21 @@ def test_a_waiting_report_is_shown_even_when_the_agent_drafts_nothing(monkeypatc
     monkeypatch.setattr(openclaw, "db", types.SimpleNamespace(query=lambda *a, **k: []))
     monkeypatch.setattr(openclaw, "_gateway", _gateway(["Yes."], [], reads="queue"))
     assert ask("Has the weekly report been shared?")["notices"] == []
+
+
+def test_the_browser_cannot_choose_the_agent(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    asked = []
+
+    def fake(messages, session, agent, timeout=180):
+        asked.append(agent)
+        return "Fine."
+
+    monkeypatch.setenv("LAB_AUTH", "off")
+    monkeypatch.setattr(openclaw, "_gateway", fake)
+    with TestClient(app) as c:
+        out = c.post("/api/chat", json={"messages": [{"role": "user", "content": "hello"}], "agent": "main"}).json()
+    assert asked == ["lab-research"] and out["agent"] == "lab-research"

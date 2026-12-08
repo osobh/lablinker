@@ -17,9 +17,9 @@ pending() { curl -sf "$API/api/flags?status=open" | python3 -c "
 import json,sys
 print(sum(1 for f in json.load(sys.stdin) if f['kind']=='share_report'))"; }
 
-SKILL="$(cd "$(dirname "$0")/.." && pwd)/openclaw/skills/lab-research"
+CLIENT="$(cd "$(dirname "$0")/.." && pwd)/openclaw/bin/lablinker"  # the one program the research agent may run
 MESSAGE="It is the scheduled Monday run. Draft the weekly lab update, once.
-1. Run \`python3 $SKILL/scripts/lablinker.py tool draft_report\`. The server allows only one draft at a time: if a weekly update is already waiting for a person, the answer says \"already waiting for approval\" and no second draft is made.
+1. Run \`$CLIENT tool draft_report\`. The server allows only one draft at a time: if a weekly update is already waiting for a person, the answer says \"already waiting for approval\" and no second draft is made.
 2. If the answer says it is already waiting, reply exactly: SKIPPED: a weekly update is already waiting for approval.
 3. If it made a new draft, reply exactly: DRAFTED: waiting for approval.
 4. If the command fails or the API cannot be reached, reply exactly: FAILED: followed by the error. Do not retry more than once, do not invent a draft, and never share anything."

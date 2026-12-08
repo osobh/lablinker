@@ -443,14 +443,13 @@ def audit(limit: int = Query(200, le=1000)) -> list[dict]:
 class ChatRequest(BaseModel):
     messages: list[dict]
     session: str = "demo"
-    agent: str | None = None
-    actor: str = "scientist"
+    actor: str = "scientist"  # no `agent`: the server decides who answers, never the browser (VETTING P50)
 
 
 @app.post("/api/chat")
 def chat(body: ChatRequest, who: auth.Principal = Depends(auth.human)) -> dict:
     actor = body.actor if who.kind == "open" else who.name
-    return openclaw.chat(body.messages, body.session, body.agent, actor)
+    return openclaw.chat(body.messages, body.session, None, actor)
 
 
 @app.post("/api/feedback")
