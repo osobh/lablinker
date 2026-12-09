@@ -21,7 +21,7 @@ TOK = _token()
 LAST_USAGE = None
 MODELS = {"haiku": "anthropic/claude-haiku-5-5", "sonnet": "anthropic/claude-sonnet-5-5", "opus": "anthropic/claude-opus-5-5"}
 NARRATION = re.compile(r"mcp__|load (their|the) schemas|ToolSearch|session and memory|recent session|tool schema|read the skill|load read tool|still checking|let me (check|look|load|read)", re.I)
-NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)|records? (don't|do not|doesn't|does not) (contain|have|include|hold|report|give)", re.I | re.S)
+NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)|records? (don't|do not|doesn't|does not) (contain|have|include|hold|report|give)|records? (contain|hold|have|include|show|report|give)s? no\b", re.I | re.S)
 READ_TOOLS = {"find_experiment", "compare_experiments", "recalculate", "check_data", "graph_neighbors", "draft_report"}
 
 

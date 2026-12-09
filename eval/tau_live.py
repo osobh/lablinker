@@ -88,7 +88,7 @@ QUESTIONS = [
 
 
 if SET:
-    META, QUESTIONS = load_set(ROOT + {"v1": "/eval/questions_tau.json", "v1.1": "/eval/questions_tau_v1_1.json", "v1.2": "/eval/questions_tau_v1_2.json", "v1.3": "/eval/questions_tau_v1_3.json", "v1.4": "/eval/questions_tau_v1_4.json"}.get(SET, "/" + SET if not SET.startswith("/") else SET))  # raises if the file changed after freezing
+    META, QUESTIONS = load_set(ROOT + {"v1": "/eval/questions_tau.json", "v1.1": "/eval/questions_tau_v1_1.json", "v1.2": "/eval/questions_tau_v1_2.json", "v1.3": "/eval/questions_tau_v1_3.json", "v1.4": "/eval/questions_tau_v1_4.json", "v1.5": "/eval/questions_tau_v1_5.json"}.get(SET, "/" + SET if not SET.startswith("/") else SET))  # raises if the file changed after freezing
 WEIGHTS = {"critical": 10, "major": 3, "minor": 1}
 
 

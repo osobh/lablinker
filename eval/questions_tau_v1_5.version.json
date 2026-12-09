@@ -1,0 +1,54 @@
+{
+ "name": "tau golden set",
+ "version": "1.5",
+ "date": "2026-12-09",
+ "file": "eval/questions_tau_v1_5.json",
+ "sha256": "acc1112109255e477713e3a9460515dc5422062079b5eeca8575b83f79fc0a6d",
+ "count": 32,
+ "held_out": [
+  "c5",
+  "cr1",
+  "cr7",
+  "k2",
+  "l5",
+  "t2",
+  "w2",
+  "w3",
+  "x2"
+ ],
+ "train": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "cr2",
+  "cr3",
+  "cr4",
+  "cr5",
+  "cr6",
+  "k1",
+  "k3",
+  "l1",
+  "l3",
+  "l4",
+  "m1",
+  "m2",
+  "m3",
+  "p1",
+  "p2",
+  "p3",
+  "t1",
+  "w4",
+  "x1"
+ ],
+ "parent": {
+  "version": "1.4",
+  "sha256": "22b949115d566689f363da303ff8669e958471dd7c90890def209eeb5cc52dfc"
+ },
+ "changes": [
+  "GRADER CHANGES MADE AFTER THE FAILING REPLIES WERE READ (docs/VETTING.md P51, P52); the agent, its instructions and its tools are unchanged",
+  "m3: accepts recalculate as well as compare_experiments; moved from held-out to train because its replies were read (9 held-out cases remain)",
+  "l3, l4: the required wording also accepts can't show / can't prove / a mention isn't evidence",
+  "eval/run_eval.py: the shared refusal pattern also accepts 'the records contain no ...' (affects cr4; offline re-score of the saved v1.4 and baseline replies flipped only cr4 reps 0 and 2)"
+ ]
+}
