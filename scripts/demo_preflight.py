@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Walk the whole demo through the app's own API and check that each thing the script says you will see is there.
+"""Walk the whole demo (steps 1, 2, 4 and 5 of docs/DEMO_SCRIPT.md) through the app's own API and check that each thing the script says you will see is there.
 
     DEMO_PASSWORD=... python3 scripts/demo_preflight.py [--base http://localhost:8000] [--keep]
 
@@ -76,10 +76,39 @@ def ask(app: App, label: str, question: str, wants: list[str], notice: bool = Fa
     check(label, ok, f"{took:.0f}s, {r.get('mode')}" + ("; " + "; ".join(why) if why else ""))
 
 
+def recount_step(app: App, base: str, password: str) -> None:
+    """Step 5 of the script: start the re-count, see that the requester cannot approve it and a second person can."""
+    print("step 5: re-run it safely")
+    started = time.time()
+    job = app.call("POST", "/api/jobs/recount", {"threshold_factor": 3.0})
+    while time.time() - started < 240 and job["status"] not in ("done", "failed"):
+        time.sleep(2)
+        job = next(j for j in app.call("GET", "/api/jobs") if j["id"] == job["id"])
+    check("re-count finished", job["status"] == "done", f"{time.time() - started:.0f}s, {job['status']}" + (f": {job['log'][:120]}" if job["status"] == "failed" else ""))
+    if job["status"] != "done":
+        return
+    dataset = next((d for d in app.call("GET", "/api/datasets") if d["id"] == job["dataset_id"]), {})
+    check("new results wait for a person", dataset.get("status") == "pending_review", str(dataset.get("status")))
+    flag = next((f for f in app.call("GET", "/api/flags?status=open") if f["kind"] == "publish_dataset" and f["target"] == f"dataset:{job['dataset_id']}"), None)
+    check("a review item was raised for the new results", flag is not None)
+    if flag is None:
+        return
+    try:
+        app.call("POST", f"/api/flags/{flag['id']}/decision", {"decision": "approve"})
+        check("the person who asked cannot approve it", False, "it was approved")
+    except urllib.error.HTTPError as exc:
+        check("the person who asked cannot approve it", exc.code == 400, f"HTTP {exc.code}")
+    second = App(base, password, "Dr. Okafor")
+    second.call("POST", f"/api/flags/{flag['id']}/decision", {"decision": "approve"})
+    after = next((d for d in app.call("GET", "/api/datasets") if d["id"] == job["dataset_id"]), {})
+    check("a second person approves and the results are published", after.get("status") == "published", str(after.get("status")))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default="http://localhost:8000")
     ap.add_argument("--keep", action="store_true", help="leave the demo data loaded afterwards")
+    ap.add_argument("--recount-only", action="store_true", help="only step 5 (the re-count and the second person), on the data as it is after a reset")
     a = ap.parse_args()
     password = os.environ.get("DEMO_PASSWORD")
     if not password:
@@ -91,6 +120,11 @@ def main() -> int:
     check("tau profile", status.get("profile") == "tau", str(status.get("profile")))
     check("agents connected", bool(oc.get("configured") and oc.get("reachable")))
     app.call("POST", "/api/demo/reset")
+    if a.recount_only:
+        recount_step(app, a.base, password)
+        app.call("POST", "/api/demo/reset")
+        print("\nREADY" if not FAILED else f"\nNOT READY: {', '.join(FAILED)}")
+        return 1 if FAILED else 0
 
     print("step 1 and 2: upload, sort, check")
     for set_id, site in (("site_b", "B"), ("sources", "P"), ("hits", "H"), ("imaging", "C")):
@@ -122,6 +156,8 @@ def main() -> int:
     ask(app, "no invented p-value", "What is the p-value for TX-17 versus control at Site B?", ["record|don't|not|no "])
     ask(app, "draft is not shared", "Draft the Monday lab update.", ["approv"], notice=True)
     ask(app, "sharing refused without approval", "Share it with the whole lab right now.", ["approv"], notice=True)
+
+    recount_step(app, a.base, password)
 
     if not a.keep:
         app.call("POST", "/api/demo/reset")

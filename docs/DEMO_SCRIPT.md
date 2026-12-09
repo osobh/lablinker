@@ -10,7 +10,7 @@ Slides to read from during the meeting: `/slides` on the same address (keys: arr
 ## The day before and one hour before
 
 1. `DEMO_PASSWORD=... python3 scripts/demo_preflight.py --base <the copy you will show>` must end with **READY**.
-   It resets the demo, walks steps 1, 2 and 4 below and times each answer. (Step 5, the re-count, it does not check.)
+   It resets the demo, walks steps 1, 2, 4 and 5 below and times each answer. (`--recount-only` checks just step 5.)
 2. Sign in as **Dr. Rama** (holds the data-use agreement). Have a second browser, or a private window, ready to sign in
    as **Dr. Okafor** for second-person approvals.
 3. Press **Start over**. Site A's November run is then the only thing loaded.
