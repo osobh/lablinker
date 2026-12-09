@@ -1,0 +1,11 @@
+[
+ {
+  "model": "direct:zai/glm-5.1",
+  "items": 83,
+  "agreement": 1.0,
+  "wrong": [],
+  "unusable": 0,
+  "planted_critical_missed": [],
+  "counts": true
+ }
+]
