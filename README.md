@@ -29,7 +29,7 @@ mistakes and preparing lab meetings is manual work that repeats every week.
 2. **Process, link, check.** Four pipeline agents store each original read-only, extract
    facts with the right tool per format, link them into the knowledge graph, and check
    everything against the lab's ontology. Problems become proposals in a review queue.
-3. **Meet the agents.** Six agents, each with a skill, tools, hard limits and approval rules. All six run in OpenClaw when `LAB_PIPELINE_MODE=openclaw` and a gateway is configured: each pipeline agent runs its one stage through its own skill with a one-stage token, and the checked code does the work. If an agent fails or skips its stage, the local code finishes it and the audit log says so. With no gateway the same code runs locally; the two modes produce identical results (tested).
+3. **Meet the agents.** Six agents, each with a skill, tools, hard limits and approval rules (a seventh, the steward, runs the weekly checks). All six run in OpenClaw when `LAB_PIPELINE_MODE=openclaw` and a gateway is configured: each pipeline agent runs its one stage through its own skill with a one-stage token, and the checked code does the work. If an agent fails or skips its stage, the local code finishes it and the audit log says so. With no gateway the same code runs locally; the two modes produce identical results (tested).
 4. **Talk to the data.** A research assistant in OpenClaw answers questions, compares sites,
    explains problems and drafts the weekly update, citing the records behind every number.
 5. **Work on it together.** An analysis agent reruns the cell count with a stricter
@@ -90,6 +90,32 @@ To run everything locally with a real OpenClaw gateway (a separate profile, neve
 one, a small local agent answers using the same tools, and every reply says which mode
 produced it.
 
+## How answers are checked and how we measure
+
+- **Every agent answer is checked by the running app** (`api/app/verify.py`). A figure, experiment code, PubMed ID, file
+  name, link or table row must appear in what the agents read in that conversation, or in what the person typed. If not,
+  the app asks once more, and then the screen says **Not verified**. It does not catch whole numbers 0 to 12 and years,
+  rounding matches, a real number attached to the wrong thing, or claims made in words ([docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)).
+- **The answering agent is locked down.** It may run exactly one program (the lab's own data client) from an allowlist: no web,
+  no file writing, no other commands. The browser cannot choose which agent answers (`docs/VETTING.md` P49, P50).
+- **Measured, not claimed.** `python3 eval/scorecard.py` writes [docs/SCORECARD.md](docs/SCORECARD.md): tests, planted mistakes
+  and whether each is caught, questions through the real agents with held-out cases, invented numbers, answer time. Targets were
+  fixed before any run ([docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)) and misses are printed, not removed.
+
+## Documentation map
+
+| Read | For |
+| --- | --- |
+| [docs/FIT.md](docs/FIT.md) | The challenge's five questions applied to tau research; what is built, partly built, not built |
+| [docs/ARD.md](docs/ARD.md), [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | Requirements, guardrails and the acceptance bar |
+| [docs/SCORECARD.md](docs/SCORECARD.md), [docs/VETTING.md](docs/VETTING.md) | Measured results; every plan step as a written claim with its test and outcome |
+| [docs/PLAYBOOK.md](docs/PLAYBOOK.md) | The 13-step agent build process against our evidence, and what a real deployment must supply |
+| [docs/RUNBOOK.md](docs/RUNBOOK.md), [deploy/OPENCLAW_HOST.md](deploy/OPENCLAW_HOST.md), [openclaw/README.md](openclaw/README.md) | Running, checking and rolling back the hosted copy and the agents |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md), [docs/DEMO_SCRIPT_SIMPLE.md](docs/DEMO_SCRIPT_SIMPLE.md) | The 25-minute demo, in full and in plain words |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Where the work stands and what is next |
+
+The slides for the demo are served by the app itself at `/slides` (source: `web/public/slides/index.html`).
+
 ## Hosted copy and deployment
 
 A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time PIN to an allowed email address), on one Docker host.
@@ -125,7 +151,7 @@ A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time
 | `api/app/jobs.py`, `sandbox_worker.py` | Sandboxed analysis jobs that create derived datasets |
 | `api/app/openclaw.py` | Bridge to the gateway's chat endpoint, plus the local fallback agent |
 | `ontology/lab_ontology.yaml` | The ontology, readable and editable by the lab |
-| `openclaw/` | Six skills, gateway config, setup guide |
+| `openclaw/` | Seven skills, gateway config, setup guide |
 | `web/` | The guided demo app |
 | `data/generate.py` | Generated images with known cell counts, notes, plots and tables for two sites |
 
@@ -196,8 +222,9 @@ A copy runs at https://lablinker.redclaw.dev, behind Cloudflare Access (one-time
   only. Locally, and in the shared window without a code, a name is whatever was typed.
 - **Docker.** The image builds and passes a smoke run (login, upload, six flags, redaction, approval,
   recount), tested on an Apple Silicon host (arm64). An amd64 image also builds and runs under emulation (not a
-  native x86 run). `docker compose up` and the production compose on the host are untested; the production compose now
-  publishes the API on `127.0.0.1:8000` only, for a host gateway (see `deploy/OPENCLAW_HOST.md`).
+  native x86 run). Plain `docker compose up` on a laptop is untested. The production compose has run on the gw-05 host since
+  2026-12-07 (every push to `main` redeploys it after the tests pass, and it publishes the API on `127.0.0.1:8000`
+  only, for the host gateway: see `deploy/OPENCLAW_HOST.md`).
 
 ## What I'd do next
 

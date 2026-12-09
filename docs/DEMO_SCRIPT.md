@@ -5,6 +5,8 @@ compound or result. Say that once at the start and do not let a number sound lik
 
 Plain-language version: [DEMO_SCRIPT_SIMPLE.md](DEMO_SCRIPT_SIMPLE.md). Change both together.
 
+Slides to read from during the meeting: `/slides` on the same address (keys: arrows, `N` notes with the run sheet, `O` list, `F` full screen).
+
 ## The day before and one hour before
 
 1. `DEMO_PASSWORD=... python3 scripts/demo_preflight.py --base <the copy you will show>` must end with **READY**.

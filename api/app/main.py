@@ -491,12 +491,22 @@ def recent_events(cursor: int = 0) -> list[dict]:
 # --- serve the built web app (single-container hosting) ------------------------------
 
 WEB_DIST = ROOT / "web" / "dist"
+
+
+def web_file(dist: Path, path: str) -> Path:
+    """The file to send for a web path: the file itself, a folder's index.html (the slides at /slides), else the app."""
+    target = (dist / path).resolve()
+    if path and dist.resolve() in target.parents:  # never anything outside the built folder
+        if target.is_file():
+            return target
+        if (target / "index.html").is_file():
+            return target / "index.html"
+    return dist / "index.html"
+
+
 if WEB_DIST.exists():
     app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="assets")
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str) -> Response:
-        target = WEB_DIST / path
-        if path and target.is_file():
-            return FileResponse(target)
-        return FileResponse(WEB_DIST / "index.html")
+        return FileResponse(web_file(WEB_DIST, path))

@@ -1,4 +1,4 @@
-# Handoff (2026-12-08)
+# Handoff (2026-12-09)
 
 Read this first in a new session. Numbers below come from earlier runs; rerun before quoting them as current.
 
@@ -31,7 +31,7 @@ version (v1.5), never an edit to v1.4.
 
 1. Rehearse step 5 of the demo (re-count and second-person approval). The pre-demo check does not cover it. This also
    covers the old two-browser check (P33). Agent chats are answered one at a time.
-2. Slides. **Open question for the user:** audience, length of the slot and slide format (25 minutes assumed).
+2. Slides: **done**, served at `/slides` (source `web/public/slides/index.html`, one self-contained file; also opens from disk as a backup). Keys: arrows or space, `N` speaker notes (the demo run sheet is on slide 5), `O` slide list, `F` full screen, Cmd+P for a PDF. Every figure on it comes from SCORECARD.md (commit 9a0b0ec) or the 2026-12-08 hosted run; update both together if numbers change.
 3. The user rehearses in a browser, then record the backup video (the demo script refers to it; it does not exist yet).
 4. Judges: waiting for new Z.ai and Kimi keys in the user's main OpenClaw profile (both failed to authenticate; the
    local vllm endpoint refused the connection). The user runs, on this Mac:
