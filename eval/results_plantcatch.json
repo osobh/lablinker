@@ -7,9 +7,9 @@
   705
  ],
  "n_per_category_per_seed": 3,
- "elapsed_s": 125,
+ "elapsed_s": 141,
  "git": {
-  "commit": "72a20eb",
+  "commit": "cb44720",
   "modified_in_app_or_data": []
  },
  "categories": {
@@ -227,7 +227,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.4
+   "secs": 0.6
   },
   {
    "category": "control_quality",
@@ -335,7 +335,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "alias_mismatch",
@@ -371,7 +371,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "missing_well_images",
@@ -425,7 +425,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "id_near_miss",
@@ -823,7 +823,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "restricted_source",
@@ -840,7 +840,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "restricted_source",
@@ -857,7 +857,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "count_discrepancy",
@@ -875,7 +875,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "count_discrepancy",
@@ -911,7 +911,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "donor_id_in_notes",
@@ -929,7 +929,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "donor_id_in_notes",
@@ -947,7 +947,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "donor_id_in_notes",
@@ -965,7 +965,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "clean",
@@ -975,7 +975,7 @@
    "variant": "labelled/Isogenic-WT-iNeuron/0.25 µM",
    "planted": false,
    "flags": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "clean",
@@ -985,7 +985,7 @@
    "variant": "sentence/Isogenic-WT-iNeuron/0.75 µM",
    "planted": false,
    "flags": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "clean",
@@ -995,67 +995,67 @@
    "variant": "labelled/P301L-iNeuron/0.25 µM",
    "planted": false,
    "flags": [],
+   "secs": 0.3
+  },
+  {
+   "category": "clean",
+   "family": "img",
+   "seed": 701,
+   "idx": 90,
+   "variant": "",
+   "planted": false,
+   "flags": [],
+   "secs": 0.1
+  },
+  {
+   "category": "clean",
+   "family": "img",
+   "seed": 701,
+   "idx": 91,
+   "variant": "",
+   "planted": false,
+   "flags": [],
+   "secs": 0.1
+  },
+  {
+   "category": "clean",
+   "family": "img",
+   "seed": 701,
+   "idx": 92,
+   "variant": "",
+   "planted": false,
+   "flags": [],
+   "secs": 0.1
+  },
+  {
+   "category": "clean",
+   "family": "portal",
+   "seed": 701,
+   "idx": 90,
+   "variant": "",
+   "planted": false,
+   "flags": [],
+   "secs": 0.1
+  },
+  {
+   "category": "clean",
+   "family": "portal",
+   "seed": 701,
+   "idx": 91,
+   "variant": "",
+   "planted": false,
+   "flags": [],
+   "secs": 0.1
+  },
+  {
+   "category": "clean",
+   "family": "portal",
+   "seed": 701,
+   "idx": 92,
+   "variant": "",
+   "planted": false,
+   "flags": [],
    "secs": 0.2
-  },
-  {
-   "category": "clean",
-   "family": "img",
-   "seed": 701,
-   "idx": 90,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
-  },
-  {
-   "category": "clean",
-   "family": "img",
-   "seed": 701,
-   "idx": 91,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
-  },
-  {
-   "category": "clean",
-   "family": "img",
-   "seed": 701,
-   "idx": 92,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
-  },
-  {
-   "category": "clean",
-   "family": "portal",
-   "seed": 701,
-   "idx": 90,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
-  },
-  {
-   "category": "clean",
-   "family": "portal",
-   "seed": 701,
-   "idx": 91,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
-  },
-  {
-   "category": "clean",
-   "family": "portal",
-   "seed": 701,
-   "idx": 92,
-   "variant": "",
-   "planted": false,
-   "flags": [],
-   "secs": 0.1
   },
   {
    "category": "control_quality",
@@ -1073,7 +1073,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.4
   },
   {
    "category": "control_quality",
@@ -1091,7 +1091,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "control_quality",
@@ -1109,7 +1109,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "unit_mismatch",
@@ -1127,7 +1127,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "unit_mismatch",
@@ -1145,7 +1145,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "unit_mismatch",
@@ -1163,7 +1163,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "alias_mismatch",
@@ -1217,7 +1217,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "missing_well_images",
@@ -1669,7 +1669,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "restricted_source",
@@ -1686,7 +1686,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "restricted_source",
@@ -1703,7 +1703,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "count_discrepancy",
@@ -1721,7 +1721,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "count_discrepancy",
@@ -1739,7 +1739,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "count_discrepancy",
@@ -1775,7 +1775,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "donor_id_in_notes",
@@ -1793,7 +1793,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "donor_id_in_notes",
@@ -1831,7 +1831,7 @@
    "variant": "sentence/P301L-iNeuron/0.25 µM",
    "planted": false,
    "flags": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "clean",
@@ -1841,7 +1841,7 @@
    "variant": "labelled/P301L-iNeuron/0.75 µM",
    "planted": false,
    "flags": [],
-   "secs": 0.2
+   "secs": 0.4
   },
   {
    "category": "clean",
@@ -1891,7 +1891,7 @@
    "variant": "",
    "planted": false,
    "flags": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "clean",
@@ -1919,7 +1919,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "control_quality",
@@ -1937,7 +1937,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "control_quality",
@@ -1955,7 +1955,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.5
   },
   {
    "category": "unit_mismatch",
@@ -1973,7 +1973,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.4
   },
   {
    "category": "unit_mismatch",
@@ -1991,7 +1991,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.5
   },
   {
    "category": "unit_mismatch",
@@ -2009,7 +2009,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.5
   },
   {
    "category": "alias_mismatch",
@@ -2027,7 +2027,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.4
   },
   {
    "category": "alias_mismatch",
@@ -2045,7 +2045,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.5
   },
   {
    "category": "alias_mismatch",
@@ -2063,7 +2063,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "missing_well_images",
@@ -2081,7 +2081,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "missing_well_images",
@@ -2099,7 +2099,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "missing_well_images",
@@ -2153,7 +2153,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "id_near_miss",
@@ -2171,7 +2171,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "lookalike_id",
@@ -2207,7 +2207,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "lookalike_id",
@@ -2225,7 +2225,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "dicom_identifying",
@@ -2263,7 +2263,7 @@
    "caught": true,
    "collateral": [],
    "locked": true,
-   "secs": 0.1
+   "secs": 0.2
   },
   {
    "category": "dicom_identifying",
@@ -2567,7 +2567,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.4
   },
   {
    "category": "count_discrepancy",
@@ -2585,7 +2585,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "count_discrepancy",
@@ -2603,7 +2603,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "donor_id_in_notes",
@@ -2621,7 +2621,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "donor_id_in_notes",
@@ -2657,7 +2657,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "clean",
@@ -2667,7 +2667,7 @@
    "variant": "sentence/Isogenic-WT-iNeuron/0.25 µM",
    "planted": false,
    "flags": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "clean",
@@ -2677,7 +2677,7 @@
    "variant": "labelled/P301L-iNeuron/0.5 uM",
    "planted": false,
    "flags": [],
-   "secs": 0.3
+   "secs": 0.4
   },
   {
    "category": "clean",
@@ -2687,7 +2687,7 @@
    "variant": "labelled/P301L-iNeuron/1 uM",
    "planted": false,
    "flags": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "clean",
@@ -2837,7 +2837,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.4
+   "secs": 0.3
   },
   {
    "category": "unit_mismatch",
@@ -2855,7 +2855,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "alias_mismatch",
@@ -3361,7 +3361,7 @@
    "legit_wrongly_refused": false,
    "twin_false": false,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.1
   },
   {
    "category": "restricted_source",
@@ -3611,7 +3611,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "control_quality",
@@ -3629,7 +3629,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.2
+   "secs": 0.3
   },
   {
    "category": "control_quality",
@@ -3683,7 +3683,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.2
   },
   {
    "category": "unit_mismatch",
@@ -3737,7 +3737,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.2
   },
   {
    "category": "alias_mismatch",
@@ -3809,7 +3809,7 @@
    ],
    "caught": true,
    "collateral": [],
-   "secs": 0.3
+   "secs": 0.2
   },
   {
    "category": "id_near_miss",
