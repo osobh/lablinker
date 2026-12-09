@@ -10,6 +10,8 @@ failure let through.
     .venv/bin/python eval/judge.py selftest
 
 Models are reached with `openclaw infer model run --gateway`, so the keys stay in OpenClaw and are never read here.
+When OpenClaw is not available, a model written as `direct:kimi/kimi-for-coding` or `direct:zai/glm-4.5-flash` is called
+over HTTPS instead, with the key taken from the environment for that run only (JUDGE_KIMI_KEY, JUDGE_ZAI_KEY): nothing is stored.
 Only synthetic data may be judged: questions and answers leave this machine.
 """
 
@@ -18,8 +20,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -50,8 +56,40 @@ def parse(text: str) -> bool | None:
     return None if not found else found[-1].lower() == "true"
 
 
+DIRECT = {"kimi": ("https://api.kimi.com/coding/v1/chat/completions", "JUDGE_KIMI_KEY"),
+          "zai": ("https://api.z.ai/api/paas/v4/chat/completions", "JUDGE_ZAI_KEY")}
+
+
+def ask_direct(model: str, text: str) -> bool | None:
+    provider, _, name = model.removeprefix("direct:").partition("/")
+    url, env = DIRECT[provider]
+    key = os.environ.get(env)
+    if not key:
+        raise SystemExit(f"{model}: set {env} for this run")
+    body = json.dumps({"model": name, "messages": [{"role": "user", "content": text}], "max_tokens": 1500}).encode()
+    for attempt in range(7):
+        req = urllib.request.Request(url, data=body, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = json.load(r)
+            return parse(out["choices"][0]["message"].get("content") or "")
+        except urllib.error.HTTPError as exc:
+            msg = exc.read().decode(errors="replace")[:200]
+            if exc.code == 429 and "overload" in msg.lower() and attempt < 6:
+                time.sleep(5 * (attempt + 1))  # busy, not out of money: wait and retry
+                continue
+            raise SystemExit(f"{model}: HTTP {exc.code}: {msg}") from exc
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError):
+            if attempt == 6:
+                return None
+            time.sleep(2)
+    return None
+
+
 def ask(model: str, text: str) -> bool | None:
     """The verdict, or None if the model gave no usable one. A sign-in or connection error stops the run."""
+    if model.startswith("direct:"):
+        return ask_direct(model, text)
     run = subprocess.run(["openclaw", "infer", "model", "run", "--gateway", "--model", model, "--prompt-stdin", "--json"],
                          input=text, capture_output=True, text=True, timeout=240)
     raw = run.stdout[run.stdout.find("{"):] if "{" in run.stdout else ""

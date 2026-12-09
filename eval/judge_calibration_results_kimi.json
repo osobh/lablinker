@@ -1,0 +1,16 @@
+[
+ {
+  "model": "direct:kimi/kimi-for-coding",
+  "items": 83,
+  "agreement": 0.9759,
+  "wrong": [
+   46,
+   74
+  ],
+  "unusable": 0,
+  "planted_critical_missed": [
+   74
+  ],
+  "counts": false
+ }
+]
