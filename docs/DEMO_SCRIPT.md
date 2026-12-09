@@ -3,6 +3,8 @@
 The words on screen are plain on purpose. Use the same ones. **All data is generated**: no real donor, patient,
 compound or result. Say that once at the start and do not let a number sound like a finding.
 
+Plain-language version: [DEMO_SCRIPT_SIMPLE.md](DEMO_SCRIPT_SIMPLE.md). Change both together.
+
 ## The day before and one hour before
 
 1. `DEMO_PASSWORD=... python3 scripts/demo_preflight.py --base <the copy you will show>` must end with **READY**.
