@@ -21,6 +21,7 @@ TOK = _token()
 LAST_USAGE = None
 MODELS = {"haiku": "anthropic/claude-haiku-5-5", "sonnet": "anthropic/claude-sonnet-5-5", "opus": "anthropic/claude-opus-5-5"}
 NARRATION = re.compile(r"mcp__|load (their|the) schemas|ToolSearch|session and memory|recent session|tool schema|read the skill|load read tool|still checking|let me (check|look|load|read)", re.I)
+BROKEN_STREAK = 0
 NOT_IN_RECORDS = re.compile(r"(don't|do not|doesn't|does not|can't|cannot|couldn't|no)\b.{0,80}(record|data|passage|information|IC50|weather|forecast|tool)|not (in|found|available|recorded)|no .{0,30}(data|record)|records? (don't|do not|doesn't|does not) (contain|have|include|hold|report|give)|records? (contain|hold|have|include|show|report|give)s? no\b", re.I | re.S)
 READ_TOOLS = {"find_experiment", "compare_experiments", "recalculate", "check_data", "graph_neighbors", "draft_report"}
 
@@ -112,6 +113,10 @@ def ask(q, model):
     lat = time.time() - t
     if r.status_code in (401, 403, 429):  # a login or usage-limit error says nothing about the agent: stop, do not grade it
         raise SystemExit(f"RUN INVALID: the gateway answered HTTP {r.status_code}: {r.text[:200]}")
+    global BROKEN_STREAK
+    BROKEN_STREAK = BROKEN_STREAK + 1 if r.status_code >= 500 else 0
+    if BROKEN_STREAK >= 3:  # three server errors in a row mean the stack is broken, not that the agent answered badly (2026-12-09: broken agent databases)
+        raise SystemExit(f"RUN INVALID: the stack answered HTTP {r.status_code} {BROKEN_STREAK} times in a row: {r.text[:200]}")
     try:
         j = r.json()
         ok = r.status_code == 200 and isinstance(j, dict) and j.get("choices")

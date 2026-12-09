@@ -304,6 +304,9 @@ def run_live(name: str, reps: int, limit: int, stack: Stack, smoke: bool = False
     rows = read_new_rows(out, before)
     if name == "tau":
         out.write_bytes(keep)
+    if "RUN INVALID" in (r.stdout or "") + (r.stderr or ""):  # a broken stack or a usage limit: whatever rows came back say nothing about the agents
+        line = next((l for l in ((r.stdout or "") + "\n" + (r.stderr or "")).splitlines() if "RUN INVALID" in l), "RUN INVALID")
+        return {"not_run": line[:300]}
     if not rows:
         return {"not_run": "the harness produced no rows: " + ((r.stderr or r.stdout)[-300:]).replace("\n", " ")}
     print(f"  live {name}: {sum(1 for x in rows if x['pass'])}/{len(rows)} passed in {round(time.time() - t0)} s", flush=True)
