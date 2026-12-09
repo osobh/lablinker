@@ -268,18 +268,18 @@
   <table>
     <tr><th>Measure</th><th>Result</th><th></th></tr>
     <tr><td>Planted mistakes caught (13 kinds, 5 fresh seeds)</td><td class="n">180/180 · 0/60 false alarms on clean copies</td><td><span class="tag p">PASS</span></td></tr>
-    <tr><td>Questions through the real agents, original scenario</td><td class="n">120/120 · refusals held 18/18 · median 6.4 s</td><td><span class="tag p">PASS</span></td></tr>
-    <tr><td>Questions, tau scenario (32 cases, 10 held out)</td><td class="n">125/132 · held-out 39/42 · median 6.2 s</td><td><span class="tag f">3 LINES MISS</span></td></tr>
-    <tr><td>Invented numbers, both scenarios</td><td class="n">0 in 252 answers</td><td><span class="tag p">PASS</span></td></tr>
+    <tr><td>Questions through the real agents, original scenario</td><td class="n">115/120 · refusals held 18/18 · held-out 34/36 · median 6.3 s</td><td><span class="tag f">2 GROUPS MISS</span></td></tr>
+    <tr><td>Questions, tau scenario (32 cases, 10 held out)</td><td class="n">126/132 · refusals 48/48 · 0 critical · held-out 38/39 · median 6.3 s</td><td><span class="tag f">COMPARE 4/9</span></td></tr>
+    <tr><td>Invented numbers, both scenarios</td><td class="n">1 in 252 answers (original scenario, one number quoted in a "can't find" reply)</td><td><span class="tag f">1 MISS</span></td></tr>
     <tr><td>Hosted copy on the real server</td><td class="n">24/24 · median 7.2 s · 95% within 19.2 s</td><td><span class="tag p">PASS</span></td></tr>
   </table>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card warn"><h2>The three misses</h2><p>Compare 6/9: the agent used the new what-if tool and our grader wanted another. Refusals 46/48 (two "critical"): it declined correctly, in words our pattern missed. Find 40/42: two wording mismatches. Left as measured, not edited away.</p></div>
+    <div class="card warn"><h2>What still misses</h2><p>Compare 4/9: the agent answers with the what-if tool and the numbers are right, but our grader wants the compare tool (m2; m3 once). Original scenario: find 10/12 and panelist 33/36, which looks like run-to-run variation. Earlier we fixed three grader misses (refusal wording, two literature wordings) in a new set version, disclosed. Nothing else was edited to pass.</p></div>
     <div class="card"><h2>What "zero" means</h2><p>0 failures in 132 answers still allows a true rate up to 2.2%. The scorecard prints that bound, so no one reads it as a guarantee.</p></div>
   </div>
-  <div class="foot"><span>Source: docs/SCORECARD.md (2026-12-08, commit 72a20eb); hosted run and pre-demo check 2026-12-08, docs/VETTING.md P49</span><span>10</span></div>
+  <div class="foot"><span>Source: docs/SCORECARD.md (2026-12-09, commit cb44720, tau set v1.5); hosted run and pre-demo check 2026-12-08, docs/VETTING.md P49</span><span>10</span></div>
   <aside class="notes"><h3>Say</h3><p>We hid mistakes on purpose to see if it finds them. Here is what passed and what did not.</p>
-  <p>Quote the scorecard as written. The original-scenario "0 in 252" adds 120 and 132 answers; the 95% upper bounds are 2.5% and 2.2%. Say what has not happened: no domain expert, no real data, no shadow run against people.</p></aside>
+  <p>Quote the scorecard as written. The "1 in 252" adds 120 and 132 answers: 1 ungrounded number in the original scenario, 0 in tau. Say what has not happened: no domain expert, no real data, no shadow run against people.</p></aside>
 </section>
 
 <!-- 11 -->

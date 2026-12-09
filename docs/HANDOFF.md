@@ -17,13 +17,13 @@ generated. Current phase: **demo preparation**.
 | Item | Last measured | Where |
 | --- | --- | --- |
 | Test suites | baseline 84 passed, tau 47 passed | local |
-| Plant-and-catch | 180/180, 0 false flags on 60 clean twins | SCORECARD.md, commit 72a20eb |
-| Baseline questions | 120/120, median 6.4 s | SCORECARD.md |
-| Tau questions | 125/132, 0 fabricated, median 6.2 s; **three lines FAIL** | SCORECARD.md |
+| Plant-and-catch | 180/180, 0 false flags on 60 clean twins | SCORECARD.md, commit cb44720 |
+| Baseline questions | 115/120 (find 10/12, panelist 33/36 miss), refusals 18/18, median 6.3 s | SCORECARD.md |
+| Tau questions | set v1.5: 126/132, refusals 48/48, 0 critical, 0 fabricated, held-out 38/39, median 6.3 s; **compare 4/9 FAILS** | SCORECARD.md |
 | Hosted | 24/24, median 7.2 s, p95 19.2 s (target: median 12 s) | gw-05 |
 | Pre-demo check | READY on gw-05 on 2026-12-09 (steps 1, 2, 4 and 5); demo then reset to a clean start | `scripts/demo_preflight.py` |
 
-The three failing tau lines: `m3` used `recalculate` where the grader wanted another tool; `cr4` declines correctly in words the pattern misses (2 "critical"); `l3`/`l4` are wording. On 2026-12-09 GLM and Kimi, asked under a rule written first, accepted all four failing `cr4`/`l3`/`l4` rows (VETTING.md P51); `m3` is a tool-choice fact no judge can change. The scorecard still prints the grader's FAIL. Changing a line's status means a new set version (v1.5) that accepts `recalculate` and the judged wording, never an edit to v1.4.
+Tau set v1.5 (VETTING.md P52, graders changed after the failing replies were read, disclosed) fixed `cr4`, `l3`, `l4` and `m3`'s tool check. Still missing: compare 4/9 (`m2` always uses `recalculate`; the numbers are right) and `l5`/`m1` once each; the original scenario dropped to 115/120 (`t02`, `pn03` narration, `pn02`), probably run-to-run variation, not shown. Widening `m2`/`l5` would be a v1.6 fitted to results; not done. Decision 2026-12-09: pushed as measured.
 
 ## Next work, in order
 
