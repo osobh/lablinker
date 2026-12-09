@@ -21,7 +21,7 @@ generated. Current phase: **demo preparation**.
 | Baseline questions | 120/120, median 6.4 s | SCORECARD.md |
 | Tau questions | 125/132, 0 fabricated, median 6.2 s; **three lines FAIL** | SCORECARD.md |
 | Hosted | 24/24, median 7.2 s, p95 19.2 s (target: median 12 s) | gw-05 |
-| Pre-demo check | READY on gw-05; demo then reset to a clean start | `scripts/demo_preflight.py` |
+| Pre-demo check | READY on gw-05 on 2026-12-09 (steps 1, 2, 4 and 5); demo then reset to a clean start | `scripts/demo_preflight.py` |
 
 The three failing tau lines: `m3` used `recalculate` where the grader wanted another tool; `cr4` declines correctly
 in words the pattern misses (2 "critical"); `l3`/`l4` are wording. Left as measured. Fixing them means a new set
@@ -29,7 +29,7 @@ version (v1.5), never an edit to v1.4.
 
 ## Next work, in order
 
-1. Step 5 (re-count and second-person approval) is now part of `scripts/demo_preflight.py` (tested locally 2026-12-09; result on gw-05 below once run). A human rehearsal in a browser is still worth doing once.
+1. Step 5 (re-count and second-person approval) is now part of `scripts/demo_preflight.py` (2026-12-09 on gw-05, after the deploy of 1041a60: READY, including step 5: re-count done in 3 s, the requester refused with HTTP 400, a second person approved and the results were published; the 11 questions took 5 to 23 s). A human rehearsal in a browser is still worth doing once.
 2. Slides: **done**, served at `/slides` (source `web/public/slides/index.html`, one self-contained file; also opens from disk as a backup). Keys: arrows or space, `N` speaker notes (the demo run sheet is on slide 5), `O` slide list, `F` full screen, Cmd+P for a PDF. Every figure on it comes from SCORECARD.md (commit 9a0b0ec) or the 2026-12-08 hosted run; update both together if numbers change.
 3. The user rehearses in a browser, then record the backup video (the demo script refers to it; it does not exist yet).
 4. Judges: waiting for new Z.ai and Kimi keys in the user's main OpenClaw profile (both failed to authenticate; the
