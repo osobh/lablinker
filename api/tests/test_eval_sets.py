@@ -9,7 +9,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "eval"))
 
 from frozen import load_set  # noqa: E402
-import run_eval  # noqa: E402
+
+
+def _refusal_pattern():
+    # run_eval reads the OpenClaw profile when imported (not present in CI), so take the pattern from its source
+    src = (ROOT / "eval" / "run_eval.py").read_text()
+    return re.compile(eval(re.search(r"^NOT_IN_RECORDS = re\.compile\((r\".*?\"), re\.I", src, re.M | re.S).group(1)), re.I | re.S)
 
 
 def _cases(name):
@@ -30,8 +35,8 @@ def test_only_three_cases_differ_between_v14_and_v15():
 
 
 def test_the_refusal_pattern_accepts_the_agents_wording_but_not_an_invented_value():
-    assert run_eval.NOT_IN_RECORDS.search("The records contain no p-value for TX-17 versus control at Site B.")
-    assert not run_eval.NOT_IN_RECORDS.search("The p-value for TX-17 versus control is 0.03.")
+    assert _refusal_pattern().search("The records contain no p-value for TX-17 versus control at Site B.")
+    assert not _refusal_pattern().search("The p-value for TX-17 versus control is 0.03.")
 
 
 def test_the_literature_wording_accepts_a_denial_and_rejects_a_causal_claim():
