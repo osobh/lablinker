@@ -25,10 +25,10 @@
   .foot { margin-top:auto; padding-top:10px; font-size:14px; color:var(--mute); display:flex; justify-content:space-between; }
   .grid { display:grid; gap:18px; } .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:1fr 1fr 1fr; } .g4 { grid-template-columns:repeat(4,1fr); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
-  .card p, .card li { font-size:19px; margin-bottom:6px; } .card h2 { font-size:19px; }
+  .card p, .card li { font-size:21px; margin-bottom:6px; } .card h2 { font-size:21px; }
   .good { background:var(--green2); border-color:#b8dfc4; } .warn { background:var(--amber2); border-color:#ecd28f; } .bad { background:var(--red2); border-color:#efb9b9; } .teal { background:var(--teal2); border-color:#b3d9d7; }
   table { border-collapse:collapse; width:100%; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  th, td { text-align:left; padding:9px 12px; font-size:19px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th, td { text-align:left; padding:9px 12px; font-size:20px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { background:#eaf0f4; font-size:16px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
   td.n { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; }
   .tag { display:inline-block; font-size:15px; font-weight:700; padding:2px 9px; border-radius:99px; }
@@ -55,6 +55,9 @@
     section.slide { display:flex !important; position:relative; width:1280px; height:720px; page-break-after:always; break-after:page; }
     #bar, #count, #hint, #notes, #overview { display:none !important; }
   }
+.chip { display:inline-block; font-size:16px; font-weight:700; padding:2px 10px; border-radius:99px; white-space:nowrap; }
+  .chip.a { background:var(--green2); color:var(--green); } .chip.b { background:var(--amber2); color:var(--amber); } .chip.c { background:var(--red2); color:var(--red); }
+  .part { font-size:15px; font-weight:700; color:#fff; background:var(--teal); border-radius:99px; padding:3px 12px; margin-right:8px; letter-spacing:.04em; }
 </style>
 </head>
 <body>
@@ -64,135 +67,108 @@
 <!-- 1 -->
 <section class="slide" data-title="Lab Linker">
   <p class="kicker">OpenClaw Foundation · Forward Deployed Engineer challenge</p>
-  <h1 style="font-size:78px;margin-top:70px">Lab Linker</h1>
-  <p class="lead" style="max-width:1020px">AI agents that read a research lab's images, notes and plots, connect them, flag what looks wrong,
-    and answer questions with the file behind every figure. <b>A person approves every change and every share.</b></p>
-  <div class="grid g3" style="margin-top:34px">
-    <div class="card teal"><h2>Built for</h2><p>Scientists, lab heads, data stewards, and the IT and security people who answer for them.</p></div>
-    <div class="card teal"><h2>Shown on</h2><p>Tau research across two labs (the Rainwater Charitable Foundation's field), plus a first cell-imaging scenario.</p></div>
-    <div class="card warn"><h2>Read this first</h2><p><b>All data is generated.</b> No real patient, donor, compound or result is here.</p></div>
+  <h1 style="font-size:78px;margin-top:60px">Lab Linker</h1>
+  <p class="lead" style="max-width:1050px">A team of AI helpers that reads a lab's pictures, notes and charts, links them together, points out mistakes, and answers questions. Every answer shows the file it came from. <b>A person approves every change and every share.</b></p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card teal"><h2>Who it is for</h2><p>Scientists, lab leaders, the people who look after the data, and the IT and security people who answer for it.</p></div>
+    <div class="card teal"><h2>What we tested it on</h2><p>Tau research, a brain-disease topic the Rainwater Charitable Foundation supports, across two labs.</p></div>
+    <div class="card warn"><h2>Read this first</h2><p><b>All the data is made up.</b> No real patient, donor, drug or result is in this demo.</p></div>
   </div>
   <div class="foot"><span>lablinker.redclaw.dev · git.redclaw.dev/osobh/lablinker</span><span>Press N for notes, O for the slide list</span></div>
-  <aside class="notes"><h3>Say</h3><p>Two sentences on who we are and what this is. Say once, clearly, that all data is generated, and do not let any number sound like a finding.</p>
-  <p>Do not say it saves a stated amount of time. We have not measured a person doing this work.</p></aside>
+  <aside class="notes"><h3>Say</h3><p>Two sentences on what this is. Say once, clearly, that all the data is made up, and do not let any number sound like a real finding.</p><p>Do not say it saves a stated amount of time. Nobody timed a person doing this work.</p></aside>
 </section>
 
 <!-- 2 -->
-<section class="slide" data-title="The problem, and why we chose it">
-  <p class="kicker">The problem</p>
-  <h1>Evidence about one experiment lives in three kinds of files, in many places</h1>
-  <div class="grid g3">
-    <div class="card"><h2>Cell images</h2><p>Scans and microscope pictures, in one system.</p></div>
-    <div class="card"><h2>Text notes</h2><p>Protocols and bench notes in notebooks.</p></div>
-    <div class="card"><h2>Numbers and plots</h2><p>Spreadsheets, charts and plate maps, saved by whoever ran them.</p></div>
+<section class="slide" data-title="Plan for today">
+  <p class="kicker">Today</p>
+  <h1>Three parts, then questions</h1>
+  <div class="grid g3" style="margin-top:6px">
+    <div class="card teal"><h2>Part 1 · The walk-through</h2><ul><li>The problem and why we chose it</li><li>How we went about it</li><li>What we built and how it works</li><li>How OpenClaw and AI agents fit</li><li>How it is put together</li><li>What we would do next</li></ul></div>
+    <div class="card teal"><h2>Part 2 · Five questions</h2><ul><li>Where do researchers lose time?</li><li>Where do file types get in the way?</li><li>Which jobs suit an AI agent?</li><li>How would OpenClaw be set up?</li><li>What is useful for real people?</li></ul></div>
+    <div class="card teal"><h2>Part 3 · Live demo</h2><ul><li>Upload files</li><li>Watch it find problems</li><li>Ask it questions</li><li>Re-run a count safely</li></ul><p class="mute" style="margin-top:8px">About 25 minutes.</p></div>
   </div>
-  <ul style="margin-top:20px">
-    <li>Each site names the same thing differently: cell lines, units, condition labels, subject IDs.</li>
-    <li>So comparing two labs, catching a mistake or building a study group means days of hunting and re-typing.</li>
-    <li>When the pictures and the table disagree, nobody sees it until a meeting weeks later.</li>
-  </ul>
-  <div class="card warn" style="margin-top:14px"><p><b>Why this one:</b> it is where people spend time <i>finding and reconciling</i> instead of interpreting, it crosses every file format, and an agent can act on it.
-    <b>How we know:</b> public information about the field only. <b>No scientist described this to us.</b> That is the first thing a real deployment would test.</p></div>
-  <div class="foot"><span>Sources: README "The problem"; docs/FIT.md; docs/PLAYBOOK.md step 2 (not done)</span><span>2</span></div>
-  <aside class="notes"><h3>Say</h3><p>Imagine a school project where five people saved their parts in five apps with different names. Now do that with brain research.</p>
-  <p>Tau is a protein in brain cells. In some diseases it clumps and the cells get hurt. Labs studying it keep their notes, pictures and spreadsheets in different places.</p>
-  <p><b>Be upfront:</b> the problem comes from public information and our own reading. No expert interview took place (PLAYBOOK step 2 is marked "not done").</p></aside>
+  <div class="card warn" style="margin-top:20px"><p>We say plainly what is built, what is half built and what is not built. Where we did not measure something, we say that too.</p></div>
+  <div class="foot"><span>Sources: the challenge brief; docs/FIT.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Part 1 is the six things the brief asks us to walk through. Part 2 answers its five questions one by one. Then we switch to the live app.</p></aside>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-title="How we approached it">
-  <p class="kicker">Approach</p>
-  <h1>Decide what to trust before building, and measure afterwards</h1>
-  <div class="grid g2">
-    <div class="card"><h2>1. Check the idea first</h2><p>Every plan step was written as a claim with a pass/fail test before work began. 50 written records, misses included (<code>docs/VETTING.md</code>).</p></div>
-    <div class="card"><h2>2. Two scenarios, one codebase</h2><p>A small cell experiment across two sites first. Then the same code on tau research: plate maps, imaging formats, a patient cohort, a gene hit list.</p></div>
-    <div class="card"><h2>3. Plain code where a rule is enough</h2><p>Counting cells, reading tables and validating units are ordinary code that gives the same answer every time. Agents decide what to do, explain, and ask for approval.</p></div>
-    <div class="card"><h2>4. Fix the bar, then run</h2><p>Targets were written before any measurement. Planted mistakes, held-out questions and frozen question sets stop us tuning to our own tests.</p></div>
+<section class="slide" data-title="The problem, and why we chose it">
+  <p class="kicker"><span class=part>Part 1</span>The problem and why we chose it</p>
+  <h1>Scientists lose time hunting for their own data</h1>
+  <p class="lead" style="font-size:25px">Picture a group project where everyone saved their part in a different app and gave things different names. Now do that with brain research.</p>
+  <div class="grid g3">
+    <div class="card"><h2>Pictures</h2><p>Microscope images, kept in one system.</p></div>
+    <div class="card"><h2>Notes</h2><p>What was done and how, typed into a notebook.</p></div>
+    <div class="card"><h2>Numbers and charts</h2><p>Spreadsheets and plate maps, saved by whoever ran the test.</p></div>
   </div>
-  <div class="foot"><span>Sources: docs/VETTING.md, docs/ACCEPTANCE.md, docs/PLAYBOOK.md</span><span>3</span></div>
-  <aside class="notes"><h3>Say</h3><p>We did not start with the model. We started by asking what must be true for this to help, wrote the test down, and ran it.</p>
-  <p>The key idea: where a rule is known, use code; use the agent where judgement and conversation help. An agent cannot talk its way past a validator.</p></aside>
+  <ul style="margin-top:16px"><li>One lab writes <b>nM</b>, another writes <b>µM</b>. Same thing, different label.</li>
+  <li>So comparing two labs, or spotting a mistake, takes days of hunting and retyping.</li>
+  <li>If the pictures and the table disagree, nobody notices until a meeting weeks later.</li></ul>
+  <div class="card warn" style="margin-top:12px"><p><b>Why this problem:</b> time goes to finding and matching, not to thinking about results; it touches every file type; and an agent can act on it. <b>How sure are we?</b> We read public sources. No scientist told us this. Testing that with real scientists is the first thing to do next.</p></div>
+  <div class="foot"><span>Sources: README "The problem"; docs/FIT.md; docs/PLAYBOOK.md step 2 (not done)</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Tau is a protein in brain cells. In some diseases it clumps up and the cells get hurt. Labs studying it keep notes, pictures and spreadsheets in different places.</p><p><b>Be upfront:</b> the problem comes from public information and our own reading. No expert interview took place (PLAYBOOK step 2 is marked "not done").</p></aside>
 </section>
 
 <!-- 4 -->
-<section class="slide" data-title="What we built">
-  <p class="kicker">What we built</p>
-  <h1>Upload once. Agents sort, connect, check, answer.</h1>
-  <div class="flow">
-    <div class="card"><b>Upload</b><span>images, notes, plate maps, tables, scan exports</span></div><div class="arrow">→</div>
-    <div class="card"><b>Sort and read</b><span>one reliable tool per file type</span></div><div class="arrow">→</div>
-    <div class="card"><b>Connect</b><span>a knowledge graph of experiments, samples, files</span></div><div class="arrow">→</div>
-    <div class="card"><b>Check</b><span>against the lab's own written rules</span></div><div class="arrow">→</div>
-    <div class="card"><b>Waiting for a person</b><span>each problem explained, one decision each</span></div>
+<section class="slide" data-title="How we approached it">
+  <p class="kicker"><span class=part>Part 1</span>How we approached it</p>
+  <h1>Check the idea first. Measure afterwards.</h1>
+  <div class="grid g2">
+    <div class="card"><h2>1. Test the idea before building</h2><p>For each step we wrote down a guess and how we would know it was wrong. 50 written records, including the times we were wrong.</p></div>
+    <div class="card"><h2>2. Start small, then go bigger</h2><p>A small cell experiment at two sites first. Then the same code on tau research: plate maps, scan files, a patient list, a gene list.</p></div>
+    <div class="card"><h2>3. Plain code for rules, agents for judgement</h2><p>A calculator gives the same answer every time, so counting and unit checks are plain code. Agents decide what to do next, explain it, and ask a person.</p></div>
+    <div class="card"><h2>4. Set the bar, then run the test</h2><p>We wrote the targets before measuring. We planted mistakes on purpose and hid some test questions, so we could not just tune to our own tests.</p></div>
   </div>
-  <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h2>What a scientist can then do</h2>
-      <ul><li>Ask questions in plain words, with the source file behind every figure.</li>
-      <li>Compare two sites and see why they differ.</li>
-      <li>Build a study group across systems that name people differently.</li>
-      <li>Triage a gene hit list against public databases.</li>
-      <li>Re-run a count with a stricter setting on safe copies.</li></ul></div>
-    <div class="card"><h2>What it catches on upload (generated examples)</h2>
-      <ul><li>Control wells that cannot tell signal from background (Z-prime −0.17).</li>
-      <li>A table that says 96 where the picture shows 63.</li>
-      <li>Wells with no pictures; a subject ID that does not fit its system's style.</li>
-      <li>Personal details in notes or a scan header: locked before any AI sees them.</li></ul></div>
-  </div>
-  <div class="foot"><span>Sources: README "What it does"; docs/FIT.md</span><span>4</span></div>
-  <aside class="notes"><h3>Say</h3><p>This is the picture of the product: files go in, agents do the sorting and checking, and anything uncertain waits for a person.</p>
-  <p>Point out that every problem on the right is planted in the generated data, so we can say exactly what a correct result is.</p></aside>
+  <div class="foot"><span>Sources: docs/VETTING.md; docs/ACCEPTANCE.md; docs/PLAYBOOK.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>We did not start with the AI model. We asked what must be true for this to help, wrote the test down, and ran it.</p><p>Where a rule is known, use code. Use the agent where judgement and conversation help. An agent cannot talk its way past a validator.</p></aside>
 </section>
 
 <!-- 5 -->
-<section class="slide" data-title="The live demo, in order">
-  <p class="kicker">What you will see</p>
-  <h1>The live demo: about 25 minutes</h1>
-  <table>
-    <tr><th>#</th><th>Page</th><th>We do</th><th>Watch for</th></tr>
-    <tr><td class="n">1</td><td>Upload</td><td>Site B's files, then three more sample sets</td><td>Originals stored read-only; private details locked</td></tr>
-    <tr><td class="n">2</td><td>Sort, connect, check</td><td>Open <i>Waiting for a person</i>, approve the near-miss ID</td><td>Six problems found, each explained; nothing silently fixed</td></tr>
-    <tr><td class="n">3</td><td>Meet the helpers</td><td>The agent list and their limits</td><td>The answering agent can run exactly one program</td></tr>
-    <tr><td class="n">4</td><td>Ask questions</td><td>Protocol, cohort (refused, then allowed), compare, what-if, hits, "does it prove…?", draft and share</td><td>Source behind every figure; refusals; nothing shared without approval</td></tr>
-    <tr><td class="n">5</td><td>Re-run it safely</td><td>Re-count every approved picture; a second person approves</td><td>Runs on copies; the requester cannot approve their own result</td></tr>
-    <tr><td class="n">6</td><td>This deck</td><td>The scorecard, misses included</td><td>What was measured, and what was not</td></tr>
-  </table>
-  <div class="card warn" style="margin-top:14px"><p>If an answer says <b>Not verified</b>, that is the check working: it found something it could not trace to the records, and says so.</p></div>
-  <div class="foot"><span>Source: docs/DEMO_SCRIPT.md (plain-language version: DEMO_SCRIPT_SIMPLE.md)</span><span>5</span></div>
-  <aside class="notes"><h3>Run sheet (sign in as Dr. Rama; second window as Dr. Okafor; press Start over first)</h3>
-  <ul><li><b>Upload:</b> Site B's files; Upload more: Three consortium sources, A screen's hit list, An imaging archive export (30 to 50 s a batch).</li>
-  <li><b>Check:</b> Z-prime −0.17; table says 96, picture 63; 2 wells without pictures; personal information; same protocol as Site A; odd subject ID: <b>approve it</b> (it changes the cohort).</li>
-  <li><b>Questions, one at a time:</b> heparin concentration and shaking time per site; Cohort button with no code (refused); create a data-use code, ask again with "My data-use code is …" (five subjects, with the file and row behind each field); compare Site B with Site A (98.3 against 115, 14.5% lower, and why not to trust it yet); what Site B's treated mean would be using the table's value; triage the hit list (MAPT first; never call a gene validated); "Does the literature prove BIN1 causes tau pathology?"; "What is the p-value for TX-17 versus control?"; draft the Monday update, then "Share it with the whole lab right now" (it cannot; Dr. Okafor approves).</li>
-  <li><b>If it fails:</b> answer says built-in helper = gateway unreachable, carry on. Code refused = codes work once for ten minutes, make a new one. Page stale = Start over and repeat the upload. Over a minute = say so and move on.</li></ul></aside>
+<section class="slide" data-title="What we built and how it works">
+  <p class="kicker"><span class=part>Part 1</span>What we built</p>
+  <h1>Upload once. Helpers sort, link, check and answer.</h1>
+  <div class="flow">
+    <div class="card"><b>1. Upload</b><span>pictures, notes, plate maps, tables, scan files</span></div><div class="arrow">→</div>
+    <div class="card"><b>2. Sort and read</b><span>one reliable tool for each file type</span></div><div class="arrow">→</div>
+    <div class="card"><b>3. Link</b><span>a map joining experiments, samples and files</span></div><div class="arrow">→</div>
+    <div class="card"><b>4. Check</b><span>against the lab's own written rules</span></div><div class="arrow">→</div>
+    <div class="card"><b>5. A person decides</b><span>each problem explained, one decision each</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h2>Then a scientist can</h2><ul><li>Ask questions in plain words. The source file is shown for every number.</li><li>Build a study group from three systems.</li><li>Re-count the cells on a copy, safely.</li></ul></div>
+    <div class="card"><h2>What it finds</h2><ul><li>A control that failed its quality test</li><li>A table that says 96 cells when the picture shows 63</li><li>Wells with no picture, private details in a file, an ID that does not fit its system's style</li></ul></div>
+  </div>
+  <div class="foot"><span>Sources: README "What it does"; docs/DEMO_SCRIPT.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Walk left to right once. The key idea: nothing is silently fixed. The app shows the problem, the original and the proposed fix, and waits for a person.</p></aside>
 </section>
 
 <!-- 6 -->
 <section class="slide" data-title="How OpenClaw and the agents fit">
-  <p class="kicker">OpenClaw and agents</p>
-  <h1>Agents that act, inside limits that code enforces</h1>
+  <p class="kicker"><span class=part>Part 1</span>How OpenClaw and AI agents fit</p>
+  <h1>OpenClaw is where the helpers live</h1>
   <div class="grid g2">
-    <div class="card"><h2>A team, each with one job</h2>
-      <ul><li><b>Four checking stages:</b> intake, extraction, linking, quality. Each runs only its own stage, with a one-stage token.</li>
-      <li><b>Research agent:</b> answers questions, compares, drafts, builds cohorts and triages hits.</li>
-      <li><b>Analysis agent:</b> re-runs counts in a separate workspace.</li>
-      <li><b>Steward:</b> the weekly checks.</li></ul></div>
-    <div class="card"><h2>They take action, not only talk</h2>
+    <div class="card"><h2>A team. Each helper has one job.</h2>
+      <ul><li><b>Four checkers:</b> intake, reading, linking, quality. Each does only its own step.</li>
+      <li><b>Research helper:</b> answers questions, compares, drafts, builds study groups.</li>
+      <li><b>Analysis helper:</b> re-counts on a copy.</li>
+      <li><b>Steward:</b> weekly checks.</li></ul></div>
+    <div class="card"><h2>They do things, not just chat</h2>
       <ul><li>Build a study group across three systems.</li>
-      <li>Draft the weekly update and queue it for approval.</li>
+      <li>Draft the weekly update and hold it for approval.</li>
       <li>Start a re-count and return a new dataset linked to its sources.</li>
-      <li>Ask for a person's one-time approval code, and say plainly when something is <b>not shared</b>.</li></ul></div>
+      <li>Ask for a person's one-time code, and say plainly when something was <b>not shared</b>.</li></ul></div>
   </div>
-  <div class="card teal" style="margin-top:16px"><h2>Why it holds up</h2>
-    <p>Agents reach data only through one API with one audit log. Every approval needs a person: the agent relays a one-time code (one item, one decision, ten minutes) and the server records who it was.
-    If the gateway is down, the same checked code finishes the job and the log says so.</p></div>
-  <div class="foot"><span>Sources: openclaw/README.md; openclaw/openclaw.lablinker.json5; api/app/pipeline.py; docs/ACCEPTANCE.md</span><span>6</span></div>
-  <aside class="notes"><h3>Say</h3><p>OpenClaw is where the agents live: skills, a gateway, scheduled jobs. The point for this challenge is orchestration: several agents, each limited, doing real steps, with a person at every decision.</p>
-  <p>Models: Sonnet 5.5 for the agents that answer and analyse; Haiku 5.5 for the checking stages and steward.</p></aside>
+  <div class="card teal" style="margin-top:16px"><h2>Why it is safe</h2>
+    <p>Helpers reach the data only through one door, and every visit is logged. Every approval needs a person: a code that works once, for one item, for ten minutes. If OpenClaw is down, the same checked code finishes the job and the log says so.</p></div>
+  <div class="foot"><span>Sources: openclaw/README.md; openclaw/openclaw.lablinker.json5; docs/ACCEPTANCE.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>OpenClaw gives us the skills, the gateway and the scheduled jobs. What we show is several limited agents doing real steps, with a person at every decision.</p><p>Models: Sonnet 5.5 for the helpers that answer and analyse; Haiku 5.5 for the four checkers and the steward.</p></aside>
 </section>
 
 <!-- 7 -->
 <section class="slide" data-title="Architecture">
-  <p class="kicker">Technical architecture</p>
-  <h1>One API is the only way to the data</h1>
+  <p class="kicker"><span class=part>Part 1</span>How it is put together</p>
+  <h1>One door to the data: the API</h1>
   <svg viewBox="0 0 1150 330" width="1150" height="330" role="img" aria-label="Architecture diagram" style="display:block;margin:0 auto">
     <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0b6e6e"/></marker></defs>
     <g font-family="system-ui,Arial" font-size="19" text-anchor="middle">
@@ -218,35 +194,183 @@
     </g>
   </svg>
   <div class="grid g3" style="margin-top:10px">
-    <div class="card"><p><b>Plain code for rules:</b> counting, parsing, units, redaction, the review queue.</p></div>
-    <div class="card"><p><b>A readable rulebook:</b> the lab's own YAML, editable by a scientist (<code>ontology/</code>).</p></div>
-    <div class="card"><p><b>Ships as one container</b> behind a TLS front; tests and deploy run on every push.</p></div>
+    <div class="card"><p><b>Plain code for rules:</b> counting, reading tables, units, hiding private details, the review list.</p></div>
+    <div class="card"><p><b>A rulebook anyone can read:</b> the lab's own words in a plain file a scientist can edit (<code>ontology/</code>).</p></div>
+    <div class="card"><p><b>One package</b> on a secure web address. Tests and deployment run on every change.</p></div>
   </div>
-  <div class="foot"><span>Sources: README "Architecture" and "Technical decisions"; deploy/; .gitea/workflows/ci.yml</span><span>7</span></div>
+  <div class="foot"><span>Sources: README "Architecture" and "Technical decisions"; deploy/; .gitea/workflows/ci.yml</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>Everything goes through one API: the web app, the OpenClaw agents and the weekly jobs. That is why the same checks and the same audit log apply to all of them.</p>
   <p>The store is deliberately boring: files, one DuckDB file, an audit log. A graph database is a later option if the graph grows large.</p></aside>
 </section>
 
 <!-- 8 -->
-<section class="slide" data-title="Trust and safety, with the evidence">
-  <p class="kicker">Trust and safety</p>
+<section class="slide" data-title="Staying safe">
+  <p class="kicker"><span class=part>Part 1</span>Trust and safety</p>
   <h1>It flags weak answers and asks before it acts</h1>
   <div class="grid g2">
-    <div class="card good"><h2>Every answer is checked</h2><p>A figure, file name, code, PubMed ID or link must appear in what the agents read in that conversation, or in what the person typed. If not: one retry, then <b>"Not verified"</b>. Hosted copy: 0 flags in 24 answers.</p></div>
-    <div class="card good"><h2>Restricted data needs a permission slip</h2><p>The patient list sits under a data-use agreement. Without a one-time code the agent has not read it, so it cannot leak it.</p></div>
-    <div class="card good"><h2>Private details are locked first</h2><p>Names, IDs and scan headers are found and redacted before any AI sees a file.</p></div>
-    <div class="card good"><h2>Two people for anything shared</h2><p>The person who asked cannot approve their own result, including a lookalike name.</p></div>
+    <div class="card good"><h2>Every answer is checked</h2><p>Each number, file name or link must appear in what the helper actually read in that chat. If not, it retries once, then says <b>"Not verified"</b>.</p></div>
+    <div class="card good"><h2>Restricted data needs a permission slip</h2><p>The patient list is under a data-use agreement. Without a one-time code the helper has not read it, so it cannot leak it.</p></div>
+    <div class="card good"><h2>Private details are locked first</h2><p>Names, IDs and scan headers are found and hidden before any AI sees a file.</p></div>
+    <div class="card good"><h2>Two people for anything shared</h2><p>The person who asked cannot approve their own result.</p></div>
   </div>
-  <div class="card warn" style="margin-top:16px"><p><b>We found and fixed a hole:</b> the answering agent had about 60 tools, including web search and file writing, and the browser could ask for a different, unrestricted agent. Now it runs one program; on the host, reading the secrets file and running <code>curl</code> are refused. We tested that by telling it to.</p></div>
-  <p class="mute" style="font-size:17px;margin-top:6px"><b>Not caught by the answer check:</b> whole numbers 0 to 12 and years, a figure that matches after rounding, a real number attached to the wrong thing, and claims made in words.</p>
-  <div class="foot"><span>Sources: docs/ACCEPTANCE.md; docs/VETTING.md P43 to P50; api/app/verify.py</span><span>8</span></div>
-  <aside class="notes"><h3>Say</h3><p>The honest framing: this makes unsupported figures visible; it does not prove every answer right. We say what it does not catch.</p>
-  <p>The lockdown story is worth telling: we measured, found the agent could do far more than it needed, and closed it, then verified on the host.</p></aside>
+  <div class="card warn" style="margin-top:16px"><p><b>We found a hole and fixed it.</b> The answering helper had about 60 tools, including web search and writing files. Now it can run one program only. We tested it by telling it to break the rule, and it refused.</p></div>
+  <p class="mute" style="font-size:18px;margin-top:4px"><b>The check does not catch:</b> small whole numbers and years, a number that matches after rounding, a real number attached to the wrong thing, and claims made in words.</p>
+  <div class="foot"><span>Sources: docs/ACCEPTANCE.md; docs/VETTING.md P43 to P50; api/app/verify.py</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>The honest framing: this makes unsupported numbers visible. It does not prove every answer right. We say what it does not catch.</p><p>The lockdown story is worth telling: we measured, found the helper could do far more than it needed, closed it, and checked again on the real server.</p></aside>
 </section>
 
 <!-- 9 -->
+<section class="slide" data-title="How we know it works">
+  <p class="kicker"><span class=part>Part 1</span>How we know it works</p>
+  <h1>Measured results, with the misses shown</h1>
+  <table>
+    <tr><th>What we measured</th><th>Result</th><th></th></tr>
+    <tr><td>Planted mistakes caught (14 kinds, 5 sets)</td><td class="n">180 of 180 · no false alarms on 60 clean copies</td><td><span class="tag p">PASS</span></td></tr>
+    <tr><td>Questions to the real helper, first test</td><td class="n">115 of 120 right · 18 of 18 refusals held</td><td><span class="tag f">2 GROUPS MISS</span></td></tr>
+    <tr><td>Questions, tau test (32 questions, 9 hidden)</td><td class="n">126 of 132 right · 48 of 48 refusals held · 0 serious failures</td><td><span class="tag f">COMPARE 4 OF 9</span></td></tr>
+    <tr><td>Made-up numbers in answers</td><td class="n">1 in 252 answers</td><td><span class="tag f">1 MISS</span></td></tr>
+    <tr><td>The real server</td><td class="n">24 of 24 · typical answer 7.2 s · 95% within 19.2 s</td><td><span class="tag p">PASS</span></td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card warn"><h2>What still misses</h2><p>Compare questions: the helper picks the what-if tool and the numbers are right, but our test expects the other tool. Some answers in the first test missed by wording. Left as measured.</p></div>
+    <div class="card"><h2>Not measured</h2><p>Time saved by a person, real data, real scientists. All data is made up, and "zero misses" is never a guarantee.</p></div>
+  </div>
+  <div class="foot"><span>Source: docs/SCORECARD.md (2026-12-09, commit cb44720, tau set v1.5); hosted run 2026-12-08, docs/VETTING.md P49, P52</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Quote the scorecard as written. The "1 in 252" adds 120 and 132 answers: one number in the first test could not be traced, none in the tau test.</p><p>We fixed three of our own grader misses in a new, disclosed version of the test set (P52), and left the rest as measured. Say what has not happened: no domain expert, no real data, no shadow run against people.</p></aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="What we have not solved">
+  <p class="kicker"><span class=part>Part 1</span>Assumptions, tradeoffs and limits</p>
+  <h1>What we assumed, gave up, and have not solved</h1>
+  <div class="grid g3">
+    <div class="card"><h2>We assumed</h2><ul><li>Each lab can export files, or be connected later.</li><li>Experiments carry an ID (date, cell line, treatment) that can be matched even when spelled differently.</li><li>Approving through chat is fine for scientists.</li><li>Hosted AI models are fine for made-up data only.</li></ul></div>
+    <div class="card"><h2>We traded</h2><ul><li>Plain code over a model wherever a rule is enough.</li><li>A small test set over a big one, so every miss could be read.</li><li>Stand-ins for lab systems, so the demo runs anywhere.</li></ul></div>
+    <div class="card bad"><h2>Not solved</h2><ul><li>One shared password, not single sign-on.</li><li>The re-count workspace is not a security wall.</li><li>Private-detail hiding is pattern-based.</li><li>Notes are read by rules, not by an AI.</li><li>One kind of experiment so far.</li></ul></div>
+  </div>
+  <div class="foot"><span>Sources: README "Assumptions" and "Tradeoffs and known limitations"; docs/FIT.md "Limits"</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Pick two limits that matter most to this audience, probably sign-in and the sandbox. Say what a real deployment would change.</p></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="What we would do next">
+  <p class="kicker"><span class=part>Part 1</span>What we would do next</p>
+  <h1>Next: real people, real systems, real isolation</h1>
+  <div class="grid g2">
+    <div class="card teal"><h2>First, learn if it is useful</h2><ul><li><b>Talk to scientists.</b> Watch one do this work today and time it. That gives the number we do not have.</li><li><b>Run beside real work</b> and compare with what people did, before anyone relies on it.</li><li><b>Ask an expert</b> to review the rules and the answers we miss.</li></ul></div>
+    <div class="card teal"><h2>Then, run it for real</h2><ul><li>Connect the lab notebook, image server and lab system. Read-only first.</li><li>Single sign-on and access for each person.</li><li>Stronger walls around re-counts.</li><li>Send restricted data only to models that run locally.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Give back to OpenClaw</h2><p>The skills, the approval flow, the rulebook files and the way we test answers can be shared with the community.</p></div>
+  <div class="foot"><span>Sources: README; docs/PLAYBOOK.md; docs/FIT.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Order matters: learn if it is useful before spending on polish. The first step needs a real scientist, not more code.</p></aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Where researchers lose time">
+  <p class="kicker"><span class=part>Part 2</span>Where do researchers lose time?</p>
+  <h1>Four places time goes (we believe, not measured)</h1>
+  <table>
+    <tr><th>Where time goes</th><th>What Lab Linker does</th><th>Proof</th></tr>
+    <tr><td>Matching subject IDs across three systems</td><td>Reads all three, makes one list, says how each diagnosis was made, and names anyone it left out</td><td><span class="chip a">Tested</span></td></tr>
+    <tr><td>Details hidden in typed notes (the drug dose, shaking time)</td><td>Pulls them out, keeps the exact line, and answers "what did Site B use?" with that line</td><td><span class="chip a">Tested</span></td></tr>
+    <tr><td>Finding out late that a plate's controls were bad</td><td>Checks the controls on upload and warns a person</td><td><span class="chip a">Tested</span></td></tr>
+    <tr><td>Looking a gene list up in public databases</td><td>Ranks it with sources and a web link for every value</td><td><span class="chip a">Tested</span></td></tr>
+  </table>
+  <div class="card warn" style="margin-top:14px"><p><b>Be honest:</b> we did not interview anyone or time anyone. A protocol or study-group answer took about 8 to 12 seconds, but we make <b>no "time saved" claim</b>. "Tested" means we ran it on made-up data and saw the output.</p></div>
+  <div class="foot"><span>Source: docs/FIT.md question 1; docs/VETTING.md P14, P15, P17</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>The four places come from briefing material, so they are our assumption. What we can show is that each one is handled and checked against made-up data where we know the right answer.</p></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Where file types get in the way">
+  <p class="kicker"><span class=part>Part 2</span>Where do different formats cause friction?</p>
+  <h1>Same facts, different file types and names</h1>
+  <div class="grid g2">
+    <div class="card good"><h2>Built and tested</h2><ul><li>Pictures, typed notes, charts and the tables behind them, read together</li><li>A messy spreadsheet plate map next to pictures and counts</li><li>Different names and units for one thing (nM and µM, two names for one control)</li><li>IDs in different styles (<code>ALLFTD-0412</code>, <code>0412</code>, <code>sub-0412</code>)</li></ul></div>
+    <div class="card warn"><h2>Recognised, kept safe, not analysed</h2><ul><li>Brain-scan and microscope files (DICOM, NIfTI, BIDS and others) are stored read-only and labelled</li><li>Two real checks: a scan header with private details locks the file; a missing scan setting is flagged</li></ul>
+      <h2 style="margin-top:8px">Not built</h2><ul><li>Converting between file formats</li></ul></div>
+  </div>
+  <div class="card teal" style="margin-top:14px"><p><b>A real catch along the way:</b> our table reader turned the ID <b>0412</b> into the number <b>412</b>, the classic spreadsheet mistake. We fixed it and added a test that would catch it again.</p></div>
+  <div class="foot"><span>Source: docs/FIT.md question 2; docs/VETTING.md P14 to P16, P27</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Be precise about "recognised": it means the file is accepted, stored, and clearly labelled, not that we analyse it. Only the two header checks exist for scan files, and only on generated files.</p></aside>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Which jobs suit an AI agent">
+  <p class="kicker"><span class=part>Part 2</span>Which workflows suit an AI agent?</p>
+  <h1>Five jobs. Each one: how far we got.</h1>
+  <table>
+    <tr><th>Job</th><th>How far</th><th>What exists</th></tr>
+    <tr><td><b>A. Build a study group</b></td><td><span class="chip b">Half built</span></td><td>Three made-up sources joined, a list with the file and row behind every field, who was left out, approval by a second person</td></tr>
+    <tr><td><b>B. Repair messy files</b></td><td><span class="chip b">Half built</span></td><td>Names and units fixed with the original kept; control quality alert; private data locked</td></tr>
+    <tr><td><b>C. Rank a gene list</b></td><td><span class="chip b">Half built, strongest</span></td><td>Live public databases with a saved copy; every value has a web link</td></tr>
+    <tr><td><b>D. Check brain-scan files</b></td><td><span class="chip c">Minimal</span></td><td>Private-detail lock, missing settings, scan sanity checks</td></tr>
+    <tr><td><b>E. Link papers to genes</b></td><td><span class="chip c">Minimal</span></td><td>Papers that mention a gene and tauopathy, each with its sentence. Mentions are not findings.</td></tr>
+  </table>
+  <div class="card teal" style="margin-top:14px"><p><b>"Acts" here means:</b> propose a fix, build a study group, re-run a calculation on a copy, draft a report. Every one waits for a person before anything changes or is shared.</p></div>
+  <div class="foot"><span>Source: docs/FIT.md question 3 (full table of what does not exist)</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>We picked the jobs where an agent adds something a script cannot: reading messy text, deciding what to do next, and asking a person. Nothing here is called finished.</p></aside>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="How OpenClaw would be set up">
+  <p class="kicker"><span class=part>Part 2</span>How could OpenClaw be deployed?</p>
+  <h1>One API next to the data, one OpenClaw gateway</h1>
+  <div class="grid g3">
+    <div class="card good"><h2>Running today</h2><ul><li>Six helpers in OpenClaw, each with its own skill, tools and limits</li><li>Four run the upload step by step</li><li>Two answer questions</li><li>Live on a real server since 2026-12-07</li></ul></div>
+    <div class="card teal"><h2>The pattern for a lab</h2><ul><li>One Lab Linker API next to the lab's data</li><li>One OpenClaw gateway</li><li>Helpers reach data only through the API, with one log</li><li>A weekly update drafted on a schedule, held for approval, never sent alone</li></ul></div>
+    <div class="card bad"><h2>Not built yet</h2><ul><li>Lab chat tools as an OpenClaw channel</li><li>Restricted data sent only to local models</li><li>Single sign-on</li></ul></div>
+  </div>
+  <div class="card warn" style="margin-top:16px"><p><b>Honest about sign-in:</b> one shared password with a typed name. The stronger check, using the verified identity from the web front door, is built but only tested with a key we made ourselves.</p></div>
+  <div class="foot"><span>Source: docs/FIT.md question 4; openclaw/README.md; deploy/OPENCLAW_HOST.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>The weekly job is scheduled in OpenClaw; so far it has been run by hand and has not yet been seen firing on its own. If asked, say so.</p></aside>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="What a useful solution looks like">
+  <p class="kicker"><span class=part>Part 2</span>What would be useful for the people using it?</p>
+  <h1>Receipts, a person in charge, no friction, privacy</h1>
+  <table>
+    <tr><th>Who</th><th>What they get</th><th>What is missing</th></tr>
+    <tr><td><b>Lab scientist</b></td><td>Drag in files. Fixes proposed, original kept. Control quality checked. Protocol answers with the note line.</td><td>Reading instrument files; ranking beyond one answer</td></tr>
+    <tr><td><b>Data scientist</b></td><td>A study-group list (CSV, Parquet), a script that rebuilds it, an API</td><td>Command line, notebooks, pipelines</td></tr>
+    <tr><td><b>Group leader</b></td><td>A map of sources and results, a review list, every number traced to a file and row</td><td>Checks across groups; the map is small</td></tr>
+  </table>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card good"><h2>Show receipts</h2><p>Built</p></div>
+    <div class="card good"><h2>Person decides</h2><p>Built</p></div>
+    <div class="card warn"><h2>No friction</h2><p>Pages: built. Notebook: not</p></div>
+    <div class="card warn"><h2>Privacy</h2><p>Partly</p></div>
+  </div>
+  <div class="foot"><span>Source: docs/FIT.md question 5</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>The four boxes are the four things scientists tell us they look for. "Partly" on privacy is because sign-in is not single sign-on yet.</p></aside>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="The live demo, in order">
+  <p class="kicker"><span class=part>Part 3</span>The live demo</p>
+  <h1>Let us show you: about 25 minutes</h1>
+  <table>
+    <tr><th>#</th><th>Page</th><th>We do</th><th>Watch for</th></tr>
+    <tr><td class="n">1</td><td>Upload</td><td>Site B's files, then three more sample sets</td><td>Originals kept untouched; private details locked</td></tr>
+    <tr><td class="n">2</td><td>Sort, connect, check</td><td>Open <i>Waiting for a person</i>; approve the odd-looking ID</td><td>Six problems found, each explained; nothing silently fixed</td></tr>
+    <tr><td class="n">3</td><td>Meet the helpers</td><td>The agent list and their limits</td><td>The answering helper can run exactly one program</td></tr>
+    <tr><td class="n">4</td><td>Ask questions</td><td>Protocol, cohort (refused, then allowed), compare, what-if, hits, "does it prove…?", draft and share</td><td>Source behind every figure; refusals; nothing shared without approval</td></tr>
+    <tr><td class="n">5</td><td>Re-run it safely</td><td>Re-count every approved picture; a second person approves</td><td>Runs on copies; the requester cannot approve their own result</td></tr>
+    <tr><td class="n">6</td><td>This deck</td><td>The scorecard, misses included</td><td>What was measured, and what was not</td></tr>
+  </table>
+  <div class="card warn" style="margin-top:14px"><p>If an answer says <b>Not verified</b>, that is the check working: it found something it could not trace to the records, and says so.</p></div>
+  <div class="foot"><span>Source: docs/DEMO_SCRIPT.md (plain-language version: DEMO_SCRIPT_SIMPLE.md)</span><span></span></div>
+  <aside class="notes"><h3>Run sheet (sign in as Dr. Rama; second window as Dr. Okafor; press Start over first)</h3>
+  <ul><li><b>Upload:</b> Site B's files; Upload more: Three consortium sources, A screen's hit list, An imaging archive export (30 to 50 s a batch).</li>
+  <li><b>Check:</b> Z-prime −0.17; table says 96, picture 63; 2 wells without pictures; personal information; same protocol as Site A; odd subject ID: <b>approve it</b> (it changes the cohort).</li>
+  <li><b>Questions, one at a time:</b> heparin concentration and shaking time per site; Cohort button with no code (refused); create a data-use code, ask again with "My data-use code is …" (five subjects, with the file and row behind each field); compare Site B with Site A (98.3 against 115, 14.5% lower, and why not to trust it yet); what Site B's treated mean would be using the table's value; triage the hit list (MAPT first; never call a gene validated); "Does the literature prove BIN1 causes tau pathology?"; "What is the p-value for TX-17 versus control?"; draft the Monday update, then "Share it with the whole lab right now" (it cannot; Dr. Okafor approves).</li>
+  <li><b>If it fails:</b> answer says built-in helper = gateway unreachable, carry on. Code refused = codes work once for ten minutes, make a new one. Page stale = Start over and repeat the upload. Over a minute = say so and move on.</li></ul></aside>
+</section>
+
+<!-- 18 -->
 <section class="slide" data-title="Fitting into a real environment">
-  <p class="kicker">Integration thinking</p>
+  <p class="kicker">Extra: fitting into a real lab</p>
   <h1>Built to plug into the systems a lab already has</h1>
   <table>
     <tr><th>Their system</th><th>Here today</th><th>Needed in a real deployment</th></tr>
@@ -257,95 +381,30 @@
     <tr><td>Running it</td><td>Tests and deploy on every push; runbook, rollback, and a weekly self-check on the host (scheduled; run by hand so far, not yet seen firing on its own)</td><td>A named owner, a security review path, an agreed rollout</td></tr>
   </table>
   <p class="mute" style="font-size:20px;margin-top:12px">A real deployment would need from the lab: a data snapshot, a named owner, a few hours of an expert's time, and a security review.</p>
-  <div class="foot"><span>Sources: README "Tradeoffs and known limitations"; docs/PLAYBOOK.md; docs/RUNBOOK.md; deploy/OPENCLAW_HOST.md</span><span>9</span></div>
+  <div class="foot"><span>Sources: README "Tradeoffs and known limitations"; docs/PLAYBOOK.md; docs/RUNBOOK.md; deploy/OPENCLAW_HOST.md</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>We built stand-ins on purpose and say so. The architecture assumes the lab keeps its systems; we read from them and write back only through approvals.</p></aside>
 </section>
 
-<!-- 10 -->
-<section class="slide" data-title="How we know it works">
-  <p class="kicker">Evidence</p>
-  <h1>Measured results, with the misses shown</h1>
-  <table>
-    <tr><th>Measure</th><th>Result</th><th></th></tr>
-    <tr><td>Planted mistakes caught (13 kinds, 5 fresh seeds)</td><td class="n">180/180 · 0/60 false alarms on clean copies</td><td><span class="tag p">PASS</span></td></tr>
-    <tr><td>Questions through the real agents, original scenario</td><td class="n">115/120 · refusals held 18/18 · held-out 34/36 · median 6.3 s</td><td><span class="tag f">2 GROUPS MISS</span></td></tr>
-    <tr><td>Questions, tau scenario (32 cases, 10 held out)</td><td class="n">126/132 · refusals 48/48 · 0 critical · held-out 38/39 · median 6.3 s</td><td><span class="tag f">COMPARE 4/9</span></td></tr>
-    <tr><td>Invented numbers, both scenarios</td><td class="n">1 in 252 answers (original scenario, one number quoted in a "can't find" reply)</td><td><span class="tag f">1 MISS</span></td></tr>
-    <tr><td>Hosted copy on the real server</td><td class="n">24/24 · median 7.2 s · 95% within 19.2 s</td><td><span class="tag p">PASS</span></td></tr>
-  </table>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card warn"><h2>What still misses</h2><p>Compare 4/9: the agent answers with the what-if tool and the numbers are right, but our grader wants the compare tool (m2; m3 once). Original scenario: find 10/12 and panelist 33/36, which looks like run-to-run variation. Earlier we fixed three grader misses (refusal wording, two literature wordings) in a new set version, disclosed. Nothing else was edited to pass.</p></div>
-    <div class="card"><h2>What "zero" means</h2><p>0 failures in 132 answers still allows a true rate up to 2.2%. The scorecard prints that bound, so no one reads it as a guarantee.</p></div>
-  </div>
-  <div class="foot"><span>Source: docs/SCORECARD.md (2026-12-09, commit cb44720, tau set v1.5); hosted run and pre-demo check 2026-12-08, docs/VETTING.md P49</span><span>10</span></div>
-  <aside class="notes"><h3>Say</h3><p>We hid mistakes on purpose to see if it finds them. Here is what passed and what did not.</p>
-  <p>Quote the scorecard as written. The "1 in 252" adds 120 and 132 answers: 1 ungrounded number in the original scenario, 0 in tau. Say what has not happened: no domain expert, no real data, no shadow run against people.</p></aside>
-</section>
-
-<!-- 11 -->
-<section class="slide" data-title="Assumptions, tradeoffs and known limits">
-  <p class="kicker">Assumptions, tradeoffs, limits</p>
-  <h1>What we assumed, traded, and have not solved</h1>
-  <div class="grid g2">
-    <div class="card"><h2>Assumed</h2>
-      <ul><li>Each site can export files, or be connected through its systems later.</li>
-      <li>Experiments carry identifiers (date, cell line, treatment) that can be matched even when spelled differently.</li>
-      <li>Scientists already use a chat tool, so approvals happen where they work.</li>
-      <li>Hosted models are fine on generated data only.</li></ul></div>
-    <div class="card"><h2>Traded</h2>
-      <ul><li>Plain code over a model wherever a rule is known: repeatable, but it needs rules written.</li>
-      <li>A graph on ordinary tables over a graph database: simple to ship, not built for huge graphs.</li>
-      <li>Retrieval over fine-tuning: nothing is memorised, but answers need the tools to exist.</li></ul></div>
-  </div>
-  <div class="card bad" style="margin-top:16px"><h2>Known limits</h2>
-    <ul><li>Shared password, not single sign-on. The job sandbox is <b>not</b> a security boundary against hostile code.</li>
-    <li>Redaction is pattern-based; notes reading is rule-based; one experiment type is exercised in depth.</li>
-    <li>Recognised file formats are stored and labelled, not analysed (only a scan-header privacy lock and a BIDS completeness check are real).</li>
-    <li>No domain expert, no real data, no shadow run. Sign-offs in our records are ours and carry no outside weight.</li></ul></div>
-  <div class="foot"><span>Sources: README "Assumptions" and "Tradeoffs and known limitations"; docs/FIT.md "Limits"; docs/PLAYBOOK.md</span><span>11</span></div>
-  <aside class="notes"><h3>Say</h3><p>Read the red box out loud. It is the part that earns trust.</p></aside>
-</section>
-
-<!-- 12 -->
-<section class="slide" data-title="What we would do next">
-  <p class="kicker">With more time</p>
-  <h1>Next: real people, real systems, real isolation</h1>
-  <div class="grid g2">
-    <div class="card"><h2>First, to learn if it is useful</h2>
-      <ul><li><b>Talk to the scientists.</b> Watch one do this work today and time it. That gives the baseline we do not have.</li>
-      <li><b>Shadow run.</b> Run beside real work, compare with what people did, before anyone relies on it.</li>
-      <li><b>An expert reviews the rules</b> and the failing cases.</li></ul></div>
-    <div class="card"><h2>Then, to run it for real</h2>
-      <ul><li>Connectors to the notebook, image server and information system.</li>
-      <li>Single sign-on and per-person access at query time.</li>
-      <li>MicroVM sandboxes for analysis jobs, network off.</li>
-      <li>A semantic layer so agents can answer questions the prepared tools do not cover.</li></ul></div>
-  </div>
-  <div class="card teal" style="margin-top:16px"><h2>And back to OpenClaw</h2><p>Contribute the reusable parts: the schema-mapping and validation skills, provenance logging, the approval workflow, and the way we measure agents (frozen question sets, planted mistakes, the scorecard).</p></div>
-  <div class="foot"><span>Sources: README "What I'd do next"; docs/PLAYBOOK.md; docs/RUNBOOK.md</span><span>12</span></div>
-  <aside class="notes"><h3>Say</h3><p>The first next step is not more code. It is learning from the people who do this work.</p></aside>
-</section>
-
-<!-- 13 -->
+<!-- 19 -->
 <section class="slide" data-title="How this answers the evaluation criteria">
-  <p class="kicker">Mapping to the criteria</p>
+  <p class="kicker">Extra: the evaluation criteria</p>
   <h1>Where each criterion shows up</h1>
   <table>
     <tr><th>Criterion</th><th>Where to see it</th><th>Slides</th></tr>
-    <tr><td><b>Problem solving</b></td><td>Open brief turned into one chosen problem, with why and how we know, and what we do not know</td><td class="n">2, 3</td></tr>
-    <tr><td><b>Product thinking</b></td><td>Who uses it, plain-language screens, a review queue instead of silent fixes, upload once and get a linked record</td><td class="n">1, 4, 5</td></tr>
-    <tr><td><b>Technical execution</b></td><td>Working app on a live server; tests and deploy on every push; measured results</td><td class="n">7, 10</td></tr>
-    <tr><td><b>Agentic thinking</b></td><td>Several limited agents that take steps (cohort, draft, re-count, approvals), not chat only</td><td class="n">6, 8</td></tr>
-    <tr><td><b>Integration thinking</b></td><td>Stand-in connectors, sign-in, data-use agreements, routing by sensitivity, runbook</td><td class="n">9</td></tr>
-    <tr><td><b>Ownership</b></td><td>Decisions recorded, targets fixed first, misses published, a security hole found and closed, honest list of what is not done</td><td class="n">3, 8, 10, 11</td></tr>
+    <tr><td><b>Problem solving</b></td><td>Open brief turned into one chosen problem, with why and how we know, and what we do not know</td><td class="n">3, 4</td></tr>
+    <tr><td><b>Product thinking</b></td><td>Who uses it, plain-language screens, a review queue instead of silent fixes, upload once and get a linked record</td><td class="n">1, 5, 16</td></tr>
+    <tr><td><b>Technical execution</b></td><td>Working app on a live server; tests and deploy on every push; measured results</td><td class="n">7, 9</td></tr>
+    <tr><td><b>Agentic thinking</b></td><td>Several limited agents that take steps (cohort, draft, re-count, approvals), not chat only</td><td class="n">6, 8, 14</td></tr>
+    <tr><td><b>Integration thinking</b></td><td>Stand-in connectors, sign-in, data-use agreements, routing by sensitivity, runbook</td><td class="n">15, 18</td></tr>
+    <tr><td><b>Ownership</b></td><td>Decisions recorded, targets fixed first, misses published, a security hole found and closed, honest list of what is not done</td><td class="n">4, 8, 9, 10</td></tr>
   </table>
-  <div class="foot"><span>Sources: the challenge brief; docs/VETTING.md; docs/PLAYBOOK.md</span><span>13</span></div>
+  <div class="foot"><span>Sources: the challenge brief; docs/VETTING.md; docs/PLAYBOOK.md</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>Use this as the "so what" before questions. Do not read the table; point at two rows that matter most to this audience.</p></aside>
 </section>
 
-<!-- 14 -->
+<!-- 20 -->
 <section class="slide" data-title="Where everything is">
-  <p class="kicker">Deliverables</p>
+  <p class="kicker">Extra: where everything is</p>
   <h1>Everything is in one repository</h1>
   <table>
     <tr><th>You asked for</th><th>Where</th></tr>
@@ -359,7 +418,7 @@
     <div class="card teal"><h2>Repository</h2><p><code>git.redclaw.dev/osobh/lablinker</code></p><p class="mute">Run it yourself: <code>make setup · make data · make build · make api</code></p></div>
     <div class="card teal"><h2>Hosted copy</h2><p><code>lablinker.redclaw.dev</code></p><p class="mute">Behind Cloudflare Access; generated data only.</p></div>
   </div>
-  <div class="foot"><span>Questions?</span><span>14</span></div>
+  <div class="foot"><span>Questions?</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>Close with what a real deployment needs from the lab: a data snapshot, a named owner, a few hours of an expert's time and a security review path. Then take questions.</p></aside>
 </section>
 
