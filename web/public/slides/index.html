@@ -137,7 +137,7 @@
   </div>
   <div class="grid g2" style="margin-top:22px">
     <div class="card"><h2>Then a scientist can</h2><ul><li>Ask questions in plain words. The source file is shown for every number.</li><li>Build a study group from three systems.</li><li>Re-count the cells on a copy, safely.</li></ul></div>
-    <div class="card"><h2>What it finds</h2><ul><li>A control that failed its quality test</li><li>A table that says 96 cells when the picture shows 63</li><li>Wells with no picture, private details in a file, an ID that does not fit its system's style</li></ul></div>
+    <div class="card"><h2>What it finds</h2><ul><li>A control that failed its quality test</li><li>A table that says 96 cells when the picture shows 63</li><li>Wells with no picture, private details in a file, an ID that is one digit off</li></ul></div>
   </div>
   <div class="foot"><span>Sources: README "What it does"; docs/DEMO_SCRIPT.md</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>Walk left to right once. The key idea: nothing is silently fixed. The app shows the problem, the original and the proposed fix, and waits for a person.</p></aside>
@@ -347,13 +347,31 @@
 </section>
 
 <!-- 17 -->
+<section class="slide" data-title="Scaling to terabytes and petabytes">
+  <p class="kicker"><span class=part>Part 2</span>Scaling up</p>
+  <h1>Growing from terabytes to petabytes, in steps</h1>
+  <table>
+    <tr><th>Step</th><th>Architecture</th><th>Design</th><th>OpenClaw gateway</th></tr>
+    <tr><td><b>1. Terabytes</b><br><span class="mute" style="font-size:16px">one lab</span></td><td>Files in object storage. Catalog in a server database. Same API.</td><td>Keep a pointer and checksum, not a copy. Scan on a schedule.</td><td>One gateway. Helpers ask the API for summaries, not whole files.</td></tr>
+    <tr><td><b>2. 10s of TB</b><br><span class="mute" style="font-size:16px">several labs</span></td><td>Job queue with many workers. Several API copies behind one address.</td><td>Search index over notes and tags. Review items grouped, not one by one.</td><td>A gateway per site. Scheduled jobs do the scans. Settings stay the same.</td></tr>
+    <tr><td><b>3. Petabytes</b><br><span class="mute" style="font-size:16px">a consortium</span></td><td>Compute moves to the data. Many storage systems, one map.</td><td>Process on demand or by sample. Safe auto-approval for routine items.</td><td>Route by sensitivity: restricted data to local models only.</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card warn"><h2>Tradeoffs</h2><p>Speed against cost: reading every file with a model costs too much, so we sample. More automation against more risk: a person still decides what is shared.</p></div>
+    <div class="card"><h2>What stays the same</h2><p>One door, one log, the rulebook, the answer check and the two-person rule. They work on metadata, so size barely changes them.</p></div>
+  </div>
+  <div class="foot"><span>Design reasoning only. Nothing here was run at scale; the largest test is a small made-up demo. Source: README "Architecture"</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>This is a plan, not a result. The key idea: at large scale the data stays where it is, and Lab Linker holds the map and the decisions. Measure on a 1 to 10 TB slice (listing time, files per worker, cost per file) before promising anything bigger.</p><p>Biggest risks: the cost of reading every file with a model, a review queue that cannot take millions of items, and storage speed we have not measured.</p></aside>
+</section>
+
+<!-- 18 -->
 <section class="slide" data-title="The live demo, in order">
   <p class="kicker"><span class=part>Part 3</span>The live demo</p>
   <h1>Let us show you: about 25 minutes</h1>
   <table>
     <tr><th>#</th><th>Page</th><th>We do</th><th>Watch for</th></tr>
     <tr><td class="n">1</td><td>Upload</td><td>Site B's files, then three more sample sets</td><td>Originals kept untouched; private details locked</td></tr>
-    <tr><td class="n">2</td><td>Sort, connect, check</td><td>Open <i>Waiting for a person</i>; approve the odd-looking ID</td><td>Six problems found, each explained; nothing silently fixed</td></tr>
+    <tr><td class="n">2</td><td>Sort, connect, check</td><td>Open <i>Waiting for a person</i>; approve the ID that is one digit off</td><td>Six problems found, each explained; nothing silently fixed</td></tr>
     <tr><td class="n">3</td><td>Meet the helpers</td><td>The agent list and their limits</td><td>The answering helper can run exactly one program</td></tr>
     <tr><td class="n">4</td><td>Ask questions</td><td>Protocol, cohort (refused, then allowed), compare, what-if, hits, "does it prove…?", draft and share</td><td>Source behind every figure; refusals; nothing shared without approval</td></tr>
     <tr><td class="n">5</td><td>Re-run it safely</td><td>Re-count every approved picture; a second person approves</td><td>Runs on copies; the requester cannot approve their own result</td></tr>
@@ -368,7 +386,7 @@
   <li><b>If it fails:</b> answer says built-in helper = gateway unreachable, carry on. Code refused = codes work once for ten minutes, make a new one. Page stale = Start over and repeat the upload. Over a minute = say so and move on.</li></ul></aside>
 </section>
 
-<!-- 18 -->
+<!-- 19 -->
 <section class="slide" data-title="Fitting into a real environment">
   <p class="kicker">Extra: fitting into a real lab</p>
   <h1>Built to plug into the systems a lab already has</h1>
@@ -385,7 +403,7 @@
   <aside class="notes"><h3>Say</h3><p>We built stand-ins on purpose and say so. The architecture assumes the lab keeps its systems; we read from them and write back only through approvals.</p></aside>
 </section>
 
-<!-- 19 -->
+<!-- 20 -->
 <section class="slide" data-title="How this answers the evaluation criteria">
   <p class="kicker">Extra: the evaluation criteria</p>
   <h1>Where each criterion shows up</h1>
@@ -395,14 +413,14 @@
     <tr><td><b>Product thinking</b></td><td>Who uses it, plain-language screens, a review queue instead of silent fixes, upload once and get a linked record</td><td class="n">1, 5, 16</td></tr>
     <tr><td><b>Technical execution</b></td><td>Working app on a live server; tests and deploy on every push; measured results</td><td class="n">7, 9</td></tr>
     <tr><td><b>Agentic thinking</b></td><td>Several limited agents that take steps (cohort, draft, re-count, approvals), not chat only</td><td class="n">6, 8, 14</td></tr>
-    <tr><td><b>Integration thinking</b></td><td>Stand-in connectors, sign-in, data-use agreements, routing by sensitivity, runbook</td><td class="n">15, 18</td></tr>
+    <tr><td><b>Integration thinking</b></td><td>Stand-in connectors, sign-in, data-use agreements, routing by sensitivity, runbook</td><td class="n">15, 17, 19</td></tr>
     <tr><td><b>Ownership</b></td><td>Decisions recorded, targets fixed first, misses published, a security hole found and closed, honest list of what is not done</td><td class="n">4, 8, 9, 10</td></tr>
   </table>
   <div class="foot"><span>Sources: the challenge brief; docs/VETTING.md; docs/PLAYBOOK.md</span><span></span></div>
   <aside class="notes"><h3>Say</h3><p>Use this as the "so what" before questions. Do not read the table; point at two rows that matter most to this audience.</p></aside>
 </section>
 
-<!-- 20 -->
+<!-- 21 -->
 <section class="slide" data-title="Where everything is">
   <p class="kicker">Extra: where everything is</p>
   <h1>Everything is in one repository</h1>

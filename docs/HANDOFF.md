@@ -28,7 +28,7 @@ Tau set v1.5 (VETTING.md P52, graders changed after the failing replies were rea
 ## Next work, in order
 
 1. Step 5 (re-count and second-person approval) is now part of `scripts/demo_preflight.py` (2026-12-09 on gw-05, after the deploy of e660b19: READY, including step 5: re-count done in 3 s, the requester refused with HTTP 400, a second person approved and the results were published; the 11 questions took 5 to 23 s). A human rehearsal in a browser is still worth doing once.
-2. Slides: **done**, served at `/slides` (source `web/public/slides/index.html`, one self-contained file; also opens from disk as a backup). Keys: arrows or space, `N` speaker notes (the demo run sheet is on slide 5), `O` slide list, `F` full screen, Cmd+P for a PDF. Every figure on it comes from SCORECARD.md (commit 72a20eb) or the 2026-12-08 hosted run; update both together if numbers change.
+2. Slides: **done**, served at `/slides` (source `web/public/slides/index.html`, one self-contained file; also opens from disk as a backup). Keys: arrows or space, `N` speaker notes (the demo run sheet is on slide 18; slide 17 is the scaling plan, design reasoning only), `O` slide list, `F` full screen, Cmd+P for a PDF. Every figure on it comes from SCORECARD.md (commit 72a20eb) or the 2026-12-08 hosted run; update both together if numbers change.
 3. The user rehearses in a browser, then record the backup video (the demo script refers to it; it does not exist yet).
 4. Judges: waiting for new Z.ai and Kimi keys in the user's main OpenClaw profile (both failed to authenticate; the
    local vllm endpoint refused the connection). The user runs, on this Mac:
