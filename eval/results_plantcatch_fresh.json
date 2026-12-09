@@ -9,7 +9,7 @@
  "n_per_category_per_seed": 3,
  "elapsed_s": 106,
  "git": {
-  "commit": "e1c31ed",
+  "commit": "4001539",
   "modified_in_app_or_data": [
    "M api/app/cohort.py",
    " M api/app/formats.py",

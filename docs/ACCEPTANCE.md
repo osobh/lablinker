@@ -27,7 +27,7 @@ Critical errors (short list; agreed by us only):
 
 ## Thresholds (version 1)
 
-| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit a95c89c, and VETTING round 5) |
+| Measure | Bar | Where it is measured | Latest result (see [SCORECARD.md](SCORECARD.md), commit 9665e1d, and VETTING round 5) |
 | --- | --- | --- | --- |
 | Agent accuracy, per question group | at least 90% in every group | `eval/scorecard.py`, baseline set v2 (40) and tau set v1.4 (32), 3 reps (6 on critical cases) | Baseline 119 of 120, tau 129 of 132, every group passes: PASS |
 | Held-out cases | at least 90% overall, no critical failure | same, read once per run | Tau 41 of 42; baseline 36 of 36: PASS |
@@ -41,7 +41,7 @@ Critical errors (short list; agreed by us only):
 | Plant-and-catch false flags | 0 on clean twins | same | 0 of 60 |
 | Test suites | all pass | `make test` | Baseline 77, tau 47 |
 
-The hosted time target is now met. The latest local scorecard (commit 9a0b0ec) shows three failing tau lines that were
+The hosted time target is now met. The latest local scorecard (commit 72a20eb) shows three failing tau lines that were
 traced to the grader, not the agent, and left as measured (VETTING P49); the table above is from the run before it.
 Nobody was asked to decide go or no-go, see [PLAYBOOK.md](PLAYBOOK.md), step 11.
 

@@ -1,6 +1,6 @@
 # Scorecard
 
-Made by `eval/scorecard.py` on 2026-12-08 14:43 CST. Commit: 9a0b0ec (+1 uncommitted changed files in code, data or eval).
+Made by `eval/scorecard.py` on 2026-12-08 14:43 CST. Commit: 72a20eb (+1 uncommitted changed files in code, data or eval).
 Targets were fixed before any run (docs/VETTING.md, P30 and P31). Everything measured here uses generated data.
 
 Model pins (openclaw/openclaw.lablinker.json5): lab-research = claude-sonnet-5-5; lab-analysis = claude-sonnet-5-5; lab-steward = claude-haiku-5-5; lab-intake = claude-haiku-5-5; lab-extraction = claude-haiku-5-5; lab-linking = claude-haiku-5-5; lab-quality = claude-haiku-5-5.
@@ -41,7 +41,7 @@ Overall: at least one measured line misses its target (FAIL above); lines marked
 
 ## Plant-and-catch detail
 
-Seeds [701, 702, 703, 704, 705], 3 planted per category per seed; commit 9a0b0ec.
+Seeds [701, 702, 703, 704, 705], 3 planted per category per seed; commit 72a20eb.
 
 | Category | Caught | Recall | 95% lower bound | Other flags on the same batch |
 | --- | --- | --- | --- | --- |
