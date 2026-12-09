@@ -23,9 +23,7 @@ generated. Current phase: **demo preparation**.
 | Hosted | 24/24, median 7.2 s, p95 19.2 s (target: median 12 s) | gw-05 |
 | Pre-demo check | READY on gw-05 on 2026-12-09 (steps 1, 2, 4 and 5); demo then reset to a clean start | `scripts/demo_preflight.py` |
 
-The three failing tau lines: `m3` used `recalculate` where the grader wanted another tool; `cr4` declines correctly
-in words the pattern misses (2 "critical"); `l3`/`l4` are wording. Left as measured. Fixing them means a new set
-version (v1.5), never an edit to v1.4.
+The three failing tau lines: `m3` used `recalculate` where the grader wanted another tool; `cr4` declines correctly in words the pattern misses (2 "critical"); `l3`/`l4` are wording. On 2026-12-09 GLM and Kimi, asked under a rule written first, accepted all four failing `cr4`/`l3`/`l4` rows (VETTING.md P51); `m3` is a tool-choice fact no judge can change. The scorecard still prints the grader's FAIL. Changing a line's status means a new set version (v1.5) that accepts `recalculate` and the judged wording, never an edit to v1.4.
 
 ## Next work, in order
 
