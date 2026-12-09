@@ -114,14 +114,22 @@
 <section class="slide" data-title="How we approached it">
   <p class="kicker"><span class=part>Part 1</span>How we approached it</p>
   <h1>Check the idea first. Measure afterwards.</h1>
-  <div class="grid g2">
-    <div class="card"><h2>1. Test the idea before building</h2><p>For each step we wrote down a guess and how we would know it was wrong. 50 written records, including the times we were wrong.</p></div>
-    <div class="card"><h2>2. Start small, then go bigger</h2><p>A small cell experiment at two sites first. Then the same code on tau research: plate maps, scan files, a patient list, a gene list.</p></div>
-    <div class="card"><h2>3. Plain code for rules, agents for judgement</h2><p>A calculator gives the same answer every time, so counting and unit checks are plain code. Agents decide what to do next, explain it, and ask a person.</p></div>
-    <div class="card"><h2>4. Set the bar, then run the test</h2><p>We wrote the targets before measuring. We planted mistakes on purpose and hid some test questions, so we could not just tune to our own tests.</p></div>
+  <div class="grid g4">
+    <div class="card"><h2>1. Test first</h2><p>Write a guess and a pass or fail test before building.</p></div>
+    <div class="card"><h2>2. Start small</h2><p>A cell experiment, then tau research.</p></div>
+    <div class="card"><h2>3. Rules in code</h2><p>Code does the sums. Agents judge and ask a person.</p></div>
+    <div class="card"><h2>4. Bar set first</h2><p>Targets written before measuring, with hidden test questions.</p></div>
   </div>
-  <div class="foot"><span>Sources: docs/VETTING.md; docs/ACCEPTANCE.md; docs/PLAYBOOK.md</span><span></span></div>
-  <aside class="notes"><h3>Say</h3><p>We did not start with the AI model. We asked what must be true for this to help, wrote the test down, and ran it.</p><p>Where a rule is known, use code. Use the agent where judgement and conversation help. An agent cannot talk its way past a validator.</p></aside>
+  <h2 style="margin:16px 0 6px">Four of the 50+ written records (docs/VETTING.md)</h2>
+  <table>
+    <tr><th>Claim we wrote down</th><th>How we would know it was wrong</th><th>What happened</th></tr>
+    <tr><td>Three sources with different ID styles join to the known right answer (P15)</td><td>Any subject differs from the made-up truth</td><td><span class="chip a">Matched</span></td></tr>
+    <tr><td>Every planted mistake is caught, no false alarms (P30)</td><td>Any kind below 100%, or any false flag</td><td><span class="chip a">180 of 180, 0 of 60</span></td></tr>
+    <tr><td>Models round 4.8% up to 5% (P10)</td><td>Check what the tool returned</td><td><span class="chip c">Wrong: a tool bug, fixed</span></td></tr>
+    <tr><td>The three failing tau lines fail on our grader, not the agent (P52)</td><td>A fresh run still fails them</td><td><span class="chip b">Mostly: compare still 4 of 9</span></td></tr>
+  </table>
+  <div class="foot"><span>Sources: docs/VETTING.md (records P1 to P52); docs/ACCEPTANCE.md; docs/SCORECARD.md</span><span></span></div>
+  <aside class="notes"><h3>Say</h3><p>Each record says what we believed, what result would prove us wrong, and what happened. We kept the ones where we were wrong. Some records, such as the security lockdown, were found while measuring, not predicted, and we say so.</p><p>We did not start with the AI model. Where a rule is known, we use code; an agent cannot talk its way past a validator.</p></aside>
 </section>
 
 <!-- 5 -->
